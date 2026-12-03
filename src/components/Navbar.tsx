@@ -6,6 +6,7 @@ export type PageId =
   | 'home'
   | 'destinations'
   | 'services'
+  | 'scholarships'
   | 'partners'
   | 'about'
   | 'stories'
@@ -21,8 +22,10 @@ const NAV_LINKS: { id: PageId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'destinations', label: 'Destinations' },
   { id: 'services', label: 'Services' },
-  { id: 'about', label: 'About Us' },
+  { id: 'scholarships', label: 'Scholarships' },
   { id: 'partners', label: 'Partners' },
+  { id: 'stories', label: 'Stories' },
+  { id: 'about', label: 'About Us' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -36,7 +39,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B1120]/60 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Official GEX Brand Logo + Wordmark */}
         <a
           href="#home"
@@ -52,7 +55,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         {/* Zone 2: Single-line navigation links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-4 lg:flex"
+          className="hidden items-center gap-2 xl:gap-3.5 lg:flex"
         >
           {NAV_LINKS.map((link) => {
             const active = currentPage === link.id;

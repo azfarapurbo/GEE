@@ -4,6 +4,7 @@ import { FounderExecutiveSection } from '../components/FounderExecutiveSection';
 import { PageId } from '../components/Navbar';
 import { ResilientImage } from '../components/ResilientImage';
 import { ScrollReveal } from '../components/ScrollReveal';
+import { SpotlightCard } from '../components/SpotlightCard';
 import {
   ABOUT_OFFICE_IMAGES,
   CONSULTANCY_TEAM,
@@ -258,7 +259,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <div className="mt-8 grid gap-6 lg:grid-cols-3">
           {TRUST_PRINCIPLES.map((item, idx) => (
             <ScrollReveal key={item.title} staggerIndex={idx} className="h-full">
-              <div className="h-full rounded-xl border border-white/10 bg-[#0B1120]/60 p-6 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/10">
+              <SpotlightCard className="h-full rounded-xl border border-white/10 bg-[#0B1120]/60 p-6 backdrop-blur-xl hover:border-cyan-400/50">
                 <ShieldCheck className="h-5 w-5 text-amber-300" aria-hidden="true" />
                 <h3 className="mt-3 font-display text-lg font-semibold text-white">
                   {item.title}
@@ -266,7 +267,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
                   {item.detail}
                 </p>
-              </div>
+              </SpotlightCard>
             </ScrollReveal>
           ))}
         </div>
@@ -316,51 +317,58 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="mt-6 grid gap-6 lg:grid-cols-3">
             {CONSULTANCY_TEAM.map((member, idx) => (
               <ScrollReveal key={member.name} staggerIndex={idx} className="h-full">
-                <article className="flex h-full flex-col justify-between rounded-xl border border-white/10 bg-[#0B1120]/60 p-6 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/10">
-                  <div>
-                    <p className="text-xs font-medium text-amber-300">
-                      {member.specialization}
-                    </p>
-                    <h3 className="mt-2 font-display text-xl font-bold text-white">
-                      {member.name}
-                    </h3>
-                    <p className="mt-0.5 text-sm font-medium text-cyan-200">
-                      {member.role}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                      {member.bio}
-                    </p>
-                  </div>
+                <SpotlightCard
+                  as="article"
+                  className="h-full rounded-xl border border-white/10 bg-[#0B1120]/60 p-6 backdrop-blur-xl hover:border-cyan-400/50"
+                >
+                  <div className="flex h-full flex-col justify-between">
+                    <div>
+                      <p className="text-xs font-medium text-amber-300">
+                        {member.specialization}
+                      </p>
+                      <h3 className="mt-2 font-display text-xl font-bold text-white">
+                        {member.name}
+                      </h3>
+                      <p className="mt-0.5 text-sm font-medium text-cyan-200">
+                        {member.role}
+                      </p>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                        {member.bio}
+                      </p>
+                    </div>
 
-                  <div className="mt-5 border-t border-white/10 pt-4 text-xs text-slate-400">
-                    <p>{member.experience}</p>
-                    <p className="mt-1">Languages: {member.languages}</p>
+                    <div className="mt-5 border-t border-white/10 pt-4 text-xs text-slate-400">
+                      <p>{member.experience}</p>
+                      <p className="mt-1">Languages: {member.languages}</p>
+                    </div>
                   </div>
-                </article>
+                </SpotlightCard>
               </ScrollReveal>
             ))}
           </div>
         </div>
 
         <ScrollReveal>
-          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-xl border border-white/10 bg-[#0B1120]/60 p-8 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 sm:flex-row sm:items-center">
-            <div>
-              <h2 className="font-display text-2xl font-bold text-white">
-                Speak directly with a regional specialist
-              </h2>
-              <p className="mt-1 text-sm text-slate-300">
-                Schedule a 1-on-1 online or in-office consultation at a time that works for your family.
-              </p>
+          <SpotlightCard className="mt-14 rounded-xl border border-white/10 bg-[#0B1120]/60 p-8 backdrop-blur-xl hover:border-cyan-400/50">
+            <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+              <div>
+                <h2 className="font-display text-2xl font-bold text-white">
+                  Speak directly with a regional specialist
+                </h2>
+                <p className="mt-1 text-sm text-slate-300">
+                  Schedule a 1-on-1 online or in-office consultation at a time that works for your family.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('contact')}
+                className="cta-sheen inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_16px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.55)] whitespace-nowrap shrink-0"
+              >
+                <span>Book Free Consultation</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_16px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.55)] whitespace-nowrap shrink-0"
-            >
-              <span>Book Free Consultation</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
+          </SpotlightCard>
         </ScrollReveal>
       </section>
     </div>

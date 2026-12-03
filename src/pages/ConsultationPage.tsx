@@ -51,6 +51,7 @@ export function ConsultationPage() {
   const syncedTime = extractTimeFromPreferred(form.preferredDateTime);
 
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [confirmedRef, setConfirmedRef] = useState<{
@@ -87,7 +88,7 @@ export function ConsultationPage() {
     setSubmitting(true);
 
     try {
-      const result = await submitConsultation(parsed.data);
+      const result = await submitConsultation(parsed.data, { honeypot });
       setConfirmedRef({
         id: result.id,
         fullName: parsed.data.fullName,
@@ -99,10 +100,13 @@ export function ConsultationPage() {
         message: parsed.data.message,
       });
       setForm(INITIAL_FORM);
+      setHoneypot('');
     } catch (err) {
       console.error('Consultation submission failed:', err);
       setSubmitError(
-        'We could not save your booking right now. Please verify your details and try again, or reach us directly on WhatsApp.'
+        err instanceof Error && err.message.includes('wait a few seconds')
+          ? err.message
+          : 'We could not save your booking right now. Please verify your details and try again, or reach us directly on WhatsApp.'
       );
     } finally {
       setSubmitting(false);
@@ -154,9 +158,40 @@ export function ConsultationPage() {
 
       <section className="mx-auto max-w-7xl bg-transparent px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
-          {/* Contact Details Sidebar */}
+          {/* Contact Details Sidebar + Real-Time Booking Brief */}
           <ScrollReveal className="lg:col-span-4">
             <aside className="space-y-6">
+              <div className="rounded-xl border border-cyan-400/30 bg-[#0B1120]/75 p-6 backdrop-blur-xl">
+                <p className="text-xs font-semibold tracking-wide text-cyan-300">
+                  Live Session Preview
+                </p>
+                <h2 className="mt-1 font-display text-base font-bold text-white">
+                  {form.fullName.trim()
+                    ? `Brief for ${form.fullName.trim()}`
+                    : 'Your Consultation Summary'}
+                </h2>
+                <dl className="mt-4 space-y-2.5 border-t border-white/10 pt-3.5 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-slate-400">Destination</dt>
+                    <dd className="text-right font-semibold text-cyan-200">
+                      {form.destination}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-slate-400">Degree Track</dt>
+                    <dd className="text-right font-semibold text-white">
+                      {form.degreeLevel}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <dt className="text-slate-400">Preferred Slot</dt>
+                    <dd className="text-right font-mono text-amber-300 tabular-nums">
+                      {form.preferredDateTime.trim() || 'Select date & time'}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
               <div className="rounded-xl border border-white/10 bg-[#0B1120]/60 p-6 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/10">
                 <h2 className="font-display text-lg font-bold text-white">
                   Direct Advisory Channels
@@ -366,6 +401,19 @@ export function ConsultationPage() {
                     {submitError}
                   </div>
                 )}
+
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="consultation-website">Leave this field empty</label>
+                  <input
+                    id="consultation-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
 
                 <div className="mt-6 grid gap-5 sm:grid-cols-2">
                   <div>
@@ -654,7 +702,7 @@ export function ConsultationPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.5)] disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap shrink-0"
+                    className="cta-sheen inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.5)] disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap shrink-0"
                   >
                     {submitting ? 'Submitting Request...' : 'Confirm Consultation Booking'}
                   </button>

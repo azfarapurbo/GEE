@@ -49,17 +49,57 @@ export type StudyDestinationOption = (typeof STUDY_DESTINATIONS)[number];
 export type DegreeLevelOption = (typeof DEGREE_LEVELS)[number];
 export type ConsultationStatus = (typeof CONSULTATION_STATUSES)[number];
 
+const UNSAFE_BIDI_AND_CONTROL_REGEX =
+  /[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g;
+
+const SCRIPT_URI_OR_EVENT_REGEX =
+  /(?:<\s*\/?\s*script|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html|on(?:error|load|click|mouseover|focus)\s*=)/i;
+
 /**
- * Strips ASCII control characters and angle brackets to neutralize HTML/script injection
- * before persisting or forwarding form strings.
+ * Strips ASCII control characters, zero-width / bidirectional spoofing characters,
+ * and angle brackets to neutralize HTML/script injection before persisting or forwarding form strings.
  */
 export function sanitizeInput(value: string): string {
   return value
-    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(UNSAFE_BIDI_AND_CONTROL_REGEX, ' ')
     .replace(/[<>]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
+
+export function hasUnsafeScriptPattern(value: string): boolean {
+  return SCRIPT_URI_OR_EVENT_REGEX.test(value);
+}
+
+/**
+ * Strips CR/LF, control characters, and bidi overrides to block email header injection.
+ */
+export function stripHeaderBreaks(value: string): string {
+  return value
+    .replace(/[\r\n\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]+/g, ' ')
+    .replace(/[<>]/g, '')
+    .trim();
+}
+
+/**
+ * Escapes CSV cells and neutralizes spreadsheet formula injection (=, +, -, @, tab, CR).
+ */
+export function sanitizeCsvCell(value: unknown): string {
+  const raw = String(value ?? '')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+    .replace(/\r?\n/g, ' ');
+  const neutralized = /^[=+\-@\t\r]/.test(raw.trimStart()) ? `'${raw}` : raw;
+  return `"${neutralized.replace(/"/g, '""')}"`;
+}
+
+export const FIRESTORE_ID_REGEX = /^[a-zA-Z0-9_-]{4,128}$/;
+
+export const firestoreIdSchema = z
+  .string()
+  .trim()
+  .regex(FIRESTORE_ID_REGEX, 'Invalid document identifier.');
+
+export const consultationStatusSchema = z.enum(CONSULTATION_STATUSES);
 
 const PREFERRED_DATE_TIME_REGEX =
   /^(0?[1-9]|[12][0-9]|3[01])\/(0?[1-9]|1[0-2])\/(\d{4}),\s*(0?[1-9]|1[0-2]):([0-5][0-9])\s*(AM|PM)$/i;
@@ -128,7 +168,11 @@ export const consultationSchema = z.object({
     .string()
     .trim()
     .min(2, 'Please enter your full name (at least 2 characters).')
-    .max(100, 'Full name cannot exceed 100 characters.'),
+    .max(100, 'Full name cannot exceed 100 characters.')
+    .refine(
+      (val) => !hasUnsafeScriptPattern(val),
+      'Invalid characters detected in full name.'
+    ),
   email: z
     .string()
     .trim()
@@ -167,6 +211,10 @@ export const consultationSchema = z.object({
     .string()
     .trim()
     .max(1500, 'Message cannot exceed 1,500 characters.')
+    .refine(
+      (val) => !hasUnsafeScriptPattern(val),
+      'Unsupported markup or script pattern detected in message.'
+    )
     .default(''),
 });
 

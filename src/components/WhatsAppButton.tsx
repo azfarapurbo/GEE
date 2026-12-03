@@ -19,13 +19,16 @@ export function WhatsAppButton({ onFallbackContact }: WhatsAppButtonProps) {
       aria-label="Chat with Global Education Expert on WhatsApp"
       onClick={() => {
         if (onFallbackContact) {
-          // Optional analytics hook placeholder
+          onFallbackContact();
         }
       }}
-      className="fixed right-5 bottom-5 z-30 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-700 text-white shadow-lg transition-transform duration-150 hover:scale-105 hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+      className="group fixed right-5 bottom-5 z-30 inline-flex h-12 items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-700/95 px-3.5 text-white shadow-[0_10px_28px_rgba(5,150,105,0.4)] backdrop-blur-md transition-transform duration-200 hover:-translate-y-0.5 hover:bg-emerald-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
       title="Chat on WhatsApp"
     >
-      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+      <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+      <span className="hidden text-xs font-semibold tracking-wide whitespace-nowrap sm:inline">
+        WhatsApp Advisor
+      </span>
     </a>
   );
 }

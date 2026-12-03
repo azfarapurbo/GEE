@@ -40,6 +40,7 @@ export function AssessmentFormCard() {
   const [step, setStep] = useState<1 | 2>(1);
   const [form, setForm] = useState<ConsultationFormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [confirmedRef, setConfirmedRef] = useState<{
@@ -117,7 +118,7 @@ export function AssessmentFormCard() {
     setSubmitting(true);
 
     try {
-      const result = await submitConsultation(parsed.data);
+      const result = await submitConsultation(parsed.data, { honeypot });
       setConfirmedRef({
         id: result.id,
         fullName: parsed.data.fullName,
@@ -130,6 +131,7 @@ export function AssessmentFormCard() {
         emailSent: result.emailSent,
       });
       setForm(INITIAL_VALUES);
+      setHoneypot('');
       setStep(1);
     } catch (err) {
       setSubmitError(
@@ -553,6 +555,19 @@ export function AssessmentFormCard() {
                 {errors.message}
               </p>
             )}
+          </div>
+
+          <div className="sr-only" aria-hidden="true">
+            <label htmlFor="home-website">Leave this field empty</label>
+            <input
+              id="home-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+            />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">

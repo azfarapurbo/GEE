@@ -1,9 +1,10 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Building2, Check, Search } from 'lucide-react';
+import { ArrowLeftRight, ArrowRight, Building2, Check, Search } from 'lucide-react';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { PageId } from '../components/Navbar';
 import { ResilientImage } from '../components/ResilientImage';
 import { ScrollReveal } from '../components/ScrollReveal';
+import { SpotlightCard } from '../components/SpotlightCard';
 import {
   ALL_WEBSITE_UNIVERSITIES_GROUPS,
   EUROPE_COUNTRIES_UNIVERSITIES,
@@ -101,6 +102,8 @@ export function DestinationsPage({
   >('all');
   const [globalNetworkSearch, setGlobalNetworkSearch] = useState('');
   const [expandGlobalNetwork, setExpandGlobalNetwork] = useState(false);
+  const [compareLeftId, setCompareLeftId] = useState<string>('malaysia');
+  const [compareRightId, setCompareRightId] = useState<string>('europe');
 
   useEffect(() => {
     setFlagshipRegion(selectedRegion);
@@ -348,10 +351,113 @@ export function DestinationsPage({
       </section>
 
       <section className="mx-auto max-w-7xl space-y-10 bg-transparent px-4 py-14 sm:px-6 lg:px-8">
+        {/* Interactive Side-by-Side Study Destination Comparator */}
+        <ScrollReveal>
+          <SpotlightCard className="rounded-2xl border border-white/15 bg-[#0B1120]/70 p-6 backdrop-blur-xl hover:border-cyan-400/50 sm:p-8">
+            <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-end">
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-cyan-300">
+                  <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Interactive Corridor Comparator</span>
+                </p>
+                <h2 className="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">
+                  Compare any two study destinations side by side
+                </h2>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 sm:w-auto">
+                <select
+                  aria-label="Select first destination to compare"
+                  value={compareLeftId}
+                  onChange={(e) => setCompareLeftId(e.target.value)}
+                  className="min-h-[40px] rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none"
+                >
+                  {STUDY_DESTINATIONS.map((d) => (
+                    <option key={d.id} value={d.id} className="bg-[#0B1120]">
+                      {d.regionLabel}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  aria-label="Select second destination to compare"
+                  value={compareRightId}
+                  onChange={(e) => setCompareRightId(e.target.value)}
+                  className="min-h-[40px] rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none"
+                >
+                  {STUDY_DESTINATIONS.map((d) => (
+                    <option key={d.id} value={d.id} className="bg-[#0B1120]">
+                      {d.regionLabel}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
+              {[compareLeftId, compareRightId].map((destId, slotIdx) => {
+                const destItem =
+                  STUDY_DESTINATIONS.find((d) => d.id === destId) ??
+                  STUDY_DESTINATIONS[0];
+                const dirCount = isDirectorySlug(destItem.id)
+                  ? DESTINATION_DIRECTORIES[destItem.id].length
+                  : destItem.partnerUniversities.length;
+
+                return (
+                  <div
+                    key={`${destItem.id}-${slotIdx}`}
+                    className="rounded-xl border border-white/10 bg-[#060B16]/80 p-5"
+                  >
+                    <div className="flex items-baseline justify-between gap-2 border-b border-white/10 pb-3">
+                      <h3 className="font-display text-lg font-bold text-white">
+                        {destItem.regionLabel}
+                      </h3>
+                      <span className="font-mono text-xs font-semibold text-amber-300 tabular-nums">
+                        {dirCount}+ Campuses
+                      </span>
+                    </div>
+                    <dl className="mt-4 space-y-3 text-xs">
+                      <div>
+                        <dt className="font-semibold text-slate-400">Study Levels</dt>
+                        <dd className="mt-0.5 font-medium text-cyan-300">
+                          {destItem.levelsSupported.join(' · ')}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-400">Intake Windows</dt>
+                        <dd className="mt-0.5 text-slate-200">
+                          {destItem.intakeWindows}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-400">
+                          Post-Study Work Pathway
+                        </dt>
+                        <dd className="mt-0.5 text-slate-200">
+                          {destItem.postStudyWork}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-slate-400">
+                          Typical Entry Requirements
+                        </dt>
+                        <dd className="mt-0.5 text-slate-200">
+                          {destItem.entryRequirements}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                );
+              })}
+            </div>
+          </SpotlightCard>
+        </ScrollReveal>
+
         {filteredDestinations.map((dest, idx) => (
           <Fragment key={dest.id}>
             <ScrollReveal staggerIndex={idx % 3}>
-              <article className="group overflow-hidden rounded-xl border border-white/10 bg-[#0B1120]/60 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:shadow-[0_0_24px_rgba(6,182,212,0.14)]">
+              <SpotlightCard
+                as="article"
+                className="group overflow-hidden rounded-xl border border-white/10 bg-[#0B1120]/60 backdrop-blur-xl hover:border-cyan-400/50"
+              >
                 <div className="grid items-stretch lg:grid-cols-12">
                   <div className="relative overflow-hidden lg:col-span-5">
                     <ResilientImage
@@ -460,7 +566,7 @@ export function DestinationsPage({
                     </div>
                   </div>
                 </div>
-              </article>
+              </SpotlightCard>
             </ScrollReveal>
 
             {dest.id === 'europe' && (
@@ -567,8 +673,8 @@ export function DestinationsPage({
                             </span>
                           </div>
                           {entry.universities.length === 0 ? (
-                            <div className="mt-3 flex min-h-[88px] items-center justify-center rounded-md border border-dashed border-white/20 bg-[#0B1120]/50 p-4 text-center text-xs text-slate-400">
-                              University list section — ready to be updated.
+                            <div className="mt-3 flex min-h-[88px] items-center justify-center rounded-md border border-dashed border-white/20 bg-[#0B1120]/50 p-4 text-center text-xs font-medium text-slate-300">
+                              Updates coming soon. Stay tuned.
                             </div>
                           ) : (
                             <>

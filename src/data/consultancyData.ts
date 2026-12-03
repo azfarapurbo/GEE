@@ -794,21 +794,21 @@ export const GLOBAL_PARTNER_GROUPS: GlobalPartnerGroup[] = [
     universities: [
       'University of Ottawa',
       'University of Waterloo',
-      'Ryerson University (Toronto Metropolitan University)',
-      'State University of New York (SUNY)',
-      'New York Institute of Technology (NYIT)',
-      'Rochester Institute of Technology (RIT)',
+      'Ryerson University',
+      'State University of New York SUNY',
+      'NYIT',
+      'Rochester Institute of Technology',
     ],
   },
   {
     region: 'Australia & New Zealand',
     universities: [
       'University of Sydney',
-      'University of New South Wales (UNSW)',
-      'University of Canberra (UC)',
-      'Auckland University of Technology (AUT)',
+      'University of New South Wales',
+      'UC (University of Canberra)',
+      'Auckland University of Technology',
       'Victoria University of Wellington',
-      'Le Cordon Bleu (LCB)',
+      'LCB (Le Cordon Bleu)',
     ],
   },
   {
@@ -816,14 +816,14 @@ export const GLOBAL_PARTNER_GROUPS: GlobalPartnerGroup[] = [
     universities: [
       'Wittenborg University of Applied Sciences (Netherlands)',
       'University West (Sweden)',
-      'IU International University of Applied Sciences (Germany)',
+      'International University of Applied Sciences (Germany)',
       'Munich Business School (Germany)',
-      'Berlin School of Business & Innovation (BSBI, Germany)',
+      'Berlin School of Business Innovation (Germany)',
       'Budapest Metropolitan University (Hungary)',
       'University of Information Technology and Management in Rzeszow (Poland)',
       'Arcada University of Applied Sciences (Finland)',
       'Dublin City University (Ireland)',
-      'Modul University Vienna (Austria)',
+      'Modul University (Austria)',
     ],
   },
   {
@@ -895,6 +895,9 @@ export const STUDENT_STORIES: StudentStory[] = [
     outcomeMetric: 'Erasmus Mundus Joint Master Scholarship Secured',
     quote:
       'Global Education Expert made my dream of studying at three prestigious European universities a reality. Their support in securing the Erasmus Mundus scholarship for Software Engineers For Green Deal was invaluable. I am incredibly grateful for their expertise.',
+    portraitImage:
+      'https://res.cloudinary.com/dlocn6rzb/image/upload/v1793256247/gee/testimonials/md-abdus-samad.png',
+    portraitAlt: 'Portrait of Md. Abdus Samad, Erasmus Mundus SE4GD Scholar',
   },
   {
     id: 'story-kawsar',
@@ -909,6 +912,10 @@ export const STUDENT_STORIES: StudentStory[] = [
     outcomeMetric: 'Admitted to Duquesne University Business School (USA)',
     quote:
       'The team at Global Education Expert was instrumental in my successful admission to Duquesne University. Their personalized approach and in-depth knowledge made the process stress-free.',
+    portraitImage:
+      'https://res.cloudinary.com/dlocn6rzb/image/upload/c_crop,x_17,y_24,w_172,h_172/r_max/w_420,h_420,c_scale/v1794988593/gee/success-stories/story-33.png',
+    portraitAlt:
+      'Portrait of Mohammed Kawsar, MS in Analytics & Information Management at Duquesne University',
   },
   {
     id: 'story-sadat',
@@ -923,6 +930,9 @@ export const STUDENT_STORIES: StudentStory[] = [
     outcomeMetric: 'Enrolled in MSc Computing at Edinburgh Napier (UK)',
     quote:
       'Global Education Expert played a crucial role in helping me gain admission to one of the UK’s leading universities. Their tailored guidance ensured my successful enrollment in MSc Computing at Edinburgh Napier University.',
+    portraitImage:
+      'https://res.cloudinary.com/dlocn6rzb/image/upload/v1793256249/gee/testimonials/syed-nazmus-sadat.png',
+    portraitAlt: 'Portrait of Syed Nazmus Sadat, MSc Computing at Edinburgh Napier University',
   },
   {
     id: 'story-syful',
@@ -937,6 +947,9 @@ export const STUDENT_STORIES: StudentStory[] = [
     outcomeMetric: 'MBA Admission & Relocation to Berlin, Germany',
     quote:
       'The team at Global Education Expert was exceptional in helping me navigate the complex application process. I am now pursuing my MBA at BSBI in Berlin, all thanks to their expert advice and dedication.',
+    portraitImage:
+      'https://res.cloudinary.com/dlocn6rzb/image/upload/v1793256248/gee/testimonials/syful-islam.png',
+    portraitAlt: 'Portrait of Syful Islam, MBA at BSBI Berlin',
   },
   {
     id: 'story-fabiha',
@@ -951,6 +964,9 @@ export const STUDENT_STORIES: StudentStory[] = [
     outcomeMetric: 'Full Admission & Visa Support for Medical Study Abroad',
     quote:
       'Global Education Expert is a company which helps foreign students to get admission in universities abroad. They are extremely helpful and informative. They guided & supported me for my education in Russia, and most importantly they are so genuine with their work.',
+    portraitImage:
+      'https://res.cloudinary.com/dlocn6rzb/image/upload/v1793256246/gee/testimonials/fabiha-bushra.jpg',
+    portraitAlt: 'Portrait of Fabiha Bushra, MBBS at Rostov State Medical University',
   },
 ];
 

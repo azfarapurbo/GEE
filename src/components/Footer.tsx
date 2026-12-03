@@ -9,8 +9,9 @@ interface FooterProps {
 const QUICK_LINKS: { id: PageId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'destinations', label: 'Destinations & Flagship Programs' },
-  { id: 'services', label: 'Services & Scholarships' },
-  { id: 'partners', label: 'Partner Universities' },
+  { id: 'services', label: 'Advisory Services' },
+  { id: 'scholarships', label: 'International Scholarships' },
+  { id: 'partners', label: 'Our Partners' },
   { id: 'stories', label: 'Success Stories' },
   { id: 'about', label: 'About Us' },
   { id: 'contact', label: 'Contact & Consultation' },

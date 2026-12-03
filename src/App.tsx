@@ -3,12 +3,15 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { HeroFlightNetworkBackground } from './components/HeroFlightNetworkBackground';
 import { Navbar, PageId } from './components/Navbar';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { AboutPage } from './pages/AboutPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { ConsultationPage } from './pages/ConsultationPage';
 import { DestinationsPage, DestinationRegionId } from './pages/DestinationsPage';
 import { HomePage } from './pages/HomePage';
+import { PartnersPage } from './pages/PartnersPage';
+import { ScholarshipsPage } from './pages/ScholarshipsPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { StoriesPage } from './pages/StoriesPage';
 
@@ -16,6 +19,7 @@ const VALID_PAGES: PageId[] = [
   'home',
   'destinations',
   'services',
+  'scholarships',
   'partners',
   'about',
   'stories',
@@ -45,18 +49,6 @@ export default function App() {
   }, []);
 
   const handleNavigate = (page: PageId) => {
-    if (page === 'partners') {
-      setCurrentPage('home');
-      window.location.hash = 'partners';
-      window.setTimeout(() => {
-        const el = document.getElementById('partners');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 60);
-      return;
-    }
-
     if (page !== 'destinations') {
       setDestinationPreselect('all');
     }
@@ -80,39 +72,51 @@ export default function App() {
     setDestinationPreselect(destId);
   };
 
-  const activeHomeView = currentPage === 'home' || currentPage === 'partners';
+  const activeHomeView = currentPage === 'home';
 
   return (
     <div className="relative isolate flex min-h-screen flex-col bg-transparent text-slate-100">
       <HeroFlightNetworkBackground />
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
+      <ScrollProgressBar />
 
       <main className="flex-1 bg-transparent">
         <ErrorBoundary onReset={() => handleNavigate('home')}>
-          {activeHomeView && (
-            <HomePage
-              onNavigate={handleNavigate}
-              onSelectDestination={handleSelectDestination}
-            />
-          )}
-          {currentPage === 'services' && (
-            <ServicesPage onNavigate={handleNavigate} />
-          )}
-          {currentPage === 'destinations' && (
-            <DestinationsPage
-              key={destinationPreselect}
-              initialRegion={destinationPreselect}
-              onNavigate={handleNavigate}
-            />
-          )}
-          {currentPage === 'stories' && (
-            <StoriesPage onNavigate={handleNavigate} />
-          )}
-          {currentPage === 'about' && (
-            <AboutPage onNavigate={handleNavigate} />
-          )}
-          {currentPage === 'contact' && <ConsultationPage />}
-          {currentPage === 'admin' && <AdminDashboardPage />}
+          <div key={currentPage} className="animate-page-enter">
+            {activeHomeView && (
+              <HomePage
+                onNavigate={handleNavigate}
+                onSelectDestination={handleSelectDestination}
+              />
+            )}
+            {currentPage === 'services' && (
+              <ServicesPage onNavigate={handleNavigate} />
+            )}
+            {currentPage === 'scholarships' && (
+              <ScholarshipsPage onNavigate={handleNavigate} />
+            )}
+            {currentPage === 'partners' && (
+              <PartnersPage
+                onNavigate={handleNavigate}
+                onSelectDestination={handleSelectDestination}
+              />
+            )}
+            {currentPage === 'destinations' && (
+              <DestinationsPage
+                key={destinationPreselect}
+                initialRegion={destinationPreselect}
+                onNavigate={handleNavigate}
+              />
+            )}
+            {currentPage === 'stories' && (
+              <StoriesPage onNavigate={handleNavigate} />
+            )}
+            {currentPage === 'about' && (
+              <AboutPage onNavigate={handleNavigate} />
+            )}
+            {currentPage === 'contact' && <ConsultationPage />}
+            {currentPage === 'admin' && <AdminDashboardPage />}
+          </div>
         </ErrorBoundary>
       </main>
 

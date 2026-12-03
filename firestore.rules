@@ -12,6 +12,10 @@ service cloud.firestore {
       return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
+    function hasNoMarkup(val) {
+      return val is string && !val.lower().matches('.*(<|>|javascript:|vbscript:|data:text/html).*');
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -25,13 +29,15 @@ service cloud.firestore {
     }
 
     function isVerifiedUser() {
-      return isSignedIn() && request.auth.token.email_verified == true;
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.email is string;
     }
 
     function isAdmin() {
       return isVerifiedUser() && (
-        request.auth.token.email == 'azfar.mazumder@gmail.com' ||
-        request.auth.token.email == 'info.globaleduexp@gmail.com' ||
+        request.auth.token.email.lower() == 'azfar.mazumder@gmail.com' ||
+        request.auth.token.email.lower() == 'info.globaleduexp@gmail.com' ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
@@ -53,12 +59,7 @@ service cloud.firestore {
         'Diploma',
         'Foundation',
         'Undergraduate',
-        'Masters',
-        'Foundation / Pathway',
-        "Undergraduate (Bachelor's)",
-        "Postgraduate (Master's)",
-        'Doctoral (PhD / Research)',
-        'Language / Diploma'
+        'Masters'
       ];
     }
 
@@ -93,17 +94,19 @@ service cloud.firestore {
         'createdAt',
         'updatedAt'
       ]) &&
-      data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100 &&
+      data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100 && hasNoMarkup(data.fullName) &&
       data.email is string && data.email.size() >= 5 && data.email.size() <= 120 &&
-      data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+      data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') && hasNoMarkup(data.email) &&
       data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 30 &&
       data.phone.matches('^\\+?[0-9\\s\\-()]{7,30}$') &&
       data.destination is string && isValidDestination(data.destination) &&
       data.degreeLevel is string && isValidDegreeLevel(data.degreeLevel) &&
       data.preferredDateTime is string && data.preferredDateTime.size() >= 4 && data.preferredDateTime.size() <= 80 &&
-      data.message is string && data.message.size() <= 1500 &&
+      hasNoMarkup(data.preferredDateTime) &&
+      data.preferredDateTime.matches('^(0?[1-9]|[12][0-9]|3[01])/(0?[1-9]|1[0-2])/[0-9]{4},\\s*(0?[1-9]|1[0-2]):[0-5][0-9]\\s*(AM|PM)$') &&
+      data.message is string && data.message.size() <= 1500 && hasNoMarkup(data.message) &&
       data.status is string && isValidStatus(data.status) &&
-      data.adminNotes is string && data.adminNotes.size() <= 1000 &&
+      data.adminNotes is string && data.adminNotes.size() <= 1000 && hasNoMarkup(data.adminNotes) &&
       data.createdAt is timestamp &&
       data.updatedAt is timestamp;
     }
@@ -189,23 +192,23 @@ service cloud.firestore {
       ]) &&
       data.uid is string && isValidId(data.uid) &&
       data.role == 'student' &&
-      data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100 &&
+      data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100 && hasNoMarkup(data.fullName) &&
       data.email is string && data.email.size() >= 5 && data.email.size() <= 120 &&
-      data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+      data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') && hasNoMarkup(data.email) &&
       data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 30 &&
       data.phone.matches('^\\+?[0-9\\s\\-()]{7,30}$') &&
       data.preferredDestination is string && isValidPortalDestination(data.preferredDestination) &&
       data.academicLevel is string && isValidPortalAcademicLevel(data.academicLevel) &&
       data.applicationStage is string && isValidApplicationStage(data.applicationStage) &&
-      data.assignedCounselor is string && data.assignedCounselor.size() >= 2 && data.assignedCounselor.size() <= 120 &&
+      data.assignedCounselor is string && data.assignedCounselor.size() >= 2 && data.assignedCounselor.size() <= 120 && hasNoMarkup(data.assignedCounselor) &&
       data.passportStatus is string && isValidDocStatus(data.passportStatus) &&
-      data.passportFileName is string && data.passportFileName.size() <= 140 &&
+      data.passportFileName is string && data.passportFileName.size() <= 140 && hasNoMarkup(data.passportFileName) &&
       data.transcriptsStatus is string && isValidDocStatus(data.transcriptsStatus) &&
-      data.transcriptsFileName is string && data.transcriptsFileName.size() <= 140 &&
+      data.transcriptsFileName is string && data.transcriptsFileName.size() <= 140 && hasNoMarkup(data.transcriptsFileName) &&
       data.englishTestStatus is string && isValidDocStatus(data.englishTestStatus) &&
-      data.englishTestFileName is string && data.englishTestFileName.size() <= 140 &&
+      data.englishTestFileName is string && data.englishTestFileName.size() <= 140 && hasNoMarkup(data.englishTestFileName) &&
       data.sopStatus is string && isValidDocStatus(data.sopStatus) &&
-      data.sopFileName is string && data.sopFileName.size() <= 140 &&
+      data.sopFileName is string && data.sopFileName.size() <= 140 && hasNoMarkup(data.sopFileName) &&
       data.createdAt is timestamp &&
       data.updatedAt is timestamp;
     }
@@ -218,20 +221,21 @@ service cloud.firestore {
       return data.keys().hasAll(['studentId', 'notes', 'updatedBy', 'updatedAt']) &&
         data.keys().hasOnly(['studentId', 'notes', 'updatedBy', 'updatedAt']) &&
         data.studentId is string && isValidId(data.studentId) &&
-        data.notes is string && data.notes.size() <= 2000 &&
-        data.updatedBy is string && data.updatedBy.size() >= 2 && data.updatedBy.size() <= 120 &&
+        data.notes is string && data.notes.size() <= 2000 && hasNoMarkup(data.notes) &&
+        data.updatedBy is string && data.updatedBy.size() >= 2 && data.updatedBy.size() <= 120 && hasNoMarkup(data.updatedBy) &&
         data.updatedAt is timestamp;
     }
 
-    // Connection check document used on app startup
+    // Connection check document used on app startup (read-only get)
     match /test/connection {
       allow get: if true;
+      allow list, create, update, delete: if false;
     }
 
-    // Admins collection: read-only for the verified owner/admin; no client writes
+    // Admins collection: read-only get for verified owner/admin; list & client writes denied
     match /admins/{adminId} {
-      allow get: if isValidId(adminId) && (isAdmin() || (isVerifiedUser() && request.auth.uid == adminId));
-      allow list: if isAdmin();
+      allow get: if isValidId(adminId) && isVerifiedUser() && (request.auth.uid == adminId || isAdmin());
+      allow list: if false;
       allow create, update, delete: if false;
     }
 
@@ -248,6 +252,13 @@ service cloud.firestore {
       allow update: if isAdmin() &&
         isValidId(consultationId) &&
         isValidConsultation(incoming()) &&
+        incoming().fullName == existing().fullName &&
+        incoming().email == existing().email &&
+        incoming().phone == existing().phone &&
+        incoming().destination == existing().destination &&
+        incoming().degreeLevel == existing().degreeLevel &&
+        incoming().preferredDateTime == existing().preferredDateTime &&
+        incoming().message == existing().message &&
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time &&
         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
@@ -258,7 +269,7 @@ service cloud.firestore {
     match /students/{studentId} {
       allow get: if isValidId(studentId) && (
         isAdmin() ||
-        (isSignedIn() && request.auth.uid == studentId)
+        (isVerifiedUser() && request.auth.uid == studentId)
       );
       allow list: if isAdmin();
       allow create: if isValidId(studentId) &&
@@ -266,13 +277,18 @@ service cloud.firestore {
         request.auth.uid == studentId &&
         isValidStudent(incoming()) &&
         incoming().uid == request.auth.uid &&
-        incoming().email == request.auth.token.email &&
+        incoming().email.lower() == request.auth.token.email.lower() &&
         incoming().role == 'student' &&
         incoming().applicationStage == 'Profile Submitted' &&
+        incoming().assignedCounselor == 'Senior Counselor · Chittagong & Dhaka Desk' &&
         incoming().passportStatus == 'missing' &&
+        incoming().passportFileName == '' &&
         incoming().transcriptsStatus == 'missing' &&
+        incoming().transcriptsFileName == '' &&
         incoming().englishTestStatus == 'missing' &&
+        incoming().englishTestFileName == '' &&
         incoming().sopStatus == 'missing' &&
+        incoming().sopFileName == '' &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
       allow update: if isValidId(studentId) &&

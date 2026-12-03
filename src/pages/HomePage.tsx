@@ -1,37 +1,38 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Award,
   BookOpenCheck,
   Building2,
-  Camera,
+  CalendarCheck,
+  Check,
+  ChevronLeft,
+  ChevronRight,
   Clock,
-  Compass,
+  Globe2,
   GraduationCap,
   Mail,
   Phone,
   Plane,
-  Search,
   ShieldCheck,
-  User,
+  Users,
 } from 'lucide-react';
 import { AnimatedCounter } from '../components/AnimatedCounter';
-import { AssessmentFormCard } from '../components/AssessmentFormCard';
 import { PageId } from '../components/Navbar';
 import { ResilientImage } from '../components/ResilientImage';
 import { ScrollReveal } from '../components/ScrollReveal';
+import { SpotlightCard } from '../components/SpotlightCard';
+import { StudyPathfinder } from '../components/StudyPathfinder';
 import {
-  ALL_WEBSITE_UNIVERSITIES_GROUPS,
   COMPANY_CONTACT,
-  DESTINATION_LANDMARK_IMAGES,
   HERO_COLLAGE_IMAGES,
   PHOTO_FALLBACK_SRC,
-  SERVICE_LIFESTYLE_IMAGES,
   STUDENT_STORIES,
-  TOTAL_ENLISTED_UNIVERSITIES,
+  STUDY_DESTINATIONS,
   TRUST_METRICS,
-  UniversityNetworkRegionId,
 } from '../data/consultancyData';
+import { OFFICIAL_PARTNERS } from '../data/partnersData';
+import { GLOBAL_SCHOLARSHIPS } from '../data/scholarshipsData';
 import { CONSULTATION_EMAIL } from '../lib/consultations';
 import { DestinationRegionId } from './DestinationsPage';
 
@@ -40,308 +41,295 @@ interface HomePageProps {
   onSelectDestination?: (destId: DestinationRegionId) => void;
 }
 
-type ExplorerCategory =
-  | 'all'
-  | 'malaysia'
-  | 'europe-uk'
-  | 'east-asia'
-  | 'australia-canada';
-
-interface ExplorerDestination {
-  id: string;
-  category: Exclude<ExplorerCategory, 'all'>;
-  targetRegion: DestinationRegionId;
-  flag: string;
-  country: string;
-  universityLocation: string;
-  programsLabel: string;
-  highlight: string;
-  popularUniversities: string;
-  visaPostStudy: string;
-  image: string;
-  imageAlt: string;
+interface AdvisoryPillar {
+  number: string;
+  target: PageId;
+  title: string;
+  subtitle: string;
+  description: string;
+  actionLabel: string;
+  icon: typeof Globe2;
+  accent: string;
+  spanClass: string;
+  quickRegions?: { id: DestinationRegionId; label: string }[];
 }
 
-const EXPLORER_FILTERS: { id: ExplorerCategory; label: string }[] = [
-  { id: 'all', label: 'All Destinations' },
-  { id: 'malaysia', label: 'Malaysia' },
-  { id: 'europe-uk', label: 'Europe & UK' },
-  { id: 'east-asia', label: 'South Korea & China' },
-  { id: 'australia-canada', label: 'Australia & Canada' },
-];
-
-const EXPLORER_DESTINATIONS: ExplorerDestination[] = [
+const ADVISORY_PILLARS: AdvisoryPillar[] = [
   {
-    id: 'malaysia',
-    category: 'malaysia',
-    targetRegion: 'malaysia',
-    flag: '🇲🇾',
-    country: 'Malaysia',
-    universityLocation: 'Kuala Lumpur · Subang Jaya · Semenyih',
-    programsLabel: 'Foundation · Diploma · Undergraduate · Masters (ALL Levels)',
-    highlight: 'Affordable living costs, English-medium UK/Australian branch campuses, and high EMGS visa predictability.',
-    popularUniversities: 'Monash Malaysia, Nottingham Malaysia, Taylor’s, UCSI, Sunway, SEGi',
-    visaPostStudy: 'EMGS Student Pass + 12-month Graduate Pass',
-    image: DESTINATION_LANDMARK_IMAGES.malaysia.src,
-    imageAlt: DESTINATION_LANDMARK_IMAGES.malaysia.alt,
-  },
-  {
-    id: 'uk',
-    category: 'europe-uk',
-    targetRegion: 'uk',
-    flag: '🇬🇧',
-    country: 'United Kingdom',
-    universityLocation: 'London · Edinburgh · Manchester · Leeds',
-    programsLabel: 'Undergraduate · Masters (ALL Levels)',
-    highlight: 'Intensive 1-year Master’s degrees, 2-year Graduate Route post-study work visa, and GREAT/Chevening scholarships.',
-    popularUniversities: 'University of Leeds, University of Glasgow, Coventry, Hertfordshire',
-    visaPostStudy: '2-year UK Graduate Route Work Visa',
-    image: DESTINATION_LANDMARK_IMAGES.uk.src,
-    imageAlt: DESTINATION_LANDMARK_IMAGES.uk.alt,
-  },
-  {
-    id: 'germany',
-    category: 'europe-uk',
-    targetRegion: 'europe',
-    flag: '🇩🇪',
-    country: 'Germany',
-    universityLocation: 'Berlin · Munich · Hamburg · Cologne',
-    programsLabel: 'Undergraduate · Masters (ALL Levels)',
-    highlight: 'Public and applied sciences university tracks, engineering degrees, and guided APS & Blocked Account setup.',
-    popularUniversities: 'IU International, BSBI, Munich Business School, German TU Tracks',
-    visaPostStudy: '18-month German Job Seeker Permit',
-    image: DESTINATION_LANDMARK_IMAGES.germany.src,
-    imageAlt: DESTINATION_LANDMARK_IMAGES.germany.alt,
-  },
-  {
-    id: 'netherlands-belgium',
-    category: 'europe-uk',
-    targetRegion: 'europe',
-    flag: '🇳🇱 🇧🇪',
-    country: 'Netherlands & Belgium',
-    universityLocation: 'Amsterdam · Apeldoorn · Brussels',
-    programsLabel: 'Undergraduate · Masters (ALL Levels)',
-    highlight: 'Research-led Dutch and Belgian business and technology programs with 20 hrs/week EU student work rights.',
-    popularUniversities: 'Wittenborg University of Applied Sciences, United Business Institutes (UBI)',
-    visaPostStudy: 'EU Orientation Year Residence Track',
-    image: DESTINATION_LANDMARK_IMAGES.netherlandsBelgium.src,
-    imageAlt: DESTINATION_LANDMARK_IMAGES.netherlandsBelgium.alt,
-  },
-  {
-    id: 'spain',
-    category: 'europe-uk',
-    targetRegion: 'europe',
-    flag: '🇪🇸',
-    country: 'Spain',
-    universityLocation: 'Barcelona · Madrid · Murcia',
-    programsLabel: 'Undergraduate · Masters (ALL Levels)',
-    highlight: 'Accredited Spanish business, hospitality, architecture, and design degrees taught in English across vibrant hubs.',
-    popularUniversities: 'Universidad Europea, UCAM, EAE Business School, European University Barcelona',
-    visaPostStudy: 'Post-Study Job Search & EU Residence Tracks',
-    image: DESTINATION_LANDMARK_IMAGES.spain.src,
-    imageAlt: DESTINATION_LANDMARK_IMAGES.spain.alt,
-  },
-  {
-    id: 'australia',
-    category: 'australia-canada',
-    targetRegion: 'australia',
-    flag: '🇦🇺',
-    country: 'Australia',
-    universityLocation: 'Sydney · Melbourne · Brisbane · Perth',
-    programsLabel: 'Undergraduate · Masters (ALL Levels)',
-    highlight: 'Group of Eight academic excellence, institutional merit bursaries, and thorough Genuine Student (GS) preparation.',
-    popularUniversities: 'University of Sydney, UNSW Sydney, University of Queensland, Deakin',
-    visaPostStudy: '2–4 Year Subclass 485 Post-Study Work',
-    image: DESTINATION_LANDMARK_IMAGES.australia.src,
-    imageAlt: DESTINATION_LANDMARK_IMAGES.australia.alt,
-  },
-  {
-    id: 'canada',
-    category: 'australia-canada',
-    targetRegion: 'canada',
-    flag: '🇨🇦',
-    country: 'Canada',
-    universityLocation: 'Toronto · Waterloo · Ottawa · Vancouver',
-    programsLabel: 'Undergraduate · Masters (ALL Levels)',
-    highlight: 'Co-op work-integrated degrees, paid campus placements, and clear Post-Graduation Work Permit (PGWP) routes.',
-    popularUniversities: 'University of Waterloo, University of Ottawa, Manitoba, Memorial',
-    visaPostStudy: 'Up to 3-year PGWP & PR Pathways',
-    image: DESTINATION_LANDMARK_IMAGES.canada.src,
-    imageAlt: DESTINATION_LANDMARK_IMAGES.canada.alt,
-  },
-  {
-    id: 'south-korea',
-    category: 'east-asia',
-    targetRegion: 'east-asia',
-    flag: '🇰🇷',
-    country: 'South Korea',
-    universityLocation: 'Seoul · Busan · Daejeon',
-    programsLabel: 'Undergraduate · Masters (ALL Levels)',
-    highlight: 'Global Korea Scholarship (GKS) mentoring and English-taught engineering, AI, and international affairs campuses.',
-    popularUniversities: 'Yonsei University (Underwood), Korean Research & STEM Hubs',
-    visaPostStudy: 'D-10 Post-Graduation Job-Seeking Visa',
-    image: DESTINATION_LANDMARK_IMAGES.southKorea.src,
-    imageAlt: DESTINATION_LANDMARK_IMAGES.southKorea.alt,
-  },
-  {
-    id: 'china',
-    category: 'east-asia',
-    targetRegion: 'east-asia',
-    flag: '🇨🇳',
-    country: 'China',
-    universityLocation: 'Shanghai · Beijing · Nanjing · Hangzhou',
-    programsLabel: 'Undergraduate · Masters (ALL Levels)',
-    highlight: 'Chinese Government Scholarship pathways alongside English-taught MBBS, civil engineering, and commerce programs.',
-    popularUniversities: 'Recognized Chinese Public Engineering & Medical Universities',
-    visaPostStudy: 'Graduate Internship & Talent Visa Pathways',
-    image: DESTINATION_LANDMARK_IMAGES.china.src,
-    imageAlt: DESTINATION_LANDMARK_IMAGES.china.alt,
-  },
-];
-
-const CORE_PILLARS = [
-  {
-    icon: GraduationCap,
-    title: 'University Admission',
+    number: '01.',
+    target: 'destinations',
+    title: 'Study Destinations & University Directories',
+    subtitle: '576+ Indexed Universities · 7 Global Corridors',
     description:
-      'Profile-matched shortlisting across 576+ indexed universities, Statement of Purpose (SOP) editing, and fast-track offer processing.',
-    accent: 'border-indigo-400/35 bg-indigo-500/20 text-indigo-200',
-    image: SERVICE_LIFESTYLE_IMAGES.counseling.src,
-    imageAlt: SERVICE_LIFESTYLE_IMAGES.counseling.alt,
+      'Compare accredited universities, city locations, entry pathways, and post-study work rights across Malaysia, UK, Europe, Australia, Canada, and East Asia.',
+    actionLabel: 'Explore Destinations',
+    icon: Globe2,
+    accent: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200',
+    spanClass: 'lg:col-span-7',
+    quickRegions: [
+      { id: 'malaysia', label: 'Malaysia' },
+      { id: 'uk', label: 'United Kingdom' },
+      { id: 'europe', label: 'Europe' },
+      { id: 'canada', label: 'Canada' },
+      { id: 'australia', label: 'Australia' },
+      { id: 'usa', label: 'USA' },
+    ],
   },
   {
-    icon: ShieldCheck,
-    title: 'Visa Processing',
+    number: '02.',
+    target: 'scholarships',
+    title: 'Scholarships & Government Grants',
+    subtitle: `${GLOBAL_SCHOLARSHIPS.length} Indexed Awards`,
     description:
-      'Country-specific documentation audits for EMGS Malaysia, German APS & Blocked Accounts, UKVI CAS, Canadian Permits, and F-1 interviews.',
-    accent: 'border-cyan-400/35 bg-cyan-500/20 text-cyan-200',
-    image: SERVICE_LIFESTYLE_IMAGES.visaPassport.src,
-    imageAlt: SERVICE_LIFESTYLE_IMAGES.visaPassport.alt,
-  },
-  {
-    icon: BookOpenCheck,
-    title: 'IELTS Guidance',
-    description:
-      'Targeted IELTS score strategy, English proficiency planning, and MOI or university-specific waiver eligibility checks.',
-    accent: 'border-sky-400/35 bg-sky-500/20 text-sky-200',
-    image: SERVICE_LIFESTYLE_IMAGES.ieltsLibrary.src,
-    imageAlt: SERVICE_LIFESTYLE_IMAGES.ieltsLibrary.alt,
-  },
-  {
+      'Filter government fellowships, Chevening, GREAT, DAAD, Erasmus Mundus, GKS, and institutional merit waivers by country and degree level.',
+    actionLabel: 'Browse Scholarships',
     icon: Award,
-    title: 'Scholarship Assistance',
-    description:
-      'Strategic applications across 99+ indexed awards including Chevening, GREAT, DAAD, GKS, Study in Canada, MIS, and merit waivers.',
-    accent: 'border-amber-400/35 bg-amber-500/20 text-amber-200',
-    image: SERVICE_LIFESTYLE_IMAGES.scholarshipAdvisory.src,
-    imageAlt: SERVICE_LIFESTYLE_IMAGES.scholarshipAdvisory.alt,
+    accent: 'border-amber-400/35 bg-amber-500/15 text-amber-200',
+    spanClass: 'lg:col-span-5',
   },
+  {
+    number: '03.',
+    target: 'services',
+    title: 'End-to-End Advisory Tracks',
+    subtitle: '4 Structured Services',
+    description:
+      'Dedicated support covering Career & Course Counseling, University Applications, IELTS Preparation, and Embassy Visa Compliance Audits.',
+    actionLabel: 'View Services',
+    icon: BookOpenCheck,
+    accent: 'border-indigo-400/35 bg-indigo-500/15 text-indigo-200',
+    spanClass: 'lg:col-span-4',
+  },
+  {
+    number: '04.',
+    target: 'stories',
+    title: 'Verified Student Outcomes',
+    subtitle: 'Admissions & Visa Approvals',
+    description:
+      'Review real admissions outcomes, Erasmus Mundus awards, and visa approvals secured by students guided through our process.',
+    actionLabel: 'Read Student Stories',
+    icon: ShieldCheck,
+    accent: 'border-sky-400/35 bg-sky-500/15 text-sky-200',
+    spanClass: 'lg:col-span-4',
+  },
+  {
+    number: '05.',
+    target: 'about',
+    title: 'Leadership & Accreditation',
+    subtitle: 'A Concern of Sunshine Education',
+    description:
+      'Led by Samir Rahman (MSc, LSE) with over 15 years in international education, SAT Center #74108 supervision, and diplomatic delegations.',
+    actionLabel: 'Meet Our Leadership',
+    icon: Users,
+    accent: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200',
+    spanClass: 'lg:col-span-4',
+  },
+  {
+    number: '06.',
+    target: 'contact',
+    title: '1-on-1 Profile Diagnostic & Consultation',
+    subtitle: 'Online & In-Office Advisory · Dhaka, Chattogram & Khulna',
+    description:
+      'Schedule an interactive profile assessment via Google Meet, Zoom, WhatsApp Video, or in person at our regional advisory desks.',
+    actionLabel: 'Book Free Session',
+    icon: CalendarCheck,
+    accent: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200',
+    spanClass: 'lg:col-span-12',
+  },
+];
+
+const WORKFLOW_STAGES = [
+  {
+    step: '01',
+    duration: 'Within 48 Hours',
+    title: 'Academic & Budget Diagnostic',
+    detail:
+      'Evaluate grades, IELTS or SAT scores, and annual budget within 48 hours to lock in realistic country and university targets with transparent tuition math.',
+    checklist: [
+      'Transcript & GPA equivalence review across target countries',
+      'Tuition & living-cost comparison tailored to family budget',
+      'Curated shortlist of 4–6 reach, match, and safe partner campuses',
+    ],
+  },
+  {
+    step: '02',
+    duration: 'Weeks 1 – 4',
+    title: 'Applications & Scholarship Filing',
+    detail:
+      'Prepare polished statements of purpose, verify academic credentials, and submit university admissions alongside eligible merit or government bursaries.',
+    checklist: [
+      'Structured Statement of Purpose & academic CV editing',
+      'Direct university portal filing & admission offer follow-up',
+      'Simultaneous Chevening, DAAD, Erasmus, or university bursary submission',
+    ],
+  },
+  {
+    step: '03',
+    duration: 'Pre-Departure',
+    title: 'Visa Compliance Audit & Arrival',
+    detail:
+      'Complete EMGS, UKVI CAS, German APS, or study-permit financial checks, credibility mock interviews, housing booking, and pre-departure briefing.',
+    checklist: [
+      'Two-tier line-by-line sponsor bank & affidavit compliance audit',
+      '1-on-1 embassy & university credibility mock interviews',
+      'Airport pickup coordination, student housing & local banking setup',
+    ],
+  },
+];
+
+const HERO_CORRIDORS: {
+  id: DestinationRegionId;
+  label: string;
+}[] = [
+  { id: 'malaysia', label: 'Malaysia' },
+  { id: 'europe', label: 'Europe' },
+  { id: 'uk', label: 'UK' },
+  { id: 'canada', label: 'Canada' },
+  { id: 'australia', label: 'Australia' },
+  { id: 'usa', label: 'USA' },
 ];
 
 export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
-  const [explorerFilter, setExplorerFilter] = useState<ExplorerCategory>('all');
-  const [partnerRegion, setPartnerRegion] = useState<
-    'all' | UniversityNetworkRegionId
-  >('all');
-  const [partnerSearch, setPartnerSearch] = useState('');
-  const [expandPartnerList, setExpandPartnerList] = useState(false);
+  const [heroCorridor, setHeroCorridor] =
+    useState<DestinationRegionId>('malaysia');
+  const [spotlightIndex, setSpotlightIndex] = useState(0);
+  const [activeStageIdx, setActiveStageIdx] = useState(0);
 
-  const featuredStories = STUDENT_STORIES.slice(0, 3);
+  const featuredAlumni = STUDENT_STORIES.slice(0, 6);
+  const activeCorridorMeta =
+    STUDY_DESTINATIONS.find((d) => d.id === heroCorridor) ??
+    STUDY_DESTINATIONS[0];
+  const activeAlumni =
+    featuredAlumni[spotlightIndex % featuredAlumni.length] ?? STUDENT_STORIES[0];
+  const activeStage = WORKFLOW_STAGES[activeStageIdx] ?? WORKFLOW_STAGES[0];
 
-  const visibleExplorerCards = useMemo(() => {
-    if (explorerFilter === 'all') return EXPLORER_DESTINATIONS;
-    return EXPLORER_DESTINATIONS.filter((d) => d.category === explorerFilter);
-  }, [explorerFilter]);
+  const partnerRowOne = OFFICIAL_PARTNERS.slice(0, 13);
+  const partnerRowTwo = OFFICIAL_PARTNERS.slice(13);
 
-  const filteredPartnerGroups = useMemo(() => {
-    const q = partnerSearch.trim().toLowerCase();
-    return ALL_WEBSITE_UNIVERSITIES_GROUPS.filter(
-      (grp) => partnerRegion === 'all' || grp.id === partnerRegion
-    )
-      .map((grp) => ({
-        ...grp,
-        universities: q
-          ? grp.universities.filter(
-              (u) =>
-                u.name.toLowerCase().includes(q) ||
-                u.location.toLowerCase().includes(q)
-            )
-          : grp.universities,
-      }))
-      .filter((grp) => grp.universities.length > 0);
-  }, [partnerRegion, partnerSearch]);
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReducedMotion) return;
 
-  const visibleEnlistedCount = useMemo(
-    () =>
-      filteredPartnerGroups.reduce(
-        (sum, grp) => sum + grp.universities.length,
-        0
-      ),
-    [filteredPartnerGroups]
-  );
+    const timer = window.setInterval(() => {
+      setSpotlightIndex((prev) => (prev + 1) % featuredAlumni.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [featuredAlumni.length]);
 
-  const scrollToAssessment = () => {
-    const el = document.getElementById('book-assessment');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      onNavigate('contact');
+  const handleOpenCorridor = (corridorId: DestinationRegionId) => {
+    if (onSelectDestination) {
+      onSelectDestination(corridorId);
     }
+    onNavigate('destinations');
   };
 
   return (
     <div className="bg-transparent text-white">
-      {/* 1. Hero Section (Transparent so fixed flight-route motion graphics shine through) */}
+      {/* Layer 1: Dynamic Hero Showcase & Corridor Preview */}
       <section className="relative border-b border-white/10 bg-transparent text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Column: Core Proposition + Live Corridor Switcher */}
             <div className="flex flex-col justify-center lg:col-span-6">
-              <p className="text-xs font-semibold tracking-wide text-cyan-300/95">
+              <p className="text-xs font-semibold tracking-wide text-cyan-300">
                 Malaysia <span aria-hidden="true">·</span> Europe{' '}
-                <span aria-hidden="true">·</span> South Korea{' '}
-                <span aria-hidden="true">·</span> China{' '}
-                <span aria-hidden="true">·</span> Australia{' '}
-                <span aria-hidden="true">·</span> Canada
+                <span aria-hidden="true">·</span> United Kingdom{' '}
+                <span aria-hidden="true">·</span> Canada{' '}
+                <span aria-hidden="true">·</span> Australia
               </p>
 
-              <h1 className="mt-4 font-display text-[clamp(2.25rem,4.2vw,3.65rem)] leading-[1.08] font-bold tracking-tight text-white [text-wrap:balance]">
+              <h1 className="mt-3 font-display text-[clamp(2.25rem,4.1vw,3.65rem)] leading-[1.08] font-bold tracking-tight text-white [text-wrap:balance]">
                 Your Global Campus Awaits – Study Abroad with Experts
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                From university shortlisting, IELTS preparation, and merit scholarships to embassy visa approval, Global Education Expert (GEX) guides international students every step of the way.
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                From university shortlisting, IELTS preparation, and merit scholarships to embassy visa approval, Global Education Expert guides international students every step of the way.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              {/* Interactive Corridor Preview Strip */}
+              <div className="mt-6 rounded-xl border border-white/10 bg-[#0B1120]/65 p-4 backdrop-blur-xl">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-slate-300">
+                    Live Corridor Preview
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleOpenCorridor(heroCorridor)}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-300 transition-colors hover:text-white"
+                  >
+                    <span>Open {activeCorridorMeta.regionLabel} Guide</span>
+                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <div
+                  role="group"
+                  aria-label="Preview study destination corridors"
+                  className="mt-2.5 flex flex-wrap gap-1.5"
+                >
+                  {HERO_CORRIDORS.map((item) => {
+                    const active = heroCorridor === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setHeroCorridor(item.id)}
+                        aria-pressed={active}
+                        className={`min-h-[36px] rounded-md px-3 py-1 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                          active
+                            ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-[0_0_14px_rgba(6,182,212,0.35)]'
+                            : 'border border-white/10 bg-white/5 text-slate-300 hover:border-cyan-400/40 hover:text-white'
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5 text-xs text-slate-300">
+                  <span>
+                    Intakes:{' '}
+                    <strong className="font-medium text-white">
+                      {activeCorridorMeta.intakeWindows}
+                    </strong>
+                  </span>
+                  <span className="text-amber-300 font-medium">
+                    {activeCorridorMeta.postStudyWork}
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
-                  onClick={() => onNavigate('destinations')}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_20px_rgba(79,70,229,0.4)] transition-all duration-200 hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                  onClick={() => onNavigate('contact')}
+                  className="cta-sheen inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_20px_rgba(79,70,229,0.45)] transition-all duration-200 hover:shadow-[0_0_30px_rgba(6,182,212,0.65)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
                 >
-                  <span>Explore Destinations</span>
+                  <span>Book Free Consultation</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
-                  onClick={scrollToAssessment}
+                  onClick={() => onNavigate('destinations')}
                   className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-[#0B1120]/60 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xl transition-all hover:border-cyan-400/50 hover:bg-white/10 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  Book Free Assessment
+                  Explore 576+ Universities
                 </button>
               </div>
             </div>
 
-            {/* Real Campus & Airport Travel Photography Collage inside Frosted Glass Frames */}
-            <div className="lg:col-span-6">
-              <div className="relative grid gap-4 sm:grid-cols-12 lg:min-h-[390px]">
-                {/* Primary Card: Smiling International University Students on Campus */}
-                <div className="group relative overflow-hidden rounded-2xl border border-white/15 bg-[#0B1120]/60 shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 sm:col-span-7 lg:col-span-8">
-                  <div className="relative aspect-[4/3] h-full w-full overflow-hidden">
+            {/* Right Column: Interactive Campus Collage + Live Alumni Outcome Spotlight */}
+            <div className="flex flex-col justify-between gap-4 lg:col-span-6">
+              <div className="grid flex-1 gap-4 sm:grid-cols-12">
+                <div className="group relative overflow-hidden rounded-2xl border border-white/15 bg-[#0B1120]/60 shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 sm:col-span-7">
+                  <div className="relative aspect-[4/3] h-full min-h-[250px] w-full overflow-hidden">
                     <ResilientImage
-                      src={HERO_COLLAGE_IMAGES.campusStudents.src}
-                      alt={HERO_COLLAGE_IMAGES.campusStudents.alt}
-                      fallbackSrc={PHOTO_FALLBACK_SRC}
-                      fallbackTitle="International Campus Life"
+                      src={activeCorridorMeta.image}
+                      alt={activeCorridorMeta.imageAlt}
+                      fallbackSrc={HERO_COLLAGE_IMAGES.campusStudents.src}
+                      fallbackTitle={activeCorridorMeta.regionLabel}
                       loading="eager"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
@@ -352,24 +340,21 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                     <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
                       <div className="flex items-center gap-2 text-xs font-semibold text-cyan-300">
                         <GraduationCap className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        <span>
-                          <AnimatedCounter value={576} immediate /> Partner Universities
-                        </span>
+                        <span>{activeCorridorMeta.regionLabel}</span>
                       </div>
-                      <p className="mt-1 font-display text-sm font-bold text-white sm:text-base">
-                        Sunny Global Campuses · ALL Study Levels
+                      <p className="mt-1 font-display text-base font-bold text-white">
+                        {activeCorridorMeta.title}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-300">
-                        Malaysia, UK, Europe, Australia, Canada &amp; East Asia
+                        {activeCorridorMeta.levelsSupported.join(' · ')}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                {/* Secondary Stacked Card: International Airport Departure & Scholarships */}
-                <div className="flex flex-col gap-4 sm:col-span-5 lg:col-span-4">
+                <div className="flex flex-col gap-4 sm:col-span-5">
                   <div className="group relative flex-1 overflow-hidden rounded-2xl border border-white/15 bg-[#0B1120]/60 shadow-[0_18px_45px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50">
-                    <div className="relative aspect-[4/3] h-full min-h-[190px] w-full overflow-hidden">
+                    <div className="relative aspect-[4/3] h-full min-h-[160px] w-full overflow-hidden">
                       <ResilientImage
                         src={HERO_COLLAGE_IMAGES.airportTravel.src}
                         alt={HERO_COLLAGE_IMAGES.airportTravel.alt}
@@ -387,519 +372,438 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                           <Plane className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>Departure Ready</span>
                         </div>
-                        <p className="mt-0.5 font-display text-xs font-bold text-white">
+                        <p className="mt-0.5 font-display text-sm font-bold text-white">
                           <AnimatedCounter value="98%" immediate /> Visa Success
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-white/15 bg-[#0B1120]/65 px-4 py-3.5 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/10">
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-400/30 bg-amber-400/15 text-amber-300">
-                        <Compass className="h-4 w-4" aria-hidden="true" />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold text-white">
-                          <AnimatedCounter value="99+" immediate /> Fellowships
-                        </p>
-                        <p className="text-[11px] text-slate-300">
-                          Merit &amp; Govt Grants
-                        </p>
+                  {/* Interactive Alumni Outcome Spotlight Card */}
+                  <div className="rounded-2xl border border-white/15 bg-[#0B1120]/75 p-4 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-semibold tracking-wide text-amber-300">
+                        Verified Student Outcome
+                      </span>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSpotlightIndex(
+                              (prev) =>
+                                (prev - 1 + featuredAlumni.length) %
+                                featuredAlumni.length
+                            )
+                          }
+                          aria-label="Previous alumni outcome"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
+                        >
+                          <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSpotlightIndex(
+                              (prev) => (prev + 1) % featuredAlumni.length
+                            )
+                          }
+                          aria-label="Next alumni outcome"
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
+                        >
+                          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
                       </div>
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('stories')}
+                      className="mt-2.5 flex w-full items-center gap-3 text-left group/alumni"
+                    >
+                      <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-cyan-400/40 bg-[#0B1120]">
+                        {activeAlumni.portraitImage ? (
+                          <img
+                            src={activeAlumni.portraitImage}
+                            alt={activeAlumni.studentName}
+                            referrerPolicy="no-referrer"
+                            className="h-full w-full object-cover object-top"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center text-xs font-bold text-cyan-300">
+                            {activeAlumni.studentName.slice(0, 2).toUpperCase()}
+                          </div>
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-display text-xs font-bold text-white group-hover/alumni:text-cyan-300 transition-colors">
+                          {activeAlumni.studentName}
+                        </p>
+                        <p className="truncate text-[11px] text-cyan-200">
+                          {activeAlumni.university}
+                        </p>
+                        <p className="truncate text-[11px] text-slate-400">
+                          {activeAlumni.destinationLabel} · {activeAlumni.outcomeMetric}
+                        </p>
+                      </div>
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Full-Width 4-Column Trust Metrics Strip */}
-          <div className="mt-12 grid grid-cols-2 divide-y divide-white/10 rounded-xl border border-white/10 bg-[#0B1120]/60 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-            {TRUST_METRICS.map((metric) => (
-              <div
-                key={metric.label}
-                className="px-5 py-5 transition-colors hover:bg-white/5 sm:px-6"
-              >
-                <p className="font-display text-2xl font-bold tracking-tight text-white tabular-nums sm:text-3xl">
-                  <AnimatedCounter value={metric.value} immediate />
-                </p>
-                <p className="mt-1 text-sm font-semibold text-slate-100">
-                  {metric.label}
-                </p>
-                <p className="mt-0.5 text-xs text-slate-400">{metric.context}</p>
-              </div>
-            ))}
-          </div>
+          {/* 4-Column Trust Metrics Strip */}
+          <SpotlightCard className="mt-10 rounded-xl border border-white/10 bg-[#0B1120]/60 backdrop-blur-xl hover:border-cyan-400/50">
+            <div className="grid grid-cols-2 divide-y divide-white/10 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+              {TRUST_METRICS.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="px-5 py-5 transition-colors hover:bg-white/[0.04] sm:px-6"
+                >
+                  <p className="font-display text-2xl font-bold tracking-tight text-white tabular-nums sm:text-3xl">
+                    <AnimatedCounter value={metric.value} immediate />
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-slate-100">
+                    {metric.label}
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-400">{metric.context}</p>
+                </div>
+              ))}
+            </div>
+          </SpotlightCard>
+
+          {/* Interactive Study Abroad Pathfinder */}
+          <StudyPathfinder
+            onNavigate={onNavigate}
+            onSelectDestination={onSelectDestination}
+          />
         </div>
       </section>
 
-      {/* 2. Destinations Explorer Section (Transparent Wrapper + Landmark Photography Cards) */}
+      {/* Layer 2: Asymmetric Bento Showcase of Dedicated Consultancy Workspaces */}
       <section className="mx-auto max-w-7xl bg-transparent px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <ScrollReveal>
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-wide text-cyan-300">
-                Destinations Explorer
+                Structured Advisory Platform
               </p>
               <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white [text-wrap:balance] sm:text-3xl">
-                Compare degree pathways, locations, and post-study work rights across continents.
+                Every stage of your study abroad journey in dedicated workspaces.
               </h2>
             </div>
-
-            <div
-              role="group"
-              aria-label="Filter study destinations"
-              className="flex flex-wrap items-center gap-1 self-start rounded-lg border border-white/10 bg-[#0B1120]/60 p-1 backdrop-blur-xl"
-            >
-              {EXPLORER_FILTERS.map((filter) => {
-                const active = explorerFilter === filter.id;
-                return (
-                  <button
-                    key={filter.id}
-                    type="button"
-                    onClick={() => setExplorerFilter(filter.id)}
-                    className={`min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
-                      active
-                        ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-[0_0_14px_rgba(6,182,212,0.35)]'
-                        : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                    }`}
-                  >
-                    {filter.label}
-                  </button>
-                );
-              })}
-            </div>
+            <p className="max-w-sm text-xs leading-relaxed text-slate-400 sm:text-right">
+              Explore regional admissions directories, scholarship registries, visa compliance workflows, and verified placements.
+            </p>
           </div>
         </ScrollReveal>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleExplorerCards.map((dest, idx) => (
-            <ScrollReveal key={dest.id} staggerIndex={idx % 3} className="h-full">
-              <article className="group flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#0B1120]/60 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/10 hover:shadow-[0_0_24px_rgba(6,182,212,0.16)]">
-                <div>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
-                    <ResilientImage
-                      src={dest.image}
-                      alt={dest.imageAlt}
-                      fallbackSrc={PHOTO_FALLBACK_SRC}
-                      fallbackTitle={dest.country}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/40 to-transparent"
-                      aria-hidden="true"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4">
-                      <div>
-                        <p className="text-xs font-medium text-cyan-300">
-                          {dest.universityLocation}
-                        </p>
-                        <h3 className="mt-0.5 font-display text-lg font-bold text-white">
-                          {dest.country}
-                        </h3>
+        <div className="mt-10 grid gap-5 lg:grid-cols-12">
+          {ADVISORY_PILLARS.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <ScrollReveal
+                key={pillar.number}
+                staggerIndex={idx % 3}
+                className={`h-full ${pillar.spanClass}`}
+              >
+                <SpotlightCard
+                  as="article"
+                  className="h-full rounded-xl border border-white/10 bg-[#0B1120]/60 p-6 backdrop-blur-xl hover:border-cyan-400/50"
+                >
+                  <div className="flex h-full flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-mono text-xs font-semibold text-cyan-300 tabular-nums">
+                          {pillar.number} {pillar.subtitle}
+                        </span>
+                        <div
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border backdrop-blur-md ${pillar.accent}`}
+                        >
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </div>
                       </div>
-                      <span className="text-2xl leading-none" aria-hidden="true">
-                        {dest.flag}
-                      </span>
+
+                      <h3 className="mt-4 font-display text-lg font-bold text-white sm:text-xl">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                        {pillar.description}
+                      </p>
+
+                      {pillar.quickRegions && (
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {pillar.quickRegions.map((reg) => (
+                            <button
+                              key={reg.id}
+                              type="button"
+                              onClick={() => handleOpenCorridor(reg.id)}
+                              className="min-h-[34px] rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-white whitespace-nowrap shrink-0"
+                            >
+                              {reg.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="mt-6 border-t border-white/10 pt-4">
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(pillar.target)}
+                        className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-white whitespace-nowrap shrink-0"
+                      >
+                        <span>{pillar.actionLabel}</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
                     </div>
                   </div>
-
-                  <div className="p-5">
-                    <p className="text-xs font-semibold text-amber-300">
-                      {dest.programsLabel}
-                    </p>
-
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                      {dest.highlight}
-                    </p>
-
-                    <div className="mt-4 border-t border-white/10 pt-3 text-xs text-slate-400">
-                      <p className="font-semibold text-slate-200">Popular Universities:</p>
-                      <p className="mt-0.5 leading-relaxed">{dest.popularUniversities}</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between border-t border-white/10 px-5 py-4">
-                  <span className="text-[11px] font-medium text-slate-400">
-                    {dest.visaPostStudy}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (onSelectDestination) {
-                        onSelectDestination(dest.targetRegion);
-                      }
-                      onNavigate('destinations');
-                    }}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-300 transition-colors hover:text-white whitespace-nowrap shrink-0"
-                  >
-                    <span>Explore</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-            </ScrollReveal>
-          ))}
+                </SpotlightCard>
+              </ScrollReveal>
+            );
+          })}
         </div>
 
-        <ScrollReveal className="mt-8 flex justify-end">
-          <button
-            type="button"
-            onClick={() => onNavigate('destinations')}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline whitespace-nowrap shrink-0"
-          >
-            <span>
-              Browse All <AnimatedCounter value={576} /> Indexed Universities &amp; Flagship Programs
-            </span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+        {/* Continuous Dual-Track Showcase of All 25 Partner Institutions */}
+        <ScrollReveal>
+          <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-[#0B1120]/65 p-6 backdrop-blur-xl transition-colors duration-300 hover:border-cyan-400/45 sm:p-8">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-semibold tracking-wide text-cyan-300">
+                  Our Partners · Hover Any Track to Pause
+                </p>
+                <h3 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
+                  Official Global University Partners ({OFFICIAL_PARTNERS.length})
+                </h3>
+                <p className="mt-1 text-xs text-slate-300 sm:text-sm">
+                  Direct application channels with accredited institutions across Canada, USA, Europe, Australia, New Zealand, and Malaysia.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('partners')}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-200 transition-colors hover:bg-cyan-500/25 hover:text-white whitespace-nowrap shrink-0"
+              >
+                <span>View All {OFFICIAL_PARTNERS.length} Partners</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="marquee-wrapper mt-6 space-y-3 overflow-hidden">
+              <div className="flex w-max gap-3 animate-marquee">
+                {[...partnerRowOne, ...partnerRowOne].map((partner, idx) => (
+                  <button
+                    key={`r1-${partner.id}-${idx}`}
+                    type="button"
+                    onClick={() => onNavigate('partners')}
+                    title={`${partner.name} (${partner.country})`}
+                    className="flex h-20 w-44 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/95 p-3 transition-transform duration-200 hover:-translate-y-0.5 hover:border-cyan-400"
+                  >
+                    <img
+                      src={partner.image}
+                      alt={`${partner.name} logo`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-contain"
+                    />
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex w-max gap-3 animate-marquee-reverse">
+                {[...partnerRowTwo, ...partnerRowTwo].map((partner, idx) => (
+                  <button
+                    key={`r2-${partner.id}-${idx}`}
+                    type="button"
+                    onClick={() => onNavigate('partners')}
+                    title={`${partner.name} (${partner.country})`}
+                    className="flex h-20 w-44 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/95 p-3 transition-transform duration-200 hover:-translate-y-0.5 hover:border-cyan-400"
+                  >
+                    <img
+                      src={partner.image}
+                      alt={`${partner.name} logo`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-contain"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         </ScrollReveal>
       </section>
 
-      {/* 3. Core Services Section (Transparent Wrapper + Lifestyle Photography Cards) */}
+      {/* Layer 3: Interactive 3-Stage Admissions Explorer */}
       <section className="border-y border-white/10 bg-transparent">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
           <ScrollReveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
+              <div>
                 <p className="text-xs font-semibold tracking-wide text-cyan-300">
-                  Core Services
+                  Interactive Admissions Roadmap
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white [text-wrap:balance] sm:text-3xl">
-                  End-to-end study abroad advisory from IELTS preparation to visa approval.
+                <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  Three disciplined stages from profile review to campus arrival.
                 </h2>
               </div>
-
               <button
                 type="button"
                 onClick={() => onNavigate('services')}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-[#0B1120]/60 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-xl transition-all hover:border-cyan-400/50 hover:bg-white/10 whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline whitespace-nowrap shrink-0"
               >
-                <span>
-                  Explore Services &amp; <AnimatedCounter value={99} /> Scholarships
-                </span>
+                <span>View Full Process &amp; Readiness Check</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </ScrollReveal>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {CORE_PILLARS.map((pillar, idx) => {
-              const Icon = pillar.icon;
-              return (
-                <ScrollReveal key={pillar.title} staggerIndex={idx} className="h-full">
-                  <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0B1120]/60 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/10 hover:shadow-[0_0_24px_rgba(6,182,212,0.14)]">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden">
-                      <ResilientImage
-                        src={pillar.image}
-                        alt={pillar.imageAlt}
-                        fallbackSrc={PHOTO_FALLBACK_SRC}
-                        fallbackTitle={pillar.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/40 to-transparent"
-                        aria-hidden="true"
-                      />
-                      <div
-                        className={`absolute bottom-3 left-4 flex h-9 w-9 items-center justify-center rounded-lg border backdrop-blur-md ${pillar.accent}`}
-                      >
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </div>
-                    </div>
-
-                    <div className="flex flex-1 flex-col p-5">
-                      <h3 className="font-display text-lg font-semibold text-white">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                        {pillar.description}
-                      </p>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Partner Universities & Recognized Degree Networks Worldwide (Complete Website Roster) */}
-      <section
-        id="partners"
-        className="mx-auto max-w-7xl bg-transparent px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
-      >
-        <ScrollReveal>
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-wide text-cyan-300">
-                Global Institutional Network ·{' '}
-                <AnimatedCounter value={TOTAL_ENLISTED_UNIVERSITIES} /> Enlisted Universities
-              </p>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white [text-wrap:balance] sm:text-3xl">
-                Partner universities and recognized degree networks worldwide.
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('destinations')}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline whitespace-nowrap shrink-0"
-            >
-              <span>
-                View Scholarship &amp; Location Tables ({TOTAL_ENLISTED_UNIVERSITIES})
-              </span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        </ScrollReveal>
-
-        <ScrollReveal className="mt-8">
-          <div className="rounded-xl border border-white/10 bg-[#0B1120]/60 p-5 backdrop-blur-xl sm:p-6">
-            {/* Search & View Toggle Controls */}
-            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-              <div className="relative w-full lg:max-w-md">
-                <Search
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={partnerSearch}
-                  onChange={(e) => setPartnerSearch(e.target.value)}
-                  placeholder={`Search all ${TOTAL_ENLISTED_UNIVERSITIES} enlisted universities by name or location...`}
-                  aria-label="Search all enlisted universities worldwide"
-                  className="min-h-[42px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
-                />
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono text-xs text-slate-300 tabular-nums">
-                  Showing {visibleEnlistedCount} of {TOTAL_ENLISTED_UNIVERSITIES}{' '}
-                  universities
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setExpandPartnerList((prev) => !prev)}
-                  className="min-h-[38px] rounded-lg border border-cyan-400/35 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-cyan-200 transition-colors hover:border-cyan-400/70 hover:bg-white/10 whitespace-nowrap shrink-0"
-                >
-                  {expandPartnerList ? 'Compact Scroll View' : 'Expand All Universities'}
-                </button>
-              </div>
-            </div>
-
-            {/* Region Filter Tabs */}
-            <div
-              role="group"
-              aria-label="Filter enlisted universities by region"
-              className="mt-4 flex flex-wrap items-center gap-1 rounded-lg border border-white/10 bg-[#0B1120]/70 p-1"
-            >
-              <button
-                type="button"
-                onClick={() => setPartnerRegion('all')}
-                className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 tabular-nums ${
-                  partnerRegion === 'all'
-                    ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-sm'
-                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                }`}
-              >
-                All Regions ({TOTAL_ENLISTED_UNIVERSITIES})
-              </button>
-              {ALL_WEBSITE_UNIVERSITIES_GROUPS.map((grp) => {
-                const active = partnerRegion === grp.id;
+          <div className="mt-8 grid gap-6 lg:grid-cols-12">
+            {/* Stage Selector Buttons */}
+            <div className="space-y-3 lg:col-span-5">
+              {WORKFLOW_STAGES.map((stage, idx) => {
+                const active = activeStageIdx === idx;
                 return (
                   <button
-                    key={grp.id}
+                    key={stage.step}
                     type="button"
-                    onClick={() => setPartnerRegion(grp.id)}
-                    className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 tabular-nums ${
+                    onClick={() => setActiveStageIdx(idx)}
+                    aria-pressed={active}
+                    className={`w-full rounded-xl border p-5 text-left transition-all duration-200 ${
                       active
-                        ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-sm'
-                        : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                        ? 'border-cyan-400/70 bg-gradient-to-r from-[#4F46E5]/20 to-[#06B6D4]/20 shadow-[0_0_24px_rgba(6,182,212,0.18)]'
+                        : 'border-white/10 bg-[#0B1120]/60 hover:border-white/25 hover:bg-white/5'
                     }`}
                   >
-                    {grp.regionLabel} ({grp.universities.length})
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs font-semibold text-amber-300 tabular-nums">
+                        Stage {stage.step}
+                      </span>
+                      <span className="text-xs font-medium text-cyan-300">
+                        {stage.duration}
+                      </span>
+                    </div>
+                    <h3 className="mt-1.5 font-display text-base font-bold text-white">
+                      {stage.title}
+                    </h3>
                   </button>
                 );
               })}
             </div>
 
-            {/* Complete Enlisted Universities Roster */}
-            <div
-              className={`mt-6 space-y-8 ${
-                expandPartnerList
-                  ? ''
-                  : 'max-h-[600px] overflow-y-auto pr-2'
-              }`}
-            >
-              {filteredPartnerGroups.length === 0 ? (
-                <p className="rounded-lg border border-white/10 bg-[#0B1120]/50 px-4 py-10 text-center text-sm text-slate-400">
-                  No universities matched your search term. Clear the search box to browse all {TOTAL_ENLISTED_UNIVERSITIES} universities.
-                </p>
-              ) : (
-                filteredPartnerGroups.map((group) => (
-                  <div key={group.id}>
-                    <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                      <div className="flex items-center gap-2.5">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-400/25 bg-indigo-500/15 text-indigo-300">
-                          <Building2 className="h-4 w-4" aria-hidden="true" />
-                        </div>
-                        <h3 className="font-display text-base font-bold text-white">
-                          {group.regionLabel}
-                        </h3>
-                      </div>
-                      <span className="font-mono text-xs text-cyan-300 tabular-nums">
-                        <AnimatedCounter value={group.universities.length} /> Universities
-                      </span>
-                    </div>
-
-                    <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                      {group.universities.map((uni, idx) => (
-                        <div
-                          key={`${group.id}-${uni.name}`}
-                          className="flex items-start gap-2.5 rounded-lg border border-white/10 bg-[#0B1120]/55 px-3.5 py-2.5 transition-colors hover:border-cyan-400/40 hover:bg-white/5"
-                        >
-                          <span className="mt-0.5 font-mono text-[11px] font-medium text-cyan-300/80 tabular-nums">
-                            {String(idx + 1).padStart(3, '0')}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-xs font-semibold text-white">
-                              {uni.name}
-                            </p>
-                            {uni.location && (
-                              <p className="mt-0.5 text-[11px] text-slate-400">
-                                {uni.location}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+            {/* Active Stage Detail Panel */}
+            <SpotlightCard className="rounded-2xl border border-white/15 bg-[#0B1120]/70 p-6 backdrop-blur-xl sm:p-8 lg:col-span-7">
+              <div className="flex h-full flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                    <span className="font-mono text-xs font-semibold text-amber-300 tabular-nums">
+                      Stage {activeStage.step} · {activeStage.duration}
+                    </span>
+                    <span className="text-xs font-medium text-cyan-300">
+                      Counselor Guided Milestone
+                    </span>
                   </div>
-                ))
-              )}
-            </div>
-          </div>
-        </ScrollReveal>
-      </section>
 
-      {/* 5. Student Testimonials / Success Stories (Blank Photo Placeholders) */}
-      <section className="border-y border-white/10 bg-transparent">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <ScrollReveal>
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
-                <p className="text-xs font-semibold tracking-wide text-cyan-300">
-                  Verified Admissions Outcomes
-                </p>
-                <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white [text-wrap:balance] sm:text-3xl">
-                  Verified admissions, Erasmus Mundus awards, and international placements.
-                </h2>
+                  <h3 className="mt-5 font-display text-2xl font-bold text-white">
+                    {activeStage.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                    {activeStage.detail}
+                  </p>
+
+                  <ul className="mt-6 space-y-3 border-t border-white/10 pt-5">
+                    {activeStage.checklist.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-sm text-slate-200"
+                      >
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('contact')}
+                    className="cta-sheen inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(6,182,212,0.35)] transition-all hover:shadow-[0_0_26px_rgba(6,182,212,0.55)] whitespace-nowrap shrink-0"
+                  >
+                    <span>Start Stage {activeStage.step} With an Advisor</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('services')}
+                    className="inline-flex min-h-[42px] items-center rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-cyan-400/50 hover:bg-white/10 whitespace-nowrap shrink-0"
+                  >
+                    Interactive Readiness Check
+                  </button>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('stories')}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline whitespace-nowrap shrink-0"
-              >
-                <span>Read All Student Stories</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </ScrollReveal>
-
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            {featuredStories.map((story, idx) => (
-              <ScrollReveal key={story.id} staggerIndex={idx} className="h-full">
-                <blockquote className="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#0B1120]/60 backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/10 hover:shadow-[0_0_24px_rgba(6,182,212,0.14)]">
-                  <div>
-                    {/* Blank Student Photo Slot */}
-                    <div className="relative aspect-[16/10] w-full border-b border-white/10 bg-[#0B1120]/70 p-4">
-                      <div className="flex h-full w-full flex-col items-center justify-center rounded-lg border-2 border-dashed border-cyan-400/25 bg-white/[0.02] p-4 text-center">
-                        <div className="flex items-center gap-1.5 text-cyan-300/75">
-                          <User className="h-5 w-5" aria-hidden="true" />
-                          <Camera className="h-4 w-4 text-indigo-300/75" aria-hidden="true" />
-                        </div>
-                        <p className="mt-2 text-xs font-medium text-slate-400">
-                          Student Photo — Upload Slot
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="px-6 pt-5">
-                      <p className="text-xs font-semibold text-amber-300">
-                        {story.outcomeMetric}
-                      </p>
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-200">
-                        “{story.quote}”
-                      </p>
-                    </div>
-                  </div>
-
-                  <footer className="mt-6 border-t border-white/10 px-6 py-4">
-                    <p className="font-display text-sm font-semibold text-white">
-                      {story.studentName}
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-300">
-                      From {story.originCountry} · {story.university}
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-400">
-                      {story.program} · {story.intakeYear}
-                    </p>
-                  </footer>
-                </blockquote>
-              </ScrollReveal>
-            ))}
+            </SpotlightCard>
           </div>
         </div>
       </section>
 
-      {/* 6. High-Converting Lead Capture / Consultation Booking Form (Transparent Wrapper) */}
-      <section
-        id="book-assessment"
-        className="mx-auto max-w-7xl bg-transparent px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
-      >
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <ScrollReveal className="lg:col-span-5">
-            <div>
-              <p className="text-xs font-semibold tracking-wide text-cyan-300">
-                Start Your Application
-              </p>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white [text-wrap:balance] sm:text-3xl">
-                Speak directly with a GEX counselor for your 2026 or 2027 intake.
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                Submit your academic details for a tailored university shortlist, scholarship eligibility audit, and transparent student visa roadmap.
-              </p>
+      {/* Layer 4: Regional Advisory Desks & Direct Consultation CTA */}
+      <section className="mx-auto max-w-7xl bg-transparent px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <ScrollReveal>
+          <SpotlightCard className="rounded-2xl border border-white/10 bg-[#0B1120]/60 p-6 backdrop-blur-xl hover:border-cyan-400/45 sm:p-8">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <p className="text-xs font-semibold tracking-wide text-cyan-300">
+                  Start Your Application · 2026 &amp; 2027 Intakes
+                </p>
+                <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white [text-wrap:balance] sm:text-3xl">
+                  Speak directly with a GEX counselor online or in person.
+                </h2>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
+                  Consultations are conducted via Google Meet, Zoom, WhatsApp Video, or by appointment at our regional offices. Book your session on our dedicated Consultation page.
+                </p>
 
-              <div className="mt-7 space-y-4 rounded-xl border border-white/10 bg-[#0B1120]/60 p-5 text-sm backdrop-blur-xl transition-all duration-300 hover:border-cyan-400/50 hover:bg-white/10">
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('contact')}
+                    className="cta-sheen inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_20px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_28px_rgba(6,182,212,0.55)] whitespace-nowrap shrink-0"
+                  >
+                    <span>Book Free Consultation</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('scholarships')}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-cyan-400/50 hover:bg-white/10 whitespace-nowrap shrink-0"
+                  >
+                    <span>Check Scholarship Eligibility</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-4 rounded-xl border border-white/10 bg-[#0B1120]/70 p-5 text-xs text-slate-300 lg:col-span-5">
                 <div className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
                   <div className="space-y-1">
-                    <p className="font-semibold text-white">Phone &amp; WhatsApp Lines</p>
-                    <p className="text-slate-300">
-                      Chittagong:{' '}
+                    <p className="text-sm font-semibold text-white">Phone &amp; WhatsApp Lines</p>
+                    <p>
+                      Chittagong &amp; Dhaka:{' '}
                       <a
                         href="tel:+8801717149453"
-                        className="font-mono text-xs text-cyan-300 hover:text-white"
+                        className="font-mono text-cyan-300 hover:text-white"
                       >
                         +880 1717149453
                       </a>
                     </p>
-                    <p className="text-slate-300">
-                      Dhaka:{' '}
-                      <a
-                        href="tel:+8801717149453"
-                        className="font-mono text-xs text-cyan-300 hover:text-white"
-                      >
-                        +880 1717149453
-                      </a>
-                    </p>
-                    <p className="text-slate-300">
+                    <p>
                       Khulna:{' '}
                       <a
                         href="tel:+8801686395927"
-                        className="font-mono text-xs text-cyan-300 hover:text-white"
+                        className="font-mono text-cyan-300 hover:text-white"
                       >
                         +880 1686395927
                       </a>
@@ -907,10 +811,10 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 border-t border-white/10 pt-4">
+                <div className="flex items-start gap-3 border-t border-white/10 pt-3">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-white">Counseling Email</p>
+                    <p className="font-semibold text-white">Email</p>
                     <a
                       href={`mailto:${CONSULTATION_EMAIL}`}
                       className="text-cyan-300 underline-offset-4 hover:text-white hover:underline"
@@ -920,34 +824,26 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 border-t border-white/10 pt-4">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
-                  <div className="space-y-2 text-xs text-slate-300">
-                    <div>
-                      <p className="font-semibold text-white">Counseling Hours</p>
-                      <p className="mt-1 font-medium text-slate-200">Office Counseling Hours:</p>
-                      <p>Saturday – Thursday: 10:00 AM – 6:30 PM</p>
-                    </div>
-                    <div>
-                      <p className="font-medium text-slate-200">
-                        Our online Counseling Hours:
-                      </p>
-                      <p>Sunday - Saturday: 10:00 AM – 6:30 PM</p>
-                    </div>
+                <div className="flex items-start gap-3 border-t border-white/10 pt-3">
+                  <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
+                  <div>
+                    <p className="font-semibold text-white">Chattogram Headquarters</p>
+                    <p>{COMPANY_CONTACT.offices[0].addressLines.join(', ')}</p>
                   </div>
                 </div>
 
-                <div className="pt-1 text-xs text-slate-400">
-                  <p>{COMPANY_CONTACT.offices[0].addressLines.join(', ')}</p>
+                <div className="flex items-start gap-3 border-t border-white/10 pt-3">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
+                  <div>
+                    <p className="font-semibold text-white">Counseling Hours</p>
+                    <p>Office: Saturday – Thursday, 10:00 AM – 6:30 PM</p>
+                    <p>Online: Sunday – Saturday, 10:00 AM – 6:30 PM</p>
+                  </div>
                 </div>
               </div>
             </div>
-          </ScrollReveal>
-
-          <ScrollReveal staggerIndex={1} className="lg:col-span-7">
-            <AssessmentFormCard />
-          </ScrollReveal>
-        </div>
+          </SpotlightCard>
+        </ScrollReveal>
       </section>
     </div>
   );

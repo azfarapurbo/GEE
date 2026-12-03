@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
+import { doc, getDoc } from 'firebase/firestore';
 import {
   Download,
   Lock,
@@ -16,10 +17,15 @@ import {
 } from '../lib/consultations';
 import {
   auth,
+  db,
   googleAuthProvider,
   isAuthorizedAdminEmail,
 } from '../lib/firebase';
-import { CONSULTATION_STATUSES, ConsultationStatus } from '../lib/validation';
+import {
+  CONSULTATION_STATUSES,
+  ConsultationStatus,
+  sanitizeCsvCell,
+} from '../lib/validation';
 
 const STATUS_LABELS: Record<ConsultationStatus, string> = {
   pending: 'Pending Review',
@@ -80,6 +86,10 @@ export function AdminDashboardPage() {
   const [draftNotes, setDraftNotes] = useState('');
   const [savingUpdate, setSavingUpdate] = useState(false);
   const [saveFeedback, setSaveFeedback] = useState<string | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [hasAdminDoc, setHasAdminDoc] = useState(false);
+  const [checkingAdminRole, setCheckingAdminRole] = useState(false);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -89,13 +99,47 @@ export function AdminDashboardPage() {
     return () => unsubscribe();
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    if (!authReady || !user || !user.emailVerified) {
+      setHasAdminDoc(false);
+      setCheckingAdminRole(false);
+      return;
+    }
+
+    if (isAuthorizedAdminEmail(user.email)) {
+      setHasAdminDoc(false);
+      setCheckingAdminRole(false);
+      return;
+    }
+
+    setCheckingAdminRole(true);
+    getDoc(doc(db, 'admins', user.uid))
+      .then((snap) => {
+        if (active) {
+          setHasAdminDoc(snap.exists());
+          setCheckingAdminRole(false);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setHasAdminDoc(false);
+          setCheckingAdminRole(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [authReady, user]);
+
   const isAuthorizedAdmin =
     Boolean(user) &&
     Boolean(user?.emailVerified) &&
-    isAuthorizedAdminEmail(user?.email);
+    (isAuthorizedAdminEmail(user?.email) || hasAdminDoc);
 
   useEffect(() => {
-    if (!authReady || !isAuthorizedAdmin) {
+    if (!authReady || checkingAdminRole || !isAuthorizedAdmin) {
       setRecords([]);
       return;
     }
@@ -115,7 +159,7 @@ export function AdminDashboardPage() {
     );
 
     return () => unsubscribe();
-  }, [authReady, isAuthorizedAdmin]);
+  }, [authReady, checkingAdminRole, isAuthorizedAdmin]);
 
   const selectedRecord = useMemo(
     () => records.find((r) => r.id === selectedId) ?? null,
@@ -127,6 +171,7 @@ export function AdminDashboardPage() {
     setDraftStatus(record.status);
     setDraftNotes(record.adminNotes);
     setSaveFeedback(null);
+    setPendingDeleteId(null);
   };
 
   const handleGoogleSignIn = async () => {
@@ -152,6 +197,7 @@ export function AdminDashboardPage() {
     try {
       await signOut(auth);
       setSelectedId(null);
+      setPendingDeleteId(null);
       setAuthError(null);
     } catch {
       setAuthError('Could not sign out cleanly. Please refresh and try again.');
@@ -159,7 +205,7 @@ export function AdminDashboardPage() {
   };
 
   const handleSaveChanges = async () => {
-    if (!selectedRecord) return;
+    if (!selectedRecord || !isAuthorizedAdmin) return;
     setSavingUpdate(true);
     setSaveFeedback(null);
     try {
@@ -174,14 +220,19 @@ export function AdminDashboardPage() {
   };
 
   const handleDelete = async (id: string) => {
+    if (!isAuthorizedAdmin || deletingId) return;
+    setDeletingId(id);
     try {
       await deleteConsultationRecord(id);
+      setPendingDeleteId(null);
       if (selectedId === id) {
         setSelectedId(null);
       }
     } catch (err) {
       console.error('Failed to delete consultation:', err);
       setDataError('Could not delete record. Please verify admin permissions.');
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -209,6 +260,7 @@ export function AdminDashboardPage() {
   }, [records]);
 
   const handleExportCsv = () => {
+    if (!isAuthorizedAdmin) return;
     const headers = [
       'Reference ID',
       'Full Name',
@@ -222,8 +274,6 @@ export function AdminDashboardPage() {
       'Admin Notes',
       'Submitted At',
     ];
-    const escapeCell = (val: string) =>
-      `"${val.replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`;
     const rows = filteredRecords.map((r) =>
       [
         r.id,
@@ -238,7 +288,7 @@ export function AdminDashboardPage() {
         r.adminNotes,
         r.createdAt ? r.createdAt.toISOString() : '',
       ]
-        .map(escapeCell)
+        .map(sanitizeCsvCell)
         .join(',')
     );
     const csv = [headers.join(','), ...rows].join('\n');
@@ -251,7 +301,7 @@ export function AdminDashboardPage() {
     URL.revokeObjectURL(url);
   };
 
-  if (!authReady) {
+  if (!authReady || checkingAdminRole) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-20 text-center text-sm text-slate-300">
         Verifying counselor session...
@@ -303,7 +353,10 @@ export function AdminDashboardPage() {
             Restricted Counselor Access
           </h1>
           <p className="mt-2 text-sm text-slate-300">
-            Signed in as <span className="font-medium text-white">{user.email}</span>. Consultation booking records are restricted to verified consultancy administrators.
+            Signed in as <span className="font-medium text-white">{user.email}</span>.{' '}
+            {!user.emailVerified
+              ? 'Your Google email address is not verified. Verify your email address before accessing counselor records.'
+              : 'Consultation booking records are restricted to verified consultancy administrators.'}
           </p>
           <button
             type="button"
@@ -503,15 +556,36 @@ export function AdminDashboardPage() {
                       {selectedRecord.fullName}
                     </h2>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(selectedRecord.id)}
-                    aria-label="Delete consultation booking"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-400 transition-colors hover:border-red-400/40 hover:bg-red-500/15 hover:text-red-300"
-                    title="Delete booking"
-                  >
-                    <Trash2 className="h-4 w-4" aria-hidden="true" />
-                  </button>
+                  {pendingDeleteId === selectedRecord.id ? (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(selectedRecord.id)}
+                        disabled={deletingId === selectedRecord.id}
+                        className="inline-flex min-h-[34px] items-center rounded-lg border border-red-400/50 bg-red-500/20 px-3 py-1 text-xs font-semibold text-red-200 transition-colors hover:bg-red-500/30 disabled:opacity-60"
+                      >
+                        {deletingId === selectedRecord.id ? 'Deleting...' : 'Confirm Delete'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPendingDeleteId(null)}
+                        disabled={deletingId === selectedRecord.id}
+                        className="inline-flex min-h-[34px] items-center rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:bg-white/10"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setPendingDeleteId(selectedRecord.id)}
+                      aria-label="Delete consultation booking"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-400 transition-colors hover:border-red-400/40 hover:bg-red-500/15 hover:text-red-300"
+                      title="Delete booking"
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
 
                 <dl className="mt-4 space-y-3 text-sm">

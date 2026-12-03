@@ -10,20 +10,30 @@ import {
   Timestamp,
   updateDoc,
 } from 'firebase/firestore';
+import { z } from 'zod';
 import { db, handleFirestoreError, OperationType } from './firebase';
 import {
+  APPLICATION_STAGES,
   ApplicationStage,
   DEFAULT_ASSIGNED_COUNSELOR,
+  DOC_STATUSES,
   DOCUMENT_CHECKLIST_ITEMS,
   DocumentKey,
   DocumentStatus,
+  PORTAL_ACADEMIC_LEVELS,
+  PORTAL_DESTINATIONS,
   PortalAcademicLevel,
   PortalDestination,
   portalPreferencesSchema,
   StudentNoteRecord,
   StudentProfileRecord,
 } from './portalTypes';
-import { sanitizeInput } from './validation';
+import { firestoreIdSchema, sanitizeInput } from './validation';
+
+const applicationStageSchema = z.enum(APPLICATION_STAGES);
+const docStatusSchema = z.enum(DOC_STATUSES);
+const portalDestinationSchema = z.enum(PORTAL_DESTINATIONS);
+const portalAcademicLevelSchema = z.enum(PORTAL_ACADEMIC_LEVELS);
 
 function toDateOrNull(value: unknown): Date | null {
   if (value instanceof Timestamp) return value.toDate();
@@ -138,20 +148,23 @@ export function buildLocalStudentProfile(input: CreateStudentInput): StudentProf
 }
 
 export async function createStudentProfile(input: CreateStudentInput): Promise<void> {
-  const path = `students/${input.uid}`;
+  const safeUid = firestoreIdSchema.parse(input.uid);
+  const path = `students/${safeUid}`;
   const cleanName = sanitizeInput(input.fullName).slice(0, 100);
   const cleanEmail = sanitizeInput(input.email).slice(0, 120);
   const cleanPhone = sanitizeInput(input.phone).slice(0, 30);
+  const safeDestination = portalDestinationSchema.parse(input.preferredDestination);
+  const safeLevel = portalAcademicLevelSchema.parse(input.academicLevel);
 
   try {
-    await setDoc(doc(db, 'students', input.uid), {
-      uid: input.uid,
+    await setDoc(doc(db, 'students', safeUid), {
+      uid: safeUid,
       role: 'student',
       fullName: cleanName,
       email: cleanEmail,
       phone: cleanPhone,
-      preferredDestination: input.preferredDestination,
-      academicLevel: input.academicLevel,
+      preferredDestination: safeDestination,
+      academicLevel: safeLevel,
       applicationStage: 'Profile Submitted',
       assignedCounselor: DEFAULT_ASSIGNED_COUNSELOR,
       passportStatus: 'missing',
@@ -171,9 +184,10 @@ export async function createStudentProfile(input: CreateStudentInput): Promise<v
 }
 
 export async function getStudentProfile(uid: string): Promise<StudentProfileRecord | null> {
-  const path = `students/${uid}`;
+  const safeUid = firestoreIdSchema.parse(uid);
+  const path = `students/${safeUid}`;
   try {
-    const snap = await getDoc(doc(db, 'students', uid));
+    const snap = await getDoc(doc(db, 'students', safeUid));
     if (!snap.exists()) return null;
     return mapDocToStudent(snap.id, snap.data() as Record<string, unknown>);
   } catch (error) {
@@ -186,9 +200,10 @@ export function subscribeStudentProfile(
   onData: (profile: StudentProfileRecord | null) => void,
   onError: (err: Error) => void
 ): () => void {
-  const path = `students/${uid}`;
+  const safeUid = firestoreIdSchema.parse(uid);
+  const path = `students/${safeUid}`;
   return onSnapshot(
-    doc(db, 'students', uid),
+    doc(db, 'students', safeUid),
     (snap) => {
       if (!snap.exists()) {
         onData(null);
@@ -239,7 +254,8 @@ export async function updateStudentPreferences(
     academicLevel: PortalAcademicLevel;
   }
 ): Promise<void> {
-  const path = `students/${uid}`;
+  const safeUid = firestoreIdSchema.parse(uid);
+  const path = `students/${safeUid}`;
   const validated = portalPreferencesSchema.parse({
     fullName: sanitizeInput(values.fullName),
     phone: sanitizeInput(values.phone),
@@ -248,7 +264,7 @@ export async function updateStudentPreferences(
   });
 
   try {
-    await updateDoc(doc(db, 'students', uid), {
+    await updateDoc(doc(db, 'students', safeUid), {
       fullName: validated.fullName,
       phone: validated.phone,
       preferredDestination: validated.preferredDestination,
@@ -265,13 +281,14 @@ export async function uploadStudentDocumentMeta(
   docKey: DocumentKey,
   fileName: string
 ): Promise<void> {
-  const path = `students/${uid}`;
+  const safeUid = firestoreIdSchema.parse(uid);
+  const path = `students/${safeUid}`;
   const meta = DOCUMENT_CHECKLIST_ITEMS.find((d) => d.key === docKey);
   if (!meta) return;
 
   const cleanFileName = sanitizeInput(fileName).slice(0, 140) || `${docKey}-document.pdf`;
   try {
-    await updateDoc(doc(db, 'students', uid), {
+    await updateDoc(doc(db, 'students', safeUid), {
       [meta.statusField]: 'uploaded',
       [meta.fileField]: cleanFileName,
       updatedAt: serverTimestamp(),
@@ -292,16 +309,22 @@ export async function adminUpdateStudentApplication(
     sopStatus: DocumentStatus;
   }
 ): Promise<void> {
-  const path = `students/${uid}`;
+  const safeUid = firestoreIdSchema.parse(uid);
+  const path = `students/${safeUid}`;
+  const safeStage = applicationStageSchema.parse(updates.applicationStage);
+  const safePassport = docStatusSchema.parse(updates.passportStatus);
+  const safeTranscripts = docStatusSchema.parse(updates.transcriptsStatus);
+  const safeEnglish = docStatusSchema.parse(updates.englishTestStatus);
+  const safeSop = docStatusSchema.parse(updates.sopStatus);
   const cleanCounselor = sanitizeInput(updates.assignedCounselor).slice(0, 120) || DEFAULT_ASSIGNED_COUNSELOR;
   try {
-    await updateDoc(doc(db, 'students', uid), {
-      applicationStage: updates.applicationStage,
+    await updateDoc(doc(db, 'students', safeUid), {
+      applicationStage: safeStage,
       assignedCounselor: cleanCounselor,
-      passportStatus: updates.passportStatus,
-      transcriptsStatus: updates.transcriptsStatus,
-      englishTestStatus: updates.englishTestStatus,
-      sopStatus: updates.sopStatus,
+      passportStatus: safePassport,
+      transcriptsStatus: safeTranscripts,
+      englishTestStatus: safeEnglish,
+      sopStatus: safeSop,
       updatedAt: serverTimestamp(),
     });
   } catch (error) {
@@ -310,13 +333,14 @@ export async function adminUpdateStudentApplication(
 }
 
 export async function adminGetStudentNote(studentId: string): Promise<StudentNoteRecord | null> {
-  const path = `studentNotes/${studentId}`;
+  const safeStudentId = firestoreIdSchema.parse(studentId);
+  const path = `studentNotes/${safeStudentId}`;
   try {
-    const snap = await getDoc(doc(db, 'studentNotes', studentId));
+    const snap = await getDoc(doc(db, 'studentNotes', safeStudentId));
     if (!snap.exists()) return null;
     const data = snap.data() as Record<string, unknown>;
     return {
-      studentId: String(data.studentId ?? studentId),
+      studentId: String(data.studentId ?? safeStudentId),
       notes: String(data.notes ?? ''),
       updatedBy: String(data.updatedBy ?? ''),
       updatedAt: toDateOrNull(data.updatedAt),
@@ -331,12 +355,13 @@ export async function adminSaveStudentNote(
   notes: string,
   updatedBy: string
 ): Promise<void> {
-  const path = `studentNotes/${studentId}`;
+  const safeStudentId = firestoreIdSchema.parse(studentId);
+  const path = `studentNotes/${safeStudentId}`;
   const cleanNotes = sanitizeInput(notes).slice(0, 2000);
   const cleanUpdater = sanitizeInput(updatedBy).slice(0, 120) || 'Admin Counselor';
   try {
-    await setDoc(doc(db, 'studentNotes', studentId), {
-      studentId,
+    await setDoc(doc(db, 'studentNotes', safeStudentId), {
+      studentId: safeStudentId,
       notes: cleanNotes,
       updatedBy: cleanUpdater,
       updatedAt: serverTimestamp(),
