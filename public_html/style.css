@@ -686,6 +686,36 @@ h4,
   }
 }
 
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-header .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .header-inner {
+    gap: 0.625rem;
+  }
+  .brand-emblem-box {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .brand-wordmark {
+    font-size: 0.9rem;
+  }
+  .desktop-nav {
+    gap: 0.15rem;
+  }
+  .nav-link {
+    padding: 0.35rem 0.45rem;
+    font-size: 0.78rem;
+  }
+  .nav-link.is-active > span {
+    padding: 0.25rem 0.55rem;
+  }
+  .btn-nav-cta {
+    padding: 0.45rem 0.75rem;
+  }
+}
+
 .mobile-menu-btn {
   display: inline-flex;
   width: 2.75rem;
@@ -1765,7 +1795,7 @@ h4,
 
 .data-table {
   width: 100%;
-  min-width: 36rem;
+  min-width: 42rem;
   border-collapse: collapse;
   text-align: left;
   font-size: 0.875rem;
@@ -2036,6 +2066,7 @@ h4,
   margin-top: 1.5rem;
   max-height: 600px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding-right: 0.5rem;
 }
 
@@ -2352,7 +2383,7 @@ h4,
 .whatsapp-fab {
   position: fixed;
   right: 1rem;
-  bottom: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 35;
   display: inline-flex;
   width: 3rem;
@@ -2385,7 +2416,7 @@ h4,
 @media (min-width: 640px) {
   .whatsapp-fab {
     right: 1.15rem;
-    bottom: 1.15rem;
+    bottom: max(1.15rem, env(safe-area-inset-bottom));
     width: auto;
     padding: 0 0.95rem;
   }
@@ -2466,7 +2497,9 @@ h4,
 .hero-collage-grid > *,
 .trust-strip-grid > *,
 .kpi-grid-3 > *,
-.kpi-grid-4 > * {
+.kpi-grid-4 > *,
+.compare-select-pair > *,
+.date-time-pair > * {
   min-width: 0;
 }
 
@@ -2544,6 +2577,13 @@ h4,
 }
 
 @media (max-width: 479px) {
+  .section-pad {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .filter-bar {
+    gap: 0.45rem;
+  }
   .btn {
     white-space: normal;
     text-align: center;
@@ -2579,6 +2619,25 @@ h4,
   }
   .lightbox-dialog {
     border-radius: 0.75rem;
+  }
+}
+
+.compare-select-pair {
+  display: grid;
+  gap: 0.625rem;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 480px) {
+  .compare-select-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .compare-select-pair {
+    width: auto;
   }
 }
 

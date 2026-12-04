@@ -142,10 +142,18 @@ export function BrandLogo({
   const isFooter = size === 'footer';
 
   return (
-    <span className="group inline-flex items-center gap-3 whitespace-nowrap shrink-0">
+    <span
+      className={`group inline-flex items-center whitespace-nowrap ${
+        isFooter
+          ? 'gap-3 shrink-0'
+          : 'min-w-0 gap-2.5 sm:gap-3 shrink sm:shrink-0'
+      }`}
+    >
       <span
         className={`relative flex shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-gradient-to-br from-[#4F46E5]/20 via-[#0B1120]/80 to-[#06B6D4]/20 shadow-[0_0_20px_rgba(6,182,212,0.2)] backdrop-blur-md transition-all duration-300 group-hover:border-cyan-400/55 group-hover:shadow-[0_0_28px_rgba(6,182,212,0.35)] ${
-          isFooter ? 'h-14 w-14 p-2' : 'h-10 w-10 p-1.5'
+          isFooter
+            ? 'h-14 w-14 p-2'
+            : 'h-9 w-9 p-1.5 sm:h-10 sm:w-10 lg:h-9 lg:w-9 xl:h-10 xl:w-10'
         }`}
       >
         <GexEmblemSvg className="h-full w-full drop-shadow-[0_2px_8px_rgba(6,182,212,0.28)]" />
@@ -154,7 +162,9 @@ export function BrandLogo({
       {showWordmark && (
         <span
           className={`font-display font-bold tracking-tight bg-gradient-to-r from-white via-slate-100 to-cyan-200 bg-clip-text text-transparent ${
-            isFooter ? 'text-lg' : 'hidden text-base sm:inline lg:text-lg'
+            isFooter
+              ? 'text-lg'
+              : 'min-w-0 truncate text-[clamp(0.8rem,3.6vw,1.05rem)] sm:text-base lg:text-sm xl:text-lg'
           }`}
         >
           Global Education Expert

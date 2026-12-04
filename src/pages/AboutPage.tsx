@@ -193,10 +193,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('destinations')}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[44px] lg:min-h-0 items-center gap-1.5 text-xs font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline whitespace-normal text-left min-[480px]:whitespace-nowrap"
                 >
                   <span>Explore University Directories</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -232,10 +232,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('services')}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[44px] lg:min-h-0 items-center gap-1.5 text-xs font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline whitespace-normal text-left min-[480px]:whitespace-nowrap"
                 >
                   <span>View Admissions &amp; Scholarship Guidance</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -349,7 +349,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
 
         <ScrollReveal>
-          <SpotlightCard className="mt-14 rounded-xl border border-white/10 bg-[#0B1120]/60 p-8 backdrop-blur-xl hover:border-cyan-400/50">
+          <SpotlightCard className="mt-14 rounded-xl border border-white/10 bg-[#0B1120]/60 p-6 backdrop-blur-xl hover:border-cyan-400/50 sm:p-8">
             <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
               <div>
                 <h2 className="font-display text-2xl font-bold text-white">
@@ -362,10 +362,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="cta-sheen inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_16px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.55)] whitespace-nowrap shrink-0"
+                className="cta-sheen inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_16px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.55)] whitespace-normal text-center min-[480px]:whitespace-nowrap shrink-0"
               >
                 <span>Book Free Consultation</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
           </SpotlightCard>

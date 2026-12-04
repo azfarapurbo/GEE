@@ -128,7 +128,7 @@ export function FounderExecutiveSection() {
               </div>
 
               {/* Floating Verified Leadership Badge */}
-              <div className="absolute -right-2 -bottom-2.5 rounded-lg border border-cyan-400/40 bg-[#0B1120]/95 px-3 py-1 text-[11px] font-semibold tracking-wide text-cyan-200 shadow-[0_8px_20px_rgba(0,0,0,0.45)] backdrop-blur-md whitespace-nowrap">
+              <div className="absolute right-0 -bottom-2.5 rounded-lg border border-cyan-400/40 bg-[#0B1120]/95 px-3 py-1 text-[11px] font-semibold tracking-wide text-cyan-200 shadow-[0_8px_20px_rgba(0,0,0,0.45)] backdrop-blur-md whitespace-nowrap sm:-right-2">
                 MSc, LSE • Founder
               </div>
             </div>
@@ -155,11 +155,11 @@ export function FounderExecutiveSection() {
                   href="https://www.linkedin.com/in/sgr1981/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-lg border border-cyan-400/40 bg-gradient-to-r from-[#4F46E5]/85 to-[#06B6D4]/85 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(6,182,212,0.28)] backdrop-blur-md transition-all duration-200 hover:border-cyan-300 hover:from-[#4F46E5] hover:to-[#06B6D4] hover:shadow-[0_0_26px_rgba(6,182,212,0.5)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 self-start rounded-lg border border-cyan-400/40 bg-gradient-to-r from-[#4F46E5]/85 to-[#06B6D4]/85 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(6,182,212,0.28)] backdrop-blur-md transition-all duration-200 hover:border-cyan-300 hover:from-[#4F46E5] hover:to-[#06B6D4] hover:shadow-[0_0_26px_rgba(6,182,212,0.5)] whitespace-normal text-center min-[480px]:whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
                 >
                   <LinkedInIcon />
                   <span>Connect on LinkedIn</span>
-                  <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" aria-hidden="true" />
                 </a>
               </div>
 

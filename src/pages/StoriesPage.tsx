@@ -199,7 +199,7 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
                     key={tab.id}
                     type="button"
                     onClick={() => setRegionFilter(tab.id)}
-                    className={`min-h-[40px] rounded-md px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                    className={`min-h-[44px] lg:min-h-[40px] rounded-md px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-sm'
                         : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -223,7 +223,7 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search student name, university, degree, or country..."
                   aria-label="Search student success stories"
-                  className="min-h-[42px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                  className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
                 />
               </div>
 
@@ -231,7 +231,7 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
                 type="button"
                 onClick={() => setScholarshipsOnly((prev) => !prev)}
                 aria-pressed={scholarshipsOnly}
-                className={`inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition-all whitespace-normal text-center min-[480px]:whitespace-nowrap shrink-0 ${
                   scholarshipsOnly
                     ? 'border-amber-400/60 bg-amber-500/20 text-amber-200 shadow-[0_0_16px_rgba(245,158,11,0.2)]'
                     : 'border-white/15 bg-[#0B1120]/70 text-slate-300 hover:border-amber-400/40 hover:text-white'
@@ -478,7 +478,7 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
                     type="button"
                     disabled={safePage <= 1}
                     onClick={() => setGalleryPage((p) => Math.max(1, p - 1))}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-cyan-400/50 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-[44px] lg:min-h-[40px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-cyan-400/50 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     <span>Previous</span>
@@ -494,7 +494,7 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
                             type="button"
                             onClick={() => setGalleryPage(pageNum)}
                             aria-current={active ? 'page' : undefined}
-                            className={`h-9 min-w-[36px] rounded-md px-2.5 text-xs font-semibold transition-all tabular-nums ${
+                            className={`min-h-[44px] min-w-[44px] lg:h-9 lg:min-w-[36px] rounded-md px-2.5 text-xs font-semibold transition-all tabular-nums ${
                               active
                                 ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-sm'
                                 : 'border border-white/10 bg-white/[0.03] text-slate-300 hover:border-cyan-400/40 hover:text-white'
@@ -513,7 +513,7 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
                     onClick={() =>
                       setGalleryPage((p) => Math.min(totalGalleryPages, p + 1))
                     }
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-cyan-400/50 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-[44px] lg:min-h-[40px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-cyan-400/50 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -539,10 +539,10 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="cta-sheen mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_16px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.55)] whitespace-nowrap shrink-0 sm:mt-0"
+                className="cta-sheen mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_16px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.55)] whitespace-normal text-center min-[480px]:whitespace-nowrap shrink-0 sm:mt-0"
               >
                 <span>Book Free Consultation</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
           </SpotlightCard>
@@ -556,14 +556,14 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
           aria-modal="true"
           aria-label={`${activeLightboxPoster.studentName} — ${activeLightboxPoster.university}`}
           onClick={() => setLightboxIdx(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4 backdrop-blur-md"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0B1120] shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 px-5 py-3.5">
-              <div>
+            <div className="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3.5 sm:px-5">
+              <div className="min-w-0 flex-1">
                 <p className="font-display text-base font-bold text-white">
                   {activeLightboxPoster.studentName}
                 </p>
@@ -576,7 +576,7 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
                 </p>
                 {activeLightboxPoster.scholarship && (
                   <p className="mt-1 inline-flex items-center gap-1 rounded border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-200">
-                    <Award className="h-3 w-3" aria-hidden="true" />
+                    <Award className="h-3 w-3 shrink-0" aria-hidden="true" />
                     <span>{activeLightboxPoster.scholarship}</span>
                   </p>
                 )}
@@ -585,13 +585,13 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
                 type="button"
                 onClick={() => setLightboxIdx(null)}
                 aria-label="Close expanded view"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/50 hover:text-white"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 hover:border-cyan-400/50 hover:text-white lg:h-9 lg:w-9"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="flex flex-1 items-center justify-center overflow-auto bg-[#060913] p-4">
+            <div className="flex flex-1 items-center justify-center overflow-auto bg-[#060913] p-3 sm:p-4">
               <img
                 src={activeLightboxPoster.image}
                 alt={activeLightboxPoster.alt}
@@ -599,7 +599,7 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
               />
             </div>
 
-            <div className="flex items-center justify-between border-t border-white/10 px-5 py-3">
+            <div className="flex items-center justify-between gap-2 border-t border-white/10 px-4 py-3 sm:px-5">
               <button
                 type="button"
                 onClick={() =>
@@ -610,7 +610,7 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
                         filteredPosters.length
                   )
                 }
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white hover:border-cyan-400/50 hover:bg-white/10"
+                className="inline-flex min-h-[44px] lg:min-h-[38px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white hover:border-cyan-400/50 hover:bg-white/10"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 <span>Previous</span>
@@ -625,7 +625,7 @@ export function StoriesPage({ onNavigate }: StoriesPageProps) {
                     prev === null ? null : (prev + 1) % filteredPosters.length
                   )
                 }
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white hover:border-cyan-400/50 hover:bg-white/10"
+                className="inline-flex min-h-[44px] lg:min-h-[38px] items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-white hover:border-cyan-400/50 hover:bg-white/10"
               >
                 <span>Next</span>
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />

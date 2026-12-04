@@ -392,7 +392,7 @@ export function AdminDashboardPage() {
               type="button"
               onClick={handleExportCsv}
               disabled={filteredRecords.length === 0}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md hover:border-cyan-400/50 hover:bg-white/10 disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[44px] lg:min-h-[40px] items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md hover:border-cyan-400/50 hover:bg-white/10 disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Download CSV</span>
@@ -400,7 +400,7 @@ export function AdminDashboardPage() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 backdrop-blur-md hover:border-cyan-400/50 hover:bg-white/10 whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[44px] lg:min-h-[40px] items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 backdrop-blur-md hover:border-cyan-400/50 hover:bg-white/10 whitespace-nowrap shrink-0"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />
               <span>Sign Out</span>
@@ -450,7 +450,7 @@ export function AdminDashboardPage() {
                   key={status}
                   type="button"
                   onClick={() => setStatusFilter(status)}
-                  className={`min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                  className={`min-h-[44px] lg:min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-sm'
                       : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -473,7 +473,7 @@ export function AdminDashboardPage() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search name, email, destination..."
               aria-label="Search consultation bookings"
-              className="min-h-[40px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
             />
           </div>
         </div>
@@ -497,7 +497,7 @@ export function AdminDashboardPage() {
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
+                <table className="w-full min-w-[600px] text-left text-sm">
                   <thead className="border-b border-white/10 bg-white/[0.06] text-xs font-semibold text-cyan-200">
                     <tr>
                       <th className="px-4 py-3">Student</th>
@@ -562,7 +562,7 @@ export function AdminDashboardPage() {
                         type="button"
                         onClick={() => handleDelete(selectedRecord.id)}
                         disabled={deletingId === selectedRecord.id}
-                        className="inline-flex min-h-[34px] items-center rounded-lg border border-red-400/50 bg-red-500/20 px-3 py-1 text-xs font-semibold text-red-200 transition-colors hover:bg-red-500/30 disabled:opacity-60"
+                        className="inline-flex min-h-[44px] lg:min-h-[36px] items-center rounded-lg border border-red-400/50 bg-red-500/20 px-3 py-1 text-xs font-semibold text-red-200 transition-colors hover:bg-red-500/30 disabled:opacity-60"
                       >
                         {deletingId === selectedRecord.id ? 'Deleting...' : 'Confirm Delete'}
                       </button>
@@ -570,7 +570,7 @@ export function AdminDashboardPage() {
                         type="button"
                         onClick={() => setPendingDeleteId(null)}
                         disabled={deletingId === selectedRecord.id}
-                        className="inline-flex min-h-[34px] items-center rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:bg-white/10"
+                        className="inline-flex min-h-[44px] lg:min-h-[36px] items-center rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:bg-white/10"
                       >
                         Cancel
                       </button>
@@ -580,7 +580,7 @@ export function AdminDashboardPage() {
                       type="button"
                       onClick={() => setPendingDeleteId(selectedRecord.id)}
                       aria-label="Delete consultation booking"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-slate-400 transition-colors hover:border-red-400/40 hover:bg-red-500/15 hover:text-red-300"
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-slate-400 transition-colors hover:border-red-400/40 hover:bg-red-500/15 hover:text-red-300 lg:h-9 lg:w-9"
                       title="Delete booking"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -637,7 +637,7 @@ export function AdminDashboardPage() {
                       onChange={(e) =>
                         setDraftStatus(e.target.value as ConsultationStatus)
                       }
-                      className="mt-1.5 min-h-[40px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
                     >
                       {CONSULTATION_STATUSES.map((st) => (
                         <option key={st} value={st} className="bg-[#0B1120] text-white">
@@ -673,7 +673,7 @@ export function AdminDashboardPage() {
                       type="button"
                       onClick={handleSaveChanges}
                       disabled={savingUpdate}
-                      className="min-h-[40px] rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2 text-xs font-semibold text-white transition-all hover:shadow-[0_0_20px_rgba(6,182,212,0.45)] disabled:opacity-60"
+                      className="min-h-[44px] lg:min-h-[40px] rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2 text-xs font-semibold text-white transition-all hover:shadow-[0_0_20px_rgba(6,182,212,0.45)] disabled:opacity-60"
                     >
                       {savingUpdate ? 'Saving...' : 'Save Changes'}
                     </button>

@@ -210,10 +210,10 @@ export function ConsultationPage() {
                       <dt className="font-semibold text-white">
                         Consultation &amp; Admissions Email
                       </dt>
-                      <dd className="mt-1 text-slate-300">
+                      <dd className="mt-1 text-slate-300 min-w-0">
                         <a
                           href={`mailto:${CONSULTATION_EMAIL}`}
-                          className="font-medium text-cyan-300 underline-offset-4 hover:text-white hover:underline"
+                          className="break-all font-medium text-cyan-300 underline-offset-4 hover:text-white hover:underline sm:break-normal"
                         >
                           {CONSULTATION_EMAIL}
                         </a>
@@ -367,14 +367,14 @@ export function ConsultationPage() {
                         `Message: ${confirmedRef.message || 'N/A'}`,
                       ].join('\n')
                     )}`}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white transition-shadow hover:shadow-[0_0_22px_rgba(6,182,212,0.5)]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2.5 text-center text-sm font-semibold text-white transition-shadow hover:shadow-[0_0_22px_rgba(6,182,212,0.5)] whitespace-normal min-[480px]:whitespace-nowrap"
                   >
                     Send Email Copy to Counselor
                   </a>
                   <button
                     type="button"
                     onClick={() => setConfirmedRef(null)}
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-white/5 px-5 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-white/10 whitespace-normal min-[480px]:whitespace-nowrap"
                   >
                     Submit Another Consultation Request
                   </button>
@@ -523,7 +523,7 @@ export function ConsultationPage() {
                       placeholder="01/01/2016, 12:00 PM"
                       className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none tabular-nums"
                     />
-                    <div className="mt-2 grid grid-cols-2 gap-2">
+                    <div className="mt-2 grid grid-cols-1 gap-2 min-[480px]:grid-cols-2">
                       <input
                         type="date"
                         aria-label="Pick preferred consultation date"
@@ -539,7 +539,7 @@ export function ConsultationPage() {
                             ),
                           }));
                         }}
-                        className="min-h-[38px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-2.5 py-1.5 text-xs text-slate-200 [color-scheme:dark] focus:border-cyan-400 focus:outline-none"
+                        className="min-h-[44px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-2.5 py-1.5 text-xs text-slate-200 [color-scheme:dark] focus:border-cyan-400 focus:outline-none"
                       />
                       <select
                         aria-label="Pick preferred consultation time"
@@ -556,7 +556,7 @@ export function ConsultationPage() {
                             ),
                           }));
                         }}
-                        className="min-h-[38px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-2.5 py-1.5 text-xs text-slate-200 focus:border-cyan-400 focus:outline-none"
+                        className="min-h-[44px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-2.5 py-1.5 text-xs text-slate-200 focus:border-cyan-400 focus:outline-none"
                       >
                         <option value="" className="bg-[#0B1120] text-slate-400">
                           Select time slot
@@ -689,11 +689,11 @@ export function ConsultationPage() {
                 </div>
 
                 <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-400 min-w-0">
                     Submissions are securely saved and routed to{' '}
                     <a
                       href={`mailto:${CONSULTATION_EMAIL}`}
-                      className="font-medium text-cyan-300 underline-offset-4 hover:underline"
+                      className="break-all font-medium text-cyan-300 underline-offset-4 hover:underline sm:break-normal"
                     >
                       {CONSULTATION_EMAIL}
                     </a>
@@ -702,7 +702,7 @@ export function ConsultationPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="cta-sheen inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.5)] disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap shrink-0"
+                    className="cta-sheen inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-center text-sm font-semibold text-white transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.5)] disabled:cursor-not-allowed disabled:opacity-60 whitespace-normal min-[480px]:whitespace-nowrap sm:w-auto shrink-0"
                   >
                     {submitting ? 'Submitting Request...' : 'Confirm Consultation Booking'}
                   </button>

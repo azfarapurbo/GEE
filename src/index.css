@@ -13,7 +13,16 @@
     scroll-behavior: smooth;
     color: #f8fafc;
     background-color: #0B1120;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  img,
+  svg,
+  video,
+  canvas,
+  iframe {
+    max-width: 100%;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -22,6 +31,14 @@
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 1rem;
+    }
   }
 }
 

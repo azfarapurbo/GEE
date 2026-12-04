@@ -276,7 +276,7 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                         type="button"
                         onClick={() => setHeroCorridor(item.id)}
                         aria-pressed={active}
-                        className={`min-h-[36px] rounded-md px-3 py-1 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                        className={`min-h-[44px] lg:min-h-[38px] rounded-md px-3 py-1 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                           active
                             ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-[0_0_14px_rgba(6,182,212,0.35)]'
                             : 'border border-white/10 bg-white/5 text-slate-300 hover:border-cyan-400/40 hover:text-white'
@@ -301,19 +301,19 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                 </div>
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="cta-sheen inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_20px_rgba(79,70,229,0.45)] transition-all duration-200 hover:shadow-[0_0_30px_rgba(6,182,212,0.65)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                  className="cta-sheen inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-3 text-sm font-semibold text-white shadow-[0_0_20px_rgba(79,70,229,0.45)] transition-all duration-200 hover:shadow-[0_0_30px_rgba(6,182,212,0.65)] whitespace-normal text-center min-[480px]:whitespace-nowrap sm:px-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
                 >
                   <span>Book Free Consultation</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('destinations')}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-[#0B1120]/60 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xl transition-all hover:border-cyan-400/50 hover:bg-white/10 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/20 bg-[#0B1120]/60 px-5 py-3 text-sm font-semibold text-white backdrop-blur-xl transition-all hover:border-cyan-400/50 hover:bg-white/10 whitespace-normal text-center min-[480px]:whitespace-nowrap sm:px-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Explore 576+ Universities
                 </button>
@@ -385,7 +385,7 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                       <span className="text-[11px] font-semibold tracking-wide text-amber-300">
                         Verified Student Outcome
                       </span>
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() =>
@@ -396,9 +396,9 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                             )
                           }
                           aria-label="Previous alumni outcome"
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
+                          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white lg:h-9 lg:w-9"
                         >
-                          <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                         </button>
                         <button
                           type="button"
@@ -408,9 +408,9 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                             )
                           }
                           aria-label="Next alumni outcome"
-                          className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white"
+                          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-cyan-400/40 hover:text-white lg:h-9 lg:w-9"
                         >
-                          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          <ChevronRight className="h-4 w-4" aria-hidden="true" />
                         </button>
                       </div>
                     </div>
@@ -538,7 +538,7 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                               key={reg.id}
                               type="button"
                               onClick={() => handleOpenCorridor(reg.id)}
-                              className="min-h-[34px] rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-white whitespace-nowrap shrink-0"
+                              className="min-h-[44px] lg:min-h-[36px] rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-white whitespace-nowrap shrink-0"
                             >
                               {reg.label}
                             </button>
@@ -551,10 +551,10 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                       <button
                         type="button"
                         onClick={() => onNavigate(pillar.target)}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-white whitespace-nowrap shrink-0"
+                        className="inline-flex min-h-[44px] lg:min-h-[38px] items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-white whitespace-normal text-left min-[480px]:whitespace-nowrap"
                       >
                         <span>{pillar.actionLabel}</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -582,10 +582,10 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('partners')}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-200 transition-colors hover:bg-cyan-500/25 hover:text-white whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[44px] lg:min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-200 transition-colors hover:bg-cyan-500/25 hover:text-white whitespace-normal text-center min-[480px]:whitespace-nowrap shrink-0"
               >
                 <span>View All {OFFICIAL_PARTNERS.length} Partners</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </button>
             </div>
 
@@ -650,10 +650,10 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('services')}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[44px] lg:min-h-0 items-center gap-1.5 text-sm font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline whitespace-normal text-left min-[480px]:whitespace-nowrap"
               >
                 <span>View Full Process &amp; Readiness Check</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
           </ScrollReveal>
@@ -731,15 +731,15 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('contact')}
-                    className="cta-sheen inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(6,182,212,0.35)] transition-all hover:shadow-[0_0_26px_rgba(6,182,212,0.55)] whitespace-nowrap shrink-0"
+                    className="cta-sheen inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(6,182,212,0.35)] transition-all hover:shadow-[0_0_26px_rgba(6,182,212,0.55)] whitespace-normal text-center min-[480px]:whitespace-nowrap"
                   >
                     <span>Start Stage {activeStage.step} With an Advisor</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('services')}
-                    className="inline-flex min-h-[42px] items-center rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-cyan-400/50 hover:bg-white/10 whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:border-cyan-400/50 hover:bg-white/10 whitespace-normal text-center min-[480px]:whitespace-nowrap"
                   >
                     Interactive Readiness Check
                   </button>
@@ -770,15 +770,15 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
                   <button
                     type="button"
                     onClick={() => onNavigate('contact')}
-                    className="cta-sheen inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_20px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_28px_rgba(6,182,212,0.55)] whitespace-nowrap shrink-0"
+                    className="cta-sheen inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_20px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_28px_rgba(6,182,212,0.55)] whitespace-normal text-center min-[480px]:whitespace-nowrap"
                   >
                     <span>Book Free Consultation</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('scholarships')}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-cyan-400/50 hover:bg-white/10 whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-cyan-400/50 hover:bg-white/10 whitespace-normal text-center min-[480px]:whitespace-nowrap"
                   >
                     <span>Check Scholarship Eligibility</span>
                   </button>
@@ -788,7 +788,7 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
               <div className="space-y-4 rounded-xl border border-white/10 bg-[#0B1120]/70 p-5 text-xs text-slate-300 lg:col-span-5">
                 <div className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
-                  <div className="space-y-1">
+                  <div className="min-w-0 space-y-1">
                     <p className="text-sm font-semibold text-white">Phone &amp; WhatsApp Lines</p>
                     <p>
                       Chittagong &amp; Dhaka:{' '}
@@ -813,11 +813,11 @@ export function HomePage({ onNavigate, onSelectDestination }: HomePageProps) {
 
                 <div className="flex items-start gap-3 border-t border-white/10 pt-3">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-white">Email</p>
                     <a
                       href={`mailto:${CONSULTATION_EMAIL}`}
-                      className="text-cyan-300 underline-offset-4 hover:text-white hover:underline"
+                      className="break-all text-cyan-300 underline-offset-4 hover:text-white hover:underline sm:break-normal"
                     >
                       {CONSULTATION_EMAIL}
                     </a>

@@ -106,7 +106,7 @@ export function PartnersPage({
                     key={tab.id}
                     type="button"
                     onClick={() => setRegionFilter(tab.id)}
-                    className={`min-h-[40px] rounded-md px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                    className={`min-h-[44px] lg:min-h-[40px] rounded-md px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-sm'
                         : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -129,7 +129,7 @@ export function PartnersPage({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search university, city, or program..."
                 aria-label="Search partner universities"
-                className="min-h-[42px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
               />
             </div>
           </div>
@@ -162,7 +162,7 @@ export function PartnersPage({
                 setRegionFilter('all');
                 setSearchQuery('');
               }}
-              className="mt-4 inline-flex min-h-[40px] items-center rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25"
+              className="mt-4 inline-flex min-h-[44px] lg:min-h-[40px] items-center rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25"
             >
               Reset Filters
             </button>
@@ -250,18 +250,18 @@ export function PartnersPage({
                           }
                           onNavigate('destinations');
                         }}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-white"
+                        className="inline-flex min-h-[44px] lg:min-h-0 items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-white"
                       >
-                        <Globe2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Globe2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>Country Guide</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onNavigate('contact')}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 transition-colors hover:text-amber-200"
+                        className="inline-flex min-h-[44px] lg:min-h-0 items-center gap-1 text-xs font-semibold text-amber-300 transition-colors hover:text-amber-200"
                       >
                         <span>Apply Now</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -298,7 +298,7 @@ export function PartnersPage({
                     <span className="font-mono font-semibold text-cyan-300 tabular-nums shrink-0">
                       {String(idx + 1).padStart(2, '0')}.
                     </span>
-                    <span className="font-medium text-white">
+                    <span className="min-w-0 font-medium text-white break-words">
                       {partner.name}
                     </span>
                   </div>
@@ -312,8 +312,8 @@ export function PartnersPage({
         </ScrollReveal>
 
         <ScrollReveal>
-          <SpotlightCard className="mt-12 rounded-xl border border-white/10 bg-[#0B1120]/60 px-8 py-10 text-white backdrop-blur-xl hover:border-cyan-400/50">
-            <div className="sm:flex sm:items-center sm:justify-between">
+          <SpotlightCard className="mt-12 rounded-xl border border-white/10 bg-[#0B1120]/60 px-6 py-8 text-white backdrop-blur-xl hover:border-cyan-400/50 sm:px-8 sm:py-10">
+            <div className="sm:flex sm:items-center sm:justify-between sm:gap-6">
               <div>
                 <h2 className="font-display text-2xl font-bold text-white">
                   Check eligibility for a partner university
@@ -325,10 +325,10 @@ export function PartnersPage({
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="cta-sheen mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_16px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.55)] whitespace-nowrap shrink-0 sm:mt-0"
+                className="cta-sheen mt-6 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_16px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.55)] whitespace-normal text-center min-[480px]:whitespace-nowrap shrink-0 sm:mt-0"
               >
                 <span>Book Free Consultation</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
           </SpotlightCard>

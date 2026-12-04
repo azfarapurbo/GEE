@@ -33,12 +33,12 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="mt-2 text-sm leading-relaxed text-slate-400">
               Study abroad consultancy helping international students secure university admissions, merit scholarships, and student visas worldwide.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-medium text-cyan-300">
+            <div className="mt-4 flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-medium text-cyan-300">
               <a
                 href={COMPANY_CONTACT.socials.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline-offset-4 hover:text-white hover:underline"
+                className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-white hover:underline lg:min-h-0"
               >
                 Facebook
               </a>
@@ -46,7 +46,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href={COMPANY_CONTACT.socials.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline-offset-4 hover:text-white hover:underline"
+                className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-white hover:underline lg:min-h-0"
               >
                 YouTube
               </a>
@@ -54,7 +54,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href={COMPANY_CONTACT.socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline-offset-4 hover:text-white hover:underline"
+                className="inline-flex min-h-[44px] items-center underline-offset-4 hover:text-white hover:underline lg:min-h-0"
               >
                 Instagram
               </a>
@@ -62,17 +62,17 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Column 2: Perfectly Left-Aligned Quick Links */}
-          <div className="flex flex-col items-start">
+          <div className="flex flex-col items-start min-w-0">
             <h3 className="font-display text-sm font-semibold tracking-wide text-white">
               Quick Links
             </h3>
-            <ul className="mt-4 flex w-full flex-col items-start space-y-2.5 text-sm">
+            <ul className="mt-4 flex w-full flex-col items-start space-y-1 text-sm lg:space-y-2.5">
               {QUICK_LINKS.map((item) => (
                 <li key={item.id} className="w-full">
                   <button
                     type="button"
                     onClick={() => onNavigate(item.id)}
-                    className="block w-full text-left text-slate-300 transition-colors hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+                    className="flex min-h-[44px] w-full items-center text-left text-slate-300 transition-colors hover:text-cyan-300 lg:min-h-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
                   >
                     {item.label}
                   </button>
@@ -82,7 +82,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Column 3: Chittagong & Dhaka Desks */}
-          <div className="flex flex-col items-start">
+          <div className="flex flex-col items-start min-w-0">
             <h3 className="font-display text-sm font-semibold tracking-wide text-white">
               Chittagong &amp; Dhaka Desks
             </h3>
@@ -96,7 +96,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <p>
                 <a
                   href={COMPANY_CONTACT.offices[0].phoneHref}
-                  className="font-mono text-xs text-cyan-300 hover:text-white"
+                  className="inline-flex min-h-[44px] items-center font-mono text-xs text-cyan-300 hover:text-white lg:min-h-0"
                 >
                   {COMPANY_CONTACT.offices[0].phoneDisplay}
                 </a>
@@ -104,7 +104,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <p className="pt-1">
                 <a
                   href={`mailto:${COMPANY_CONTACT.email}`}
-                  className="text-xs text-slate-300 underline-offset-4 hover:text-white hover:underline"
+                  className="inline-flex min-h-[44px] items-center break-all text-xs text-slate-300 underline-offset-4 hover:text-white hover:underline sm:break-normal lg:min-h-0"
                 >
                   {COMPANY_CONTACT.email}
                 </a>
@@ -113,7 +113,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Column 4: Khulna Office & Counseling Hours */}
-          <div className="flex flex-col items-start">
+          <div className="flex flex-col items-start min-w-0">
             <h3 className="font-display text-sm font-semibold tracking-wide text-white">
               Khulna Office &amp; Hours
             </h3>
@@ -124,7 +124,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <p className="pt-2">
                 <a
                   href={COMPANY_CONTACT.offices[1].phoneHref}
-                  className="font-mono text-xs text-cyan-300 hover:text-white"
+                  className="inline-flex min-h-[44px] items-center font-mono text-xs text-cyan-300 hover:text-white lg:min-h-0"
                 >
                   {COMPANY_CONTACT.offices[1].phoneDisplay}
                 </a>
@@ -137,11 +137,11 @@ export function Footer({ onNavigate }: FooterProps) {
                 </p>
                 <p>Sunday - Saturday: 10:00 AM – 6:30 PM</p>
               </div>
-              <div className="pt-3">
+              <div className="pt-2">
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="block text-left font-medium text-amber-400 transition-colors hover:text-amber-300"
+                  className="inline-flex min-h-[44px] items-center text-left font-medium text-amber-400 transition-colors hover:text-amber-300 lg:min-h-0"
                 >
                   Book a Free Consultation
                 </button>
@@ -150,7 +150,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('admin')}
-                  className="block text-left text-xs text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline"
+                  className="inline-flex min-h-[44px] items-center text-left text-xs text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline lg:min-h-0"
                 >
                   Consultant Admin Portal
                 </button>

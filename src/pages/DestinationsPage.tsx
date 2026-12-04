@@ -308,7 +308,7 @@ export function DestinationsPage({
                       }
                       setDirectoryPage(1);
                     }}
-                    className={`min-h-[40px] rounded-md px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                    className={`min-h-[44px] lg:min-h-[40px] rounded-md px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-[0_0_14px_rgba(6,182,212,0.35)]'
                         : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -335,7 +335,7 @@ export function DestinationsPage({
                       setSelectedLevel(level);
                       setDirectoryPage(1);
                     }}
-                    className={`min-h-[40px] rounded-md px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                    className={`min-h-[44px] lg:min-h-[40px] rounded-md px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-[0_0_14px_rgba(6,182,212,0.35)]'
                         : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -364,12 +364,12 @@ export function DestinationsPage({
                   Compare any two study destinations side by side
                 </h2>
               </div>
-              <div className="grid grid-cols-2 gap-2.5 sm:w-auto">
+              <div className="grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2 sm:w-auto">
                 <select
                   aria-label="Select first destination to compare"
                   value={compareLeftId}
                   onChange={(e) => setCompareLeftId(e.target.value)}
-                  className="min-h-[40px] rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none"
+                  className="min-h-[44px] lg:min-h-[40px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none"
                 >
                   {STUDY_DESTINATIONS.map((d) => (
                     <option key={d.id} value={d.id} className="bg-[#0B1120]">
@@ -381,7 +381,7 @@ export function DestinationsPage({
                   aria-label="Select second destination to compare"
                   value={compareRightId}
                   onChange={(e) => setCompareRightId(e.target.value)}
-                  className="min-h-[40px] rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none"
+                  className="min-h-[44px] lg:min-h-[40px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none"
                 >
                   {STUDY_DESTINATIONS.map((d) => (
                     <option key={d.id} value={d.id} className="bg-[#0B1120]">
@@ -549,7 +549,7 @@ export function DestinationsPage({
                             setDirectorySlug(dest.id as DirectoryCountrySlug);
                             setDirectoryPage(1);
                           }}
-                          className="text-xs font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline"
+                          className="inline-flex min-h-[44px] lg:min-h-0 items-center text-xs font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline"
                         >
                           Jump to Full {dest.regionLabel} Location &amp; Scholarship Table (
                           {DESTINATION_DIRECTORIES[dest.id].length})
@@ -558,10 +558,10 @@ export function DestinationsPage({
                       <button
                         type="button"
                         onClick={() => onNavigate('contact')}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_16px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.55)] whitespace-nowrap shrink-0"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_16px_rgba(79,70,229,0.35)] transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.55)] whitespace-normal text-center min-[480px]:whitespace-nowrap shrink-0"
                       >
                         <span>Book Counseling for {dest.regionLabel}</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -604,7 +604,7 @@ export function DestinationsPage({
                     <button
                       type="button"
                       onClick={() => setSelectedEuropeCountry('All')}
-                      className={`min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 tabular-nums ${
+                      className={`min-h-[44px] lg:min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 tabular-nums ${
                         selectedEuropeCountry === 'All'
                           ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-sm'
                           : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -619,7 +619,7 @@ export function DestinationsPage({
                           key={entry.country}
                           type="button"
                           onClick={() => setSelectedEuropeCountry(entry.country)}
-                          className={`min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 tabular-nums ${
+                          className={`min-h-[44px] lg:min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 tabular-nums ${
                             active
                               ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-sm'
                               : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -699,12 +699,12 @@ export function DestinationsPage({
                                 <button
                                   type="button"
                                   onClick={() => setSelectedEuropeCountry(entry.country)}
-                                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline whitespace-nowrap shrink-0"
+                                  className="mt-3 inline-flex min-h-[44px] lg:min-h-0 items-center gap-1.5 text-xs font-semibold text-cyan-300 underline-offset-4 hover:text-white hover:underline whitespace-normal text-left min-[480px]:whitespace-nowrap"
                                 >
                                   <span>
                                     View all {entry.universities.length} {entry.country} universities
                                   </span>
-                                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                  <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                                 </button>
                               )}
                             </>
@@ -753,7 +753,7 @@ export function DestinationsPage({
                   onChange={(e) => setFlagshipSearch(e.target.value)}
                   placeholder="Search university or flagship program..."
                   aria-label="Search flagship programs by university or subject"
-                  className="min-h-[42px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                  className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
                 />
               </div>
             </div>
@@ -770,7 +770,7 @@ export function DestinationsPage({
                     key={`flagship-${filter.id}`}
                     type="button"
                     onClick={() => setFlagshipRegion(filter.id)}
-                    className={`min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
+                    className={`min-h-[44px] lg:min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-sm'
                         : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -856,7 +856,7 @@ export function DestinationsPage({
                   }}
                   placeholder={`Search ${activeDirectoryMeta.label} universities...`}
                   aria-label="Search university directory"
-                  className="min-h-[42px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                  className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
                 />
               </div>
             </div>
@@ -887,7 +887,7 @@ export function DestinationsPage({
                       }
                       setDirectoryPage(1);
                     }}
-                    className={`min-h-[40px] rounded-md px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 tabular-nums ${
+                    className={`min-h-[44px] lg:min-h-[40px] rounded-md px-3.5 py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 tabular-nums ${
                       active
                         ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-sm'
                         : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -926,7 +926,7 @@ export function DestinationsPage({
                         setSelectedLevel(lvl);
                         setDirectoryPage(1);
                       }}
-                      className={`min-h-[34px] rounded-md px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                      className={`min-h-[44px] lg:min-h-[36px] rounded-md px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                         active
                           ? 'bg-[#4F46E5] text-white'
                           : 'bg-white/10 text-slate-200 hover:bg-white/20 hover:text-white'
@@ -940,7 +940,7 @@ export function DestinationsPage({
             </div>
 
             <div className="mt-5 overflow-x-auto rounded-lg border border-white/10">
-              <table className="w-full text-left text-sm">
+              <table className="w-full min-w-[640px] text-left text-sm">
                 <thead className="border-b border-white/10 bg-white/[0.06] text-xs font-semibold text-cyan-200">
                   <tr>
                     <th className="px-4 py-3 font-mono tabular-nums">Sl.</th>
@@ -1006,7 +1006,7 @@ export function DestinationsPage({
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setDirectoryPage((p) => Math.max(1, p - 1))}
-                  className="min-h-[36px] rounded-md border border-white/15 bg-white/5 px-3 py-1.5 font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="min-h-[44px] lg:min-h-[38px] rounded-md border border-white/15 bg-white/5 px-3 py-1.5 font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   Previous
                 </button>
@@ -1019,7 +1019,7 @@ export function DestinationsPage({
                   onClick={() =>
                     setDirectoryPage((p) => Math.min(totalPages, p + 1))
                   }
-                  className="min-h-[36px] rounded-md border border-white/15 bg-white/5 px-3 py-1.5 font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="min-h-[44px] lg:min-h-[38px] rounded-md border border-white/15 bg-white/5 px-3 py-1.5 font-semibold text-slate-200 transition-colors hover:border-cyan-400/50 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   Next
                 </button>
@@ -1090,7 +1090,7 @@ export function DestinationsPage({
                   <button
                     type="button"
                     onClick={() => setExpandGlobalNetwork((prev) => !prev)}
-                    className="min-h-[38px] rounded-lg border border-cyan-400/35 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-cyan-200 transition-colors hover:border-cyan-400/70 hover:bg-white/10 whitespace-nowrap shrink-0"
+                    className="min-h-[44px] lg:min-h-[38px] rounded-lg border border-cyan-400/35 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-cyan-200 transition-colors hover:border-cyan-400/70 hover:bg-white/10 whitespace-nowrap shrink-0"
                   >
                     {expandGlobalNetwork
                       ? 'Compact Scroll View'
@@ -1112,7 +1112,7 @@ export function DestinationsPage({
                     onChange={(e) => setGlobalNetworkSearch(e.target.value)}
                     placeholder={`Search all ${TOTAL_ENLISTED_UNIVERSITIES} universities by name or country...`}
                     aria-label="Search extended partner network universities"
-                    className="min-h-[42px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                    className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
                   />
                 </div>
 
@@ -1124,7 +1124,7 @@ export function DestinationsPage({
                   <button
                     type="button"
                     onClick={() => setGlobalNetworkRegion('all')}
-                    className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 tabular-nums ${
+                    className={`min-h-[44px] lg:min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 tabular-nums ${
                       globalNetworkRegion === 'all'
                         ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-sm'
                         : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -1139,7 +1139,7 @@ export function DestinationsPage({
                         key={`dest-net-${grp.id}`}
                         type="button"
                         onClick={() => setGlobalNetworkRegion(grp.id)}
-                        className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 tabular-nums ${
+                        className={`min-h-[44px] lg:min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 tabular-nums ${
                           active
                             ? 'bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white shadow-sm'
                             : 'text-slate-300 hover:bg-white/5 hover:text-white'
