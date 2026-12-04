@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+    <title>Global Education Expert — International Admissions &amp; Visa Advisory</title>
+    <meta
+      name="description"
+      content="Expert international education consultancy for university admissions, scholarships, and student visas in Malaysia, Europe, the UK, Canada, Australia, USA, and East Asia."
+    />
+    <meta property="og:title" content="Global Education Expert — International Admissions &amp; Visa Advisory" />
+    <meta
+      property="og:description"
+      content="From university shortlisting, IELTS preparation, and merit scholarships to embassy visa approval, Global Education Expert guides international students every step of the way."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Global Education Expert" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-page="home">
+    <!-- Fixed Flight Network & Aurora Background -->
+    <div class="flight-bg" aria-hidden="true">
+      <div class="aurora-orb hero-aurora-indigo"></div>
+      <div class="aurora-orb hero-aurora-cyan"></div>
+      <div class="aurora-orb hero-aurora-gold"></div>
+      <canvas id="flight-canvas" class="flight-canvas"></canvas>
+      <div class="hero-radial-vignette"></div>
+    </div>
+
+    <div class="page-shell">
+      <!-- Top Bar Header -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="./index.html" class="brand-link" aria-label="Global Education Expert Home">
+            <span class="brand-emblem-box">
+              <img src="./assets/icons/gex-emblem.svg" alt="" class="brand-emblem-svg" aria-hidden="true" />
+            </span>
+            <span class="brand-wordmark">Global Education Expert</span>
+          </a>
+
+          <nav aria-label="Primary Navigation" class="desktop-nav">
+            <a href="./index.html" class="nav-link is-active" aria-current="page"><span>Home</span></a>
+            <a href="./destinations.html" class="nav-link">Destinations</a>
+            <a href="./services.html" class="nav-link">Services</a>
+            <a href="./scholarships.html" class="nav-link">Scholarships</a>
+            <a href="./partners.html" class="nav-link">Partners</a>
+            <a href="./stories.html" class="nav-link">Stories</a>
+            <a href="./about.html" class="nav-link">About Us</a>
+            <a href="./contact.html" class="nav-link">Contact</a>
+          </nav>
+
+          <div class="header-actions">
+            <a href="./contact.html" class="btn-nav-cta">Book Free Consultation</a>
+            <button
+              type="button"
+              id="mobile-menu-toggle"
+              class="mobile-menu-btn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer" hidden>
+          <nav aria-label="Mobile Navigation" class="mobile-nav-list">
+            <a href="./index.html" class="mobile-nav-link is-active" aria-current="page">
+              <span><span>Home</span><span class="mobile-active-tag">Active</span></span>
+            </a>
+            <a href="./destinations.html" class="mobile-nav-link">Destinations</a>
+            <a href="./services.html" class="mobile-nav-link">Services</a>
+            <a href="./scholarships.html" class="mobile-nav-link">Scholarships</a>
+            <a href="./partners.html" class="mobile-nav-link">Partners</a>
+            <a href="./stories.html" class="mobile-nav-link">Stories</a>
+            <a href="./about.html" class="mobile-nav-link">About Us</a>
+            <a href="./contact.html" class="mobile-nav-link">Contact</a>
+            <a href="./contact.html" class="mobile-drawer-cta">Book Free Consultation</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Scroll Progress Bar -->
+      <div class="scroll-progress-wrap" aria-hidden="true">
+        <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+      </div>
+
+      <main class="page-main animate-page-enter">
+        <!-- Layer 1: Hero & Live Corridor Preview -->
+        <section class="section-header-band">
+          <div class="container section-pad section-pad-lg">
+            <div class="hero-grid">
+              <div class="hero-left">
+                <p class="kicker">
+                  Malaysia · Europe · United Kingdom · Canada · Australia
+                </p>
+
+                <h1 class="hero-title">
+                  Your Global Campus Awaits – Study Abroad with Experts
+                </h1>
+
+                <p class="lead-copy lead-copy-lg">
+                  From university shortlisting, IELTS preparation, and merit scholarships to embassy visa approval, Global Education Expert guides international students every step of the way.
+                </p>
+
+                <!-- Interactive Corridor Preview Strip -->
+                <div class="corridor-box">
+                  <div class="corridor-header">
+                    <span class="text-xs font-semibold text-secondary">Live Corridor Preview</span>
+                    <a id="hero-corridor-link" href="./destinations.html?region=malaysia" class="text-link-cyan text-xs">
+                      <span id="hero-corridor-link-label">Open Malaysia Guide</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+
+                  <div id="hero-corridor-buttons" role="group" aria-label="Preview study destination corridors" class="corridor-buttons"></div>
+
+                  <div class="corridor-footer">
+                    <span>
+                      Intakes: <strong id="hero-corridor-intakes" class="text-white">February, July &amp; October</strong>
+                    </span>
+                    <span id="hero-corridor-psw" class="text-amber font-semibold">
+                      Up to 12 months Graduate Pass &amp; regional MNC hubs
+                    </span>
+                  </div>
+                </div>
+
+                <div class="hero-cta-row">
+                  <a href="./contact.html" class="btn btn-primary cta-sheen">
+                    <span>Book Free Consultation</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                  <a href="./destinations.html" class="btn btn-secondary">
+                    Explore 576+ Universities
+                  </a>
+                </div>
+              </div>
+
+              <div class="hero-right">
+                <div class="hero-collage-grid">
+                  <div class="hero-collage-main media-card">
+                    <div class="media-card-frame">
+                      <img
+                        id="hero-corridor-img"
+                        src="./assets/images/dest-malaysia.jpg"
+                        alt="Petronas Twin Towers and modern Kuala Lumpur skyline in Malaysia"
+                        class="media-card-img"
+                      />
+                      <div class="media-scrim" aria-hidden="true"></div>
+                      <div class="media-overlay-content">
+                        <p id="hero-corridor-region" class="kicker">Malaysia</p>
+                        <p id="hero-corridor-title" class="font-display font-bold text-white mt-1">
+                          Malaysia — Transnational Degrees &amp; Affordable Living
+                        </p>
+                        <p id="hero-corridor-levels" class="text-xs text-secondary mt-1">
+                          Foundation · Diploma · Undergraduate · Masters
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="hero-collage-side">
+                    <div class="media-card" style="flex: 1 1 auto;">
+                      <div class="media-card-frame media-card-frame--sm">
+                        <img
+                          src="./assets/images/hero-airportTravel.jpg"
+                          alt="Students walking through an international airport departure terminal with luggage ready for study abroad"
+                          class="media-card-img"
+                        />
+                        <div class="media-scrim" aria-hidden="true"></div>
+                        <div class="media-overlay-content">
+                          <p class="kicker-amber">Departure Ready</p>
+                          <p class="font-display font-bold text-white mt-1">
+                            <span class="counter" data-value="98%" data-immediate="true">98%</span> Visa Success
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="alumni-spotlight-card">
+                      <div class="flex-between">
+                        <span class="kicker-amber">Verified Student Outcome</span>
+                        <div class="flex-wrap-gap" style="gap: 0.25rem;">
+                          <button type="button" id="spotlight-prev" class="icon-square-btn" aria-label="Previous alumni outcome">&lsaquo;</button>
+                          <button type="button" id="spotlight-next" class="icon-square-btn" aria-label="Next alumni outcome">&rsaquo;</button>
+                        </div>
+                      </div>
+                      <a href="./stories.html" id="spotlight-link" class="alumni-spotlight-btn">
+                        <div id="spotlight-avatar" class="avatar-circle">
+                          <img src="./assets/testimonials/story-samad.png" alt="Md. Abdus Samad" />
+                        </div>
+                        <div style="min-width: 0; flex: 1;">
+                          <p id="spotlight-name" class="font-display text-xs font-bold text-white">Md. Abdus Samad</p>
+                          <p id="spotlight-uni" class="text-xs text-cyan" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Three Partner European Universities</p>
+                          <p id="spotlight-meta" class="text-xs text-muted" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Europe (Erasmus Mundus) &middot; 100% Erasmus Mundus Scholarship</p>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4-Column Trust Metrics Strip -->
+            <div class="trust-strip spotlight-card">
+              <div class="spotlight-glow" aria-hidden="true"></div>
+              <div class="spotlight-content trust-strip-grid">
+                <div class="trust-strip-cell">
+                  <p class="kpi-value"><span class="counter" data-value="500+" data-immediate="true">500+</span></p>
+                  <p class="text-sm font-semibold text-white mt-1">Students Placed</p>
+                  <p class="text-xs text-muted mt-1">Across Asia, Europe, UK &amp; North America</p>
+                </div>
+                <div class="trust-strip-cell">
+                  <p class="kpi-value"><span class="counter" data-value="850+" data-immediate="true">850+</span></p>
+                  <p class="text-sm font-semibold text-white mt-1">University Programs</p>
+                  <p class="text-xs text-muted mt-1">Indexed across 6 primary study corridors</p>
+                </div>
+                <div class="trust-strip-cell">
+                  <p class="kpi-value"><span class="counter" data-value="98%" data-immediate="true">98%</span></p>
+                  <p class="text-sm font-semibold text-white mt-1">Visa Success Rate</p>
+                  <p class="text-xs text-muted mt-1">Verified financial &amp; interview audits</p>
+                </div>
+                <div class="trust-strip-cell">
+                  <p class="kpi-value"><span class="counter" data-value="48h" data-immediate="true">48h</span></p>
+                  <p class="text-sm font-semibold text-white mt-1">Initial Profile Review</p>
+                  <p class="text-xs text-muted mt-1">Dedicated counselor response</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Study Abroad Pathfinder -->
+            <section class="glass-card-lg spotlight-card mt-10 p-6 sm-p-8" aria-labelledby="pathfinder-heading">
+              <div class="spotlight-glow" aria-hidden="true"></div>
+              <div class="spotlight-content pathfinder-grid">
+                <div class="pathfinder-left">
+                  <p class="kicker">Interactive Study Abroad Pathfinder</p>
+                  <h2 id="pathfinder-heading" class="section-title">
+                    Find your best-fit destination and scholarship track in seconds.
+                  </h2>
+                  <p class="text-sm text-secondary mt-2">
+                    Select your target degree level, priority objective, and region preference to preview matched partner institutions and funding eligibility.
+                  </p>
+
+                  <div class="mt-6">
+                    <p class="text-xs font-semibold text-white">01. Desired Degree Level</p>
+                    <div id="pf-levels" role="group" aria-label="Select desired degree level" class="corridor-buttons"></div>
+                  </div>
+
+                  <div class="mt-5">
+                    <p class="text-xs font-semibold text-white">02. Primary Student Priority</p>
+                    <div id="pf-goals" role="group" aria-label="Select primary student priority" class="pathfinder-goals-grid"></div>
+                  </div>
+
+                  <div class="mt-5">
+                    <p class="text-xs font-semibold text-white">03. Region Preference</p>
+                    <div id="pf-regions" role="group" aria-label="Select region preference" class="corridor-buttons"></div>
+                  </div>
+                </div>
+
+                <div class="pathfinder-right pathfinder-output-panel">
+                  <div>
+                    <div class="flex-between divider-top" style="border-top: none; padding-top: 0; border-bottom: 1px solid var(--border-hairline); padding-bottom: 0.85rem;">
+                      <span class="kicker">Recommended Corridor</span>
+                      <span id="pf-uni-count" class="font-mono text-xs font-semibold text-amber tabular-nums">50+ Institutions</span>
+                    </div>
+
+                    <h3 id="pf-out-title" class="font-display font-bold text-white mt-4" style="font-size: 1.25rem;">
+                      Australia · Undergraduate
+                    </h3>
+                    <p id="pf-out-tagline" class="text-xs text-secondary mt-2"></p>
+                    <p id="pf-fallback-note" class="text-xs text-amber font-semibold mt-2" hidden>
+                      Foundation and Diploma entry tracks route through Malaysia’s accredited credit-transfer and pathway campuses.
+                    </p>
+
+                    <dl class="divider-y mt-4 text-xs" style="display: flex; flex-direction: column; gap: 0.65rem;">
+                      <div class="flex-between">
+                        <dt class="text-muted">Intake Windows</dt>
+                        <dd id="pf-out-intakes" class="font-semibold text-white"></dd>
+                      </div>
+                      <div class="flex-between">
+                        <dt class="text-muted">Post-Study Work</dt>
+                        <dd id="pf-out-psw" class="font-semibold text-cyan"></dd>
+                      </div>
+                      <div class="flex-between">
+                        <dt class="text-muted">Eligible Scholarships</dt>
+                        <dd id="pf-out-sch-count" class="font-mono font-semibold text-amber tabular-nums"></dd>
+                      </div>
+                    </dl>
+
+                    <div class="mt-4">
+                      <p id="pf-out-top-sch" class="text-xs font-semibold text-white"></p>
+                      <p class="text-xs text-muted mt-3">Matched Partner Universities</p>
+                      <ul id="pf-out-partners" class="mt-2 check-list" style="gap: 0.35rem;"></ul>
+                    </div>
+                  </div>
+
+                  <div class="flex-wrap-gap mt-6">
+                    <a id="pf-explore-btn" href="./destinations.html" class="btn btn-primary btn-sm cta-sheen" style="flex: 1 1 auto;">
+                      <span id="pf-explore-label">Explore Destination</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href="./contact.html" class="btn btn-secondary btn-sm">Book Session</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- Layer 2: Bento Grid & Partner Marquee -->
+        <section class="container section-pad section-pad-lg">
+          <div class="reveal">
+            <div class="flex-between">
+              <div style="max-width: 42rem;">
+                <p class="kicker">Structured Advisory Platform</p>
+                <h2 class="section-title">
+                  Every stage of your study abroad journey in dedicated workspaces.
+                </h2>
+              </div>
+              <p class="text-xs text-muted" style="max-width: 24rem;">
+                Explore regional admissions directories, scholarship registries, visa compliance workflows, and verified placements.
+              </p>
+            </div>
+          </div>
+
+          <div class="bento-grid">
+            <article class="glass-card spotlight-card p-6 col-span-7 reveal">
+              <div class="spotlight-glow" aria-hidden="true"></div>
+              <div class="spotlight-content" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="flex-between">
+                    <span class="font-mono text-xs font-semibold text-cyan tabular-nums">01. 576+ Indexed Universities · 7 Global Corridors</span>
+                    <span class="bento-icon-box" aria-hidden="true">
+                      <svg class="bento-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-white mt-4" style="font-size: 1.25rem;">
+                    Study Destinations &amp; University Directories
+                  </h3>
+                  <p class="text-sm text-secondary mt-3">
+                    Compare accredited universities, city locations, entry pathways, and post-study work rights across Malaysia, UK, Europe, Australia, Canada, and East Asia.
+                  </p>
+                  <div class="corridor-buttons mt-4">
+                    <a href="./destinations.html?region=malaysia" class="corridor-btn">Malaysia</a>
+                    <a href="./destinations.html?region=uk" class="corridor-btn">United Kingdom</a>
+                    <a href="./destinations.html?region=europe" class="corridor-btn">Europe</a>
+                    <a href="./destinations.html?region=canada" class="corridor-btn">Canada</a>
+                    <a href="./destinations.html?region=australia" class="corridor-btn">Australia</a>
+                    <a href="./destinations.html?region=usa" class="corridor-btn">USA</a>
+                  </div>
+                </div>
+                <div class="divider-top mt-6">
+                  <a href="./destinations.html" class="text-link-cyan">Explore Destinations &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card spotlight-card p-6 col-span-5 reveal">
+              <div class="spotlight-glow" aria-hidden="true"></div>
+              <div class="spotlight-content" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="flex-between">
+                    <span class="font-mono text-xs font-semibold text-cyan tabular-nums">02. 99 Indexed Awards</span>
+                    <span class="bento-icon-box bento-icon-box--amber" aria-hidden="true">
+                      <svg class="bento-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-white mt-4" style="font-size: 1.25rem;">
+                    Scholarships &amp; Government Grants
+                  </h3>
+                  <p class="text-sm text-secondary mt-3">
+                    Filter government fellowships, Chevening, GREAT, DAAD, Erasmus Mundus, GKS, and institutional merit waivers by country and degree level.
+                  </p>
+                </div>
+                <div class="divider-top mt-6">
+                  <a href="./scholarships.html" class="text-link-cyan">Browse Scholarships &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card spotlight-card p-6 col-span-4 reveal">
+              <div class="spotlight-glow" aria-hidden="true"></div>
+              <div class="spotlight-content" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="flex-between">
+                    <span class="font-mono text-xs font-semibold text-cyan tabular-nums">03. 5 Structured Services</span>
+                    <span class="bento-icon-box bento-icon-box--indigo" aria-hidden="true">
+                      <svg class="bento-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H2v15h7c1.7 0 3 1.3 3 3V7c0-2.2-1.8-4-4-4Z"/><path d="m16 12 2 2 4-4"/><path d="M22 6V3h-6c-2.2 0-4 1.8-4 4v14c0-1.7 1.3-3 3-3h7v-2.3"/></svg>
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-white mt-4" style="font-size: 1.2rem;">
+                    End-to-End Advisory Tracks
+                  </h3>
+                  <p class="text-sm text-secondary mt-3">
+                    Dedicated support covering Career &amp; Course Counseling, University Applications, Scholarship Guidance, and Embassy Visa Compliance Audits.
+                  </p>
+                </div>
+                <div class="divider-top mt-6">
+                  <a href="./services.html" class="text-link-cyan">View Services &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card spotlight-card p-6 col-span-4 reveal">
+              <div class="spotlight-glow" aria-hidden="true"></div>
+              <div class="spotlight-content" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="flex-between">
+                    <span class="font-mono text-xs font-semibold text-cyan tabular-nums">04. Admissions &amp; Visa Approvals</span>
+                    <span class="bento-icon-box" aria-hidden="true">
+                      <svg class="bento-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-white mt-4" style="font-size: 1.2rem;">
+                    Verified Student Outcomes
+                  </h3>
+                  <p class="text-sm text-secondary mt-3">
+                    Review real admissions outcomes, Erasmus Mundus awards, and visa approvals secured by students guided through our process.
+                  </p>
+                </div>
+                <div class="divider-top mt-6">
+                  <a href="./stories.html" class="text-link-cyan">Read Student Stories &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card spotlight-card p-6 col-span-4 reveal">
+              <div class="spotlight-glow" aria-hidden="true"></div>
+              <div class="spotlight-content" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="flex-between">
+                    <span class="font-mono text-xs font-semibold text-cyan tabular-nums">05. Concern of Sunshine Education</span>
+                    <span class="bento-icon-box bento-icon-box--emerald" aria-hidden="true">
+                      <svg class="bento-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-white mt-4" style="font-size: 1.2rem;">
+                    Leadership &amp; Accreditation
+                  </h3>
+                  <p class="text-sm text-secondary mt-3">
+                    Led by Samir Rahman (MSc, LSE) with over 15 years in international education, SAT Center #74108 supervision, and diplomatic delegations.
+                  </p>
+                </div>
+                <div class="divider-top mt-6">
+                  <a href="./about.html" class="text-link-cyan">Meet Our Leadership &rarr;</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card spotlight-card p-6 col-span-12 reveal">
+              <div class="spotlight-glow" aria-hidden="true"></div>
+              <div class="spotlight-content" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="flex-between">
+                    <span class="font-mono text-xs font-semibold text-cyan tabular-nums">06. Online &amp; In-Office Advisory · Dhaka, Chattogram &amp; Khulna</span>
+                    <span class="bento-icon-box" aria-hidden="true">
+                      <svg class="bento-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-white mt-4" style="font-size: 1.25rem;">
+                    1-on-1 Profile Diagnostic &amp; Consultation
+                  </h3>
+                  <p class="text-sm text-secondary mt-3">
+                    Schedule an interactive profile assessment via Google Meet, Zoom, WhatsApp Video, or in person at our regional advisory desks.
+                  </p>
+                </div>
+                <div class="divider-top mt-6">
+                  <a href="./contact.html" class="text-link-cyan">Book Free Session &rarr;</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Dual-Track 25 Partner Logos Marquee -->
+          <div class="glass-card-lg mt-10 p-6 sm-p-8 reveal">
+            <div class="flex-between">
+              <div>
+                <p class="kicker">Our Partners · Hover Any Track to Pause</p>
+                <h3 class="section-title" style="font-size: 1.45rem;">
+                  Official Global University Partners (25)
+                </h3>
+                <p class="text-xs text-secondary mt-1">
+                  Direct application channels with accredited institutions across Canada, USA, Europe, Australia, New Zealand, and Malaysia.
+                </p>
+              </div>
+              <a href="./partners.html" class="btn btn-outline-cyan btn-sm">
+                View All 25 Partners &rarr;
+              </a>
+            </div>
+
+            <div class="marquee-wrapper">
+              <div id="partner-marquee-row1" class="marquee-track"></div>
+              <div id="partner-marquee-row2" class="marquee-track-reverse"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Layer 3: Interactive 3-Stage Admissions Explorer -->
+        <section class="roadmap-band">
+          <div class="container section-pad">
+            <div class="flex-between reveal">
+              <div>
+                <p class="kicker">Interactive Admissions Roadmap</p>
+                <h2 class="section-title">
+                  Three disciplined stages from profile review to campus arrival.
+                </h2>
+              </div>
+              <a href="./services.html" class="text-link-cyan">
+                View Full Process &amp; Readiness Check &rarr;
+              </a>
+            </div>
+
+            <div class="roadmap-grid">
+              <div id="roadmap-stage-tabs" class="roadmap-tabs" style="display: flex; flex-direction: column; gap: 0.75rem;"></div>
+
+              <div class="glass-card-lg spotlight-card roadmap-panel p-6 sm-p-8">
+                <div class="spotlight-glow" aria-hidden="true"></div>
+                <div class="spotlight-content" style="display: flex; flex-direction: column; justify-content: space-between;">
+                  <div>
+                    <div class="flex-between" style="border-bottom: 1px solid var(--border-hairline); padding-bottom: 1rem;">
+                      <span id="stage-kicker" class="font-mono text-xs font-semibold text-amber tabular-nums">Stage 01 · Within 48 Hours</span>
+                      <span class="text-xs font-semibold text-cyan">Counselor Guided Milestone</span>
+                    </div>
+                    <h3 id="stage-title" class="section-title mt-5">Academic &amp; Budget Diagnostic</h3>
+                    <p id="stage-detail" class="text-sm text-secondary mt-3"></p>
+                    <ul id="stage-checklist" class="check-list divider-top mt-6"></ul>
+                  </div>
+
+                  <div class="flex-wrap-gap mt-8">
+                    <a href="./contact.html" class="btn btn-primary btn-sm cta-sheen">
+                      <span id="stage-cta-label">Start Stage 01 With an Advisor</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    <a href="./services.html" class="btn btn-secondary btn-sm">
+                      Interactive Readiness Check
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Layer 4: Regional Advisory Desks & Direct Consultation CTA -->
+        <section class="container section-pad section-pad-lg">
+          <div class="glass-card-lg spotlight-card p-6 sm-p-8 reveal">
+            <div class="spotlight-glow" aria-hidden="true"></div>
+            <div class="spotlight-content split-12">
+              <div class="span-7">
+                <p class="kicker">Start Your Application · 2026 &amp; 2027 Intakes</p>
+                <h2 class="section-title">
+                  Speak directly with a GEX counselor online or in person.
+                </h2>
+                <p class="text-sm text-secondary mt-3" style="max-width: 36rem;">
+                  Consultations are conducted via Google Meet, Zoom, WhatsApp Video, or by appointment at our regional offices. Book your session on our dedicated Consultation page.
+                </p>
+                <div class="flex-wrap-gap mt-6">
+                  <a href="./contact.html" class="btn btn-primary cta-sheen">
+                    <span>Book Free Consultation</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                  <a href="./scholarships.html" class="btn btn-secondary">
+                    Check Scholarship Eligibility
+                  </a>
+                </div>
+              </div>
+
+              <div class="span-5 glass-card p-5 text-xs text-secondary" style="background: rgba(11, 17, 32, 0.72); display: flex; flex-direction: column; gap: 0.9rem;">
+                <div>
+                  <p class="text-sm font-semibold text-white">Phone &amp; WhatsApp Lines</p>
+                  <p class="mt-1">Chittagong &amp; Dhaka: <a href="tel:+8801717149453" class="font-mono text-cyan">+880 1717149453</a></p>
+                  <p class="mt-1">Khulna: <a href="tel:+8801686395927" class="font-mono text-cyan">+880 1686395927</a></p>
+                </div>
+                <div class="divider-top">
+                  <p class="font-semibold text-white">Email</p>
+                  <a href="mailto:info.globaleduexp@gmail.com" class="text-cyan">info.globaleduexp@gmail.com</a>
+                </div>
+                <div class="divider-top">
+                  <p class="font-semibold text-white">Chattogram Headquarters</p>
+                  <p>House 11, Road 1, Nasirabad Housing Society, Chattogram</p>
+                </div>
+                <div class="divider-top">
+                  <p class="font-semibold text-white">Counseling Hours</p>
+                  <p>Office: Saturday – Thursday, 10:00 AM – 6:30 PM</p>
+                  <p>Online: Sunday – Saturday, 10:00 AM – 6:30 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="container section-pad">
+          <div class="footer-grid">
+            <div>
+              <div class="brand-emblem-box brand-emblem-box--footer">
+                <img src="./assets/icons/gex-emblem.svg" alt="Global Education Expert Emblem" class="brand-emblem-svg" />
+              </div>
+              <p class="font-display font-bold text-white mt-4">Global Education Expert</p>
+              <p class="text-sm text-muted mt-2">
+                Study abroad consultancy helping international students secure university admissions, merit scholarships, and student visas worldwide.
+              </p>
+              <div class="flex-wrap-gap mt-4 text-xs font-semibold text-cyan">
+                <a href="https://www.facebook.com/GlobalEduExp" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://www.youtube.com/@GlobalEduExp" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://www.instagram.com/globaleduexp/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-display text-sm font-semibold text-white">Quick Links</h3>
+              <ul class="footer-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./destinations.html">Destinations &amp; Flagship Programs</a></li>
+                <li><a href="./services.html">Advisory Services</a></li>
+                <li><a href="./scholarships.html">International Scholarships</a></li>
+                <li><a href="./partners.html">Our Partners</a></li>
+                <li><a href="./stories.html">Success Stories</a></li>
+                <li><a href="./about.html">About Us</a></li>
+                <li><a href="./contact.html">Contact &amp; Consultation</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="font-display text-sm font-semibold text-white">Chittagong &amp; Dhaka Desks</h3>
+              <div class="mt-4 text-sm text-secondary" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                <p>House 11, Road 1</p>
+                <p>Nasirabad Housing Society</p>
+                <p>Chattogram</p>
+                <p class="text-xs text-muted mt-2">Chittagong &amp; Dhaka Line:</p>
+                <p><a href="tel:+8801717149453" class="font-mono text-xs text-cyan">+880 1717149453</a></p>
+                <p class="mt-1"><a href="mailto:info.globaleduexp@gmail.com" class="text-xs text-secondary">info.globaleduexp@gmail.com</a></p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-display text-sm font-semibold text-white">Khulna Office &amp; Hours</h3>
+              <div class="mt-4 text-sm text-secondary" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                <p>6th Floor, United Tower</p>
+                <p>KDA Avenue (Shib Bari Mor)</p>
+                <p>Khulna 9100, Bangladesh</p>
+                <p class="mt-2"><a href="tel:+8801686395927" class="font-mono text-xs text-cyan">+880 1686395927</a></p>
+                <div class="mt-2 text-xs text-muted">
+                  <p class="font-semibold text-white">Office Counseling Hours:</p>
+                  <p>Saturday – Thursday: 10:00 AM – 6:30 PM</p>
+                  <p class="font-semibold text-white mt-1">Our online Counseling Hours:</p>
+                  <p>Sunday - Saturday: 10:00 AM – 6:30 PM</p>
+                </div>
+                <p class="mt-3">
+                  <a href="./contact.html" class="font-semibold text-amber">Book a Free Consultation</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p>&copy; <span id="footer-year">2027</span> Global Education Expert. All rights reserved.</p>
+            <p>Transparent university admissions &amp; student visa guidance.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Floating WhatsApp Advisor Button -->
+    <a
+      href="https://wa.me/8801717149453?text=Hello%20Global%20Education%20Expert%2C%20I%20would%20like%20to%20inquire%20about%20study%20abroad%20admissions%20and%20consultation%20slots."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="whatsapp-fab"
+      aria-label="Chat with Global Education Expert on WhatsApp"
+      title="Chat on WhatsApp"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+      <span class="whatsapp-fab-label">WhatsApp Advisor</span>
+    </a>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

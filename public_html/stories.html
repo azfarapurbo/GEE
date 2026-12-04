@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+    <title>Student Success Stories — Global Education Expert</title>
+    <meta
+      name="description"
+      content="Explore verified student admissions, Erasmus Mundus fellowships, university scholarships, and alumni testimonials from Global Education Expert."
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-page="stories">
+    <div class="flight-bg" aria-hidden="true">
+      <div class="aurora-orb hero-aurora-indigo"></div>
+      <div class="aurora-orb hero-aurora-cyan"></div>
+      <div class="aurora-orb hero-aurora-gold"></div>
+      <canvas id="flight-canvas" class="flight-canvas"></canvas>
+      <div class="hero-radial-vignette"></div>
+    </div>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="./index.html" class="brand-link" aria-label="Global Education Expert Home">
+            <span class="brand-emblem-box">
+              <img src="./assets/icons/gex-emblem.svg" alt="" class="brand-emblem-svg" aria-hidden="true" />
+            </span>
+            <span class="brand-wordmark">Global Education Expert</span>
+          </a>
+
+          <nav aria-label="Primary Navigation" class="desktop-nav">
+            <a href="./index.html" class="nav-link">Home</a>
+            <a href="./destinations.html" class="nav-link">Destinations</a>
+            <a href="./services.html" class="nav-link">Services</a>
+            <a href="./scholarships.html" class="nav-link">Scholarships</a>
+            <a href="./partners.html" class="nav-link">Partners</a>
+            <a href="./stories.html" class="nav-link is-active" aria-current="page"><span>Stories</span></a>
+            <a href="./about.html" class="nav-link">About Us</a>
+            <a href="./contact.html" class="nav-link">Contact</a>
+          </nav>
+
+          <div class="header-actions">
+            <a href="./contact.html" class="btn-nav-cta">Book Free Consultation</a>
+            <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer" hidden>
+          <nav aria-label="Mobile Navigation" class="mobile-nav-list">
+            <a href="./index.html" class="mobile-nav-link">Home</a>
+            <a href="./destinations.html" class="mobile-nav-link">Destinations</a>
+            <a href="./services.html" class="mobile-nav-link">Services</a>
+            <a href="./scholarships.html" class="mobile-nav-link">Scholarships</a>
+            <a href="./partners.html" class="mobile-nav-link">Partners</a>
+            <a href="./stories.html" class="mobile-nav-link is-active" aria-current="page">
+              <span><span>Stories</span><span class="mobile-active-tag">Active</span></span>
+            </a>
+            <a href="./about.html" class="mobile-nav-link">About Us</a>
+            <a href="./contact.html" class="mobile-nav-link">Contact</a>
+            <a href="./contact.html" class="mobile-drawer-cta">Book Free Consultation</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="scroll-progress-wrap" aria-hidden="true">
+        <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+      </div>
+
+      <main class="page-main animate-page-enter">
+        <section class="section-header-band">
+          <div class="container section-pad">
+            <p class="kicker">Student Success Stories</p>
+            <h1 class="page-title">
+              Verified admissions, Erasmus Mundus awards, and international placements.
+            </h1>
+            <p class="lead-copy">
+              Explore real student placement milestones, university scholarships, and alumni testimonials from Global Education Expert across Australia, Malaysia, the United States, the United Kingdom, Canada, Europe, and global medical programs.
+            </p>
+
+            <div class="kpi-grid-3">
+              <div class="kpi-box">
+                <p class="kpi-value"><span class="counter" data-value="500+" data-immediate="true">500+</span></p>
+                <p class="kpi-label">Students Placed Globally</p>
+              </div>
+              <div class="kpi-box">
+                <p class="kpi-value text-cyan"><span class="counter" data-value="96" data-immediate="true">96</span></p>
+                <p class="kpi-label">Documented Student Placements</p>
+              </div>
+              <div class="kpi-box kpi-span-mobile">
+                <p class="kpi-value text-amber"><span id="story-sch-total" class="counter" data-value="33" data-immediate="true">33</span></p>
+                <p class="kpi-label">Verified Scholarship Recipients Listed</p>
+              </div>
+            </div>
+
+            <div class="mt-8" style="display: flex; flex-direction: column; gap: 1rem;">
+              <div id="stories-region-filters" role="group" aria-label="Filter stories by destination" class="filter-bar"></div>
+
+              <div class="flex-between">
+                <div class="search-field-wrap" style="max-width: 28rem;">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    id="stories-search"
+                    type="search"
+                    class="input-field input-search"
+                    placeholder="Search student name, university, degree, or country..."
+                    aria-label="Search student success stories"
+                  />
+                </div>
+
+                <button type="button" id="stories-scholarship-toggle" aria-pressed="false" class="filter-btn filter-btn-amber" style="border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(11, 17, 32, 0.7);">
+                  <span id="stories-scholarship-toggle-label">Scholarships Only</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Layer 1: Alumni Testimonials -->
+        <section id="testimonials-section" class="container" style="padding-top: 3.5rem;">
+          <div class="flex-between" style="margin-bottom: 2rem;">
+            <div>
+              <p class="kicker">Alumni Voices</p>
+              <h2 class="section-title">Verified Student Testimonials</h2>
+            </div>
+            <p id="testimonials-count" class="text-xs text-muted">Showing 5 of 5 featured reviews</p>
+          </div>
+          <div id="testimonials-grid" class="grid-3"></div>
+        </section>
+
+        <!-- Layer 2: Placement Archive Gallery -->
+        <section class="container section-pad">
+          <div id="gallery-divider" class="divider-top" style="padding-top: 3.5rem;">
+            <div class="flex-between">
+              <div>
+                <p class="kicker">Official Student Placement Archive</p>
+                <h2 class="section-title">Visa, Scholarship &amp; University Admissions Directory</h2>
+                <p class="text-sm text-secondary mt-2" style="max-width: 42rem;">
+                  Every verified placement includes the student’s portrait card, admitted university, degree program, destination country, and scholarship award. Select any card to view full size.
+                </p>
+              </div>
+              <p id="gallery-showing" class="font-mono text-xs text-muted tabular-nums">Showing 1–12</p>
+            </div>
+
+            <div id="stories-gallery-grid" class="grid-3 mt-8"></div>
+            <div id="stories-gallery-empty" class="glass-card p-6 text-center mt-8" hidden>
+              <p class="text-sm text-secondary">No student placement records match your current filter.</p>
+              <button type="button" id="stories-reset-btn" class="btn btn-outline-cyan btn-sm mt-4">Reset Filters</button>
+            </div>
+
+            <div id="stories-pagination" class="glass-card flex-between mt-8 p-5">
+              <button type="button" id="gallery-prev-btn" class="page-btn">&lsaquo; Previous</button>
+              <div id="gallery-page-numbers" class="pagination-controls"></div>
+              <button type="button" id="gallery-next-btn" class="page-btn">Next &rsaquo;</button>
+            </div>
+          </div>
+
+          <div class="glass-card spotlight-card mt-14 p-6 sm-p-8 reveal">
+            <div class="spotlight-glow" aria-hidden="true"></div>
+            <div class="spotlight-content flex-between">
+              <div>
+                <h2 class="font-display font-bold text-white" style="font-size: 1.4rem;">
+                  Start building your own admission case
+                </h2>
+                <p class="text-sm text-secondary mt-2" style="max-width: 36rem;">
+                  Share your target degree and preferred country in a free 30-minute consultation session.
+                </p>
+              </div>
+              <a href="./contact.html" class="btn btn-primary cta-sheen">
+                <span>Book Free Consultation</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container section-pad">
+          <div class="footer-grid">
+            <div>
+              <div class="brand-emblem-box brand-emblem-box--footer">
+                <img src="./assets/icons/gex-emblem.svg" alt="Global Education Expert Emblem" class="brand-emblem-svg" />
+              </div>
+              <p class="font-display font-bold text-white mt-4">Global Education Expert</p>
+              <p class="text-sm text-muted mt-2">
+                Study abroad consultancy helping international students secure university admissions, merit scholarships, and student visas worldwide.
+              </p>
+              <div class="flex-wrap-gap mt-4 text-xs font-semibold text-cyan">
+                <a href="https://www.facebook.com/GlobalEduExp" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://www.youtube.com/@GlobalEduExp" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://www.instagram.com/globaleduexp/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-display text-sm font-semibold text-white">Quick Links</h3>
+              <ul class="footer-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./destinations.html">Destinations &amp; Flagship Programs</a></li>
+                <li><a href="./services.html">Advisory Services</a></li>
+                <li><a href="./scholarships.html">International Scholarships</a></li>
+                <li><a href="./partners.html">Our Partners</a></li>
+                <li><a href="./stories.html">Success Stories</a></li>
+                <li><a href="./about.html">About Us</a></li>
+                <li><a href="./contact.html">Contact &amp; Consultation</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-display text-sm font-semibold text-white">Chittagong &amp; Dhaka Desks</h3>
+              <div class="mt-4 text-sm text-secondary" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                <p>House 11, Road 1</p>
+                <p>Nasirabad Housing Society</p>
+                <p>Chattogram</p>
+                <p class="text-xs text-muted mt-2">Chittagong &amp; Dhaka Line:</p>
+                <p><a href="tel:+8801717149453" class="font-mono text-xs text-cyan">+880 1717149453</a></p>
+                <p class="mt-1"><a href="mailto:info.globaleduexp@gmail.com" class="text-xs text-secondary">info.globaleduexp@gmail.com</a></p>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-display text-sm font-semibold text-white">Khulna Office &amp; Hours</h3>
+              <div class="mt-4 text-sm text-secondary" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                <p>6th Floor, United Tower</p>
+                <p>KDA Avenue (Shib Bari Mor)</p>
+                <p>Khulna 9100, Bangladesh</p>
+                <p class="mt-2"><a href="tel:+8801686395927" class="font-mono text-xs text-cyan">+880 1686395927</a></p>
+                <div class="mt-2 text-xs text-muted">
+                  <p class="font-semibold text-white">Office Counseling Hours:</p>
+                  <p>Saturday – Thursday: 10:00 AM – 6:30 PM</p>
+                  <p class="font-semibold text-white mt-1">Our online Counseling Hours:</p>
+                  <p>Sunday - Saturday: 10:00 AM – 6:30 PM</p>
+                </div>
+                <p class="mt-3"><a href="./contact.html" class="font-semibold text-amber">Book a Free Consultation</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>&copy; <span id="footer-year">2027</span> Global Education Expert. All rights reserved.</p>
+            <p>Transparent university admissions &amp; student visa guidance.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="story-lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+      <div id="lightbox-dialog" class="lightbox-dialog">
+        <div class="flex-between p-5" style="border-bottom: 1px solid var(--border-hairline); padding: 0.875rem 1.25rem; flex-wrap: nowrap;">
+          <div style="min-width: 0; flex: 1;">
+            <p id="lightbox-title" class="font-display font-bold text-white"></p>
+            <p id="lightbox-sub" class="text-xs text-secondary mt-1"></p>
+            <p id="lightbox-scholarship" class="scholarship-chip mt-2" hidden></p>
+          </div>
+          <button type="button" id="lightbox-close" class="icon-square-btn" aria-label="Close expanded view">&times;</button>
+        </div>
+        <div class="lightbox-media">
+          <img id="lightbox-img" src="./assets/images/campus-fallback.jpg" alt="" />
+        </div>
+        <div class="flex-between" style="border-top: 1px solid var(--border-hairline); padding: 0.75rem 1.25rem;">
+          <button type="button" id="lightbox-prev" class="page-btn">&lsaquo; Previous</button>
+          <span id="lightbox-counter" class="font-mono text-xs text-muted tabular-nums">1 / 1</span>
+          <button type="button" id="lightbox-next" class="page-btn">Next &rsaquo;</button>
+        </div>
+      </div>
+    </div>
+
+    <a
+      href="https://wa.me/8801717149453?text=Hello%20Global%20Education%20Expert%2C%20I%20would%20like%20to%20inquire%20about%20study%20abroad%20admissions%20and%20consultation%20slots."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="whatsapp-fab"
+      aria-label="Chat with Global Education Expert on WhatsApp"
+      title="Chat on WhatsApp"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+      <span class="whatsapp-fab-label">WhatsApp Advisor</span>
+    </a>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

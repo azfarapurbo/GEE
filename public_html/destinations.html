@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+    <title>Study Destinations &amp; University Directories — Global Education Expert</title>
+    <meta
+      name="description"
+      content="Explore 576+ universities across 850+ programs in Canada, USA, UK, Australia, Europe, Malaysia, and East Asia with scholarship and post-study work guidance."
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-page="destinations">
+    <div class="flight-bg" aria-hidden="true">
+      <div class="aurora-orb hero-aurora-indigo"></div>
+      <div class="aurora-orb hero-aurora-cyan"></div>
+      <div class="aurora-orb hero-aurora-gold"></div>
+      <canvas id="flight-canvas" class="flight-canvas"></canvas>
+      <div class="hero-radial-vignette"></div>
+    </div>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="./index.html" class="brand-link" aria-label="Global Education Expert Home">
+            <span class="brand-emblem-box">
+              <img src="./assets/icons/gex-emblem.svg" alt="" class="brand-emblem-svg" aria-hidden="true" />
+            </span>
+            <span class="brand-wordmark">Global Education Expert</span>
+          </a>
+
+          <nav aria-label="Primary Navigation" class="desktop-nav">
+            <a href="./index.html" class="nav-link">Home</a>
+            <a href="./destinations.html" class="nav-link is-active" aria-current="page"><span>Destinations</span></a>
+            <a href="./services.html" class="nav-link">Services</a>
+            <a href="./scholarships.html" class="nav-link">Scholarships</a>
+            <a href="./partners.html" class="nav-link">Partners</a>
+            <a href="./stories.html" class="nav-link">Stories</a>
+            <a href="./about.html" class="nav-link">About Us</a>
+            <a href="./contact.html" class="nav-link">Contact</a>
+          </nav>
+
+          <div class="header-actions">
+            <a href="./contact.html" class="btn-nav-cta">Book Free Consultation</a>
+            <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer" hidden>
+          <nav aria-label="Mobile Navigation" class="mobile-nav-list">
+            <a href="./index.html" class="mobile-nav-link">Home</a>
+            <a href="./destinations.html" class="mobile-nav-link is-active" aria-current="page">
+              <span><span>Destinations</span><span class="mobile-active-tag">Active</span></span>
+            </a>
+            <a href="./services.html" class="mobile-nav-link">Services</a>
+            <a href="./scholarships.html" class="mobile-nav-link">Scholarships</a>
+            <a href="./partners.html" class="mobile-nav-link">Partners</a>
+            <a href="./stories.html" class="mobile-nav-link">Stories</a>
+            <a href="./about.html" class="mobile-nav-link">About Us</a>
+            <a href="./contact.html" class="mobile-nav-link">Contact</a>
+            <a href="./contact.html" class="mobile-drawer-cta">Book Free Consultation</a>
+          </nav>
+        </div>
+      </header>
+
+      <div class="scroll-progress-wrap" aria-hidden="true">
+        <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+      </div>
+
+      <main class="page-main animate-page-enter">
+        <section class="section-header-band">
+          <div class="container section-pad">
+            <p class="kicker">Where Will You Study?</p>
+            <h1 class="page-title">
+              Explore our study abroad destinations across <span class="counter" data-value="850+" data-immediate="true">850+</span> university programs.
+            </h1>
+            <p class="lead-copy">
+              Browse universities, university locations, international scholarships, and post-study work opportunities across Canada, USA, UK, Australia, Europe, Malaysia, and the Rest of the World.
+            </p>
+
+            <div class="kpi-grid-4">
+              <div class="kpi-box">
+                <p class="kpi-value"><span class="counter" data-value="576" data-immediate="true">576</span></p>
+                <p class="kpi-label">Indexed Universities</p>
+              </div>
+              <div class="kpi-box">
+                <p class="kpi-value text-cyan"><span class="counter" data-value="850+" data-immediate="true">850+</span></p>
+                <p class="kpi-label">Degree Pathways</p>
+              </div>
+              <div class="kpi-box">
+                <p class="kpi-value text-amber"><span class="counter" data-value="28" data-immediate="true">28</span></p>
+                <p class="kpi-label">European Countries</p>
+              </div>
+              <div class="kpi-box">
+                <p class="kpi-value"><span class="counter" data-value="98%" data-immediate="true">98%</span></p>
+                <p class="kpi-label">Visa Success Rate</p>
+              </div>
+            </div>
+
+            <div class="flex-between mt-8">
+              <div id="dest-region-filters" role="group" aria-label="Filter destinations by region" class="filter-bar"></div>
+              <div id="dest-level-filters" role="group" aria-label="Filter destinations by degree level" class="filter-bar"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="container section-pad" style="display: flex; flex-direction: column; gap: 2.5rem;">
+          <!-- Interactive Corridor Comparator -->
+          <div class="glass-card-lg spotlight-card p-6 sm-p-8 reveal">
+            <div class="spotlight-glow" aria-hidden="true"></div>
+            <div class="spotlight-content">
+              <div class="flex-between" style="border-bottom: 1px solid var(--border-hairline); padding-bottom: 1.25rem;">
+                <div>
+                  <p class="kicker">Interactive Corridor Comparator</p>
+                  <h2 class="section-title">Compare any two study destinations side by side</h2>
+                </div>
+                <div class="grid-2" style="gap: 0.625rem;">
+                  <select id="compare-left" aria-label="Select first destination to compare" class="select-field input-compact"></select>
+                  <select id="compare-right" aria-label="Select second destination to compare" class="select-field input-compact"></select>
+                </div>
+              </div>
+              <div id="compare-grid" class="grid-2 mt-5"></div>
+            </div>
+          </div>
+
+          <!-- Destination Profile Cards + Inline 28-Country Europe Grid -->
+          <div id="destination-cards-container" style="display: flex; flex-direction: column; gap: 2.5rem;"></div>
+
+          <!-- Flagship Programs -->
+          <section id="flagship-programs" aria-labelledby="flagship-programs-heading" class="glass-card p-6 sm-p-8 reveal">
+            <div class="flex-between">
+              <div style="max-width: 40rem;">
+                <p class="kicker">Best Subject Strengths by Institution</p>
+                <h2 id="flagship-programs-heading" class="section-title">Flagship Programs</h2>
+                <p class="text-sm text-secondary mt-2">
+                  Explore each university's top academic strengths and flagship programs across our study destinations.
+                </p>
+              </div>
+              <div class="search-field-wrap search-field-wrap--sm">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  id="flagship-search"
+                  type="search"
+                  class="input-field input-search"
+                  placeholder="Search university or flagship program..."
+                  aria-label="Search flagship programs by university or subject"
+                />
+              </div>
+            </div>
+
+            <div id="flagship-region-filters" role="group" aria-label="Filter flagship programs by destination" class="filter-bar mt-6"></div>
+            <div id="flagship-grid" class="grid-2 mt-6"></div>
+          </section>
+
+          <!-- Complete Multi-Country University Directory Table -->
+          <section id="university-directory" aria-labelledby="university-directory-heading" class="glass-card p-6 sm-p-8 reveal">
+            <div class="flex-between">
+              <div style="max-width: 42rem;">
+                <p class="kicker">Complete University &amp; Scholarship Database</p>
+                <h2 id="university-directory-heading" class="section-title">
+                  Canada University Locations &amp; Scholarships (47 Universities)
+                </h2>
+                <p class="text-sm text-secondary mt-2">
+                  Universities are ordered by global ranking serial number (Sl.). Switch country tabs or search by university name, degree level, university location, or international scholarship details.
+                </p>
+              </div>
+              <div class="search-field-wrap search-field-wrap--sm">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  id="dir-search"
+                  type="search"
+                  class="input-field input-search"
+                  placeholder="Search universities..."
+                  aria-label="Search university directory"
+                />
+              </div>
+            </div>
+
+            <div id="dir-country-tabs" role="tablist" aria-label="Select country university directory" class="filter-bar mt-6"></div>
+
+            <div class="flex-between mt-4 p-5" style="border-radius: 0.5rem; border: 1px solid rgba(251, 191, 36, 0.25); background: rgba(245, 158, 11, 0.1);">
+              <p class="text-xs font-semibold text-white">
+                <span id="dir-active-country-name">Canada</span> Program Section:
+                <span id="dir-program-note" class="text-amber">Undergraduate · Masters (ALL Levels)</span>
+              </p>
+              <div id="dir-level-pills" role="group" aria-label="Filter directory by program" class="corridor-buttons" style="margin-top: 0;"></div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="font-mono tabular-nums">Sl.</th>
+                    <th>University Name</th>
+                    <th>Program</th>
+                    <th id="dir-location-col">University Location</th>
+                    <th>International Scholarship</th>
+                  </tr>
+                </thead>
+                <tbody id="dir-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="pagination-bar">
+              <p id="dir-showing" class="tabular-nums">Showing 1–15 of 47 entries</p>
+              <div class="pagination-controls">
+                <button type="button" id="dir-prev-btn" class="page-btn">Previous</button>
+                <span id="dir-page-label" class="font-mono tabular-nums">Page 1 / 4</span>
+                <button type="button" id="dir-next-btn" class="page-btn">Next</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Rest of the World & Extended Partner Network -->
+          <div class="glass-card p-6 sm-p-8 reveal">
+            <div class="grid-2" style="border-bottom: 1px solid var(--border-hairline); padding-bottom: 2rem;">
+              <div>
+                <p class="kicker">Rest of the World &amp; Extended Partner Network</p>
+                <h2 class="section-title">Global Pathway Options Beyond Featured Destinations</h2>
+                <p class="text-sm text-secondary mt-2">
+                  For students considering countries outside our primary featured corridors, our counselors compare study options, university locations, scholarships, intakes, and visa pathways worldwide.
+                </p>
+                <p class="text-xs font-semibold text-muted mt-4">Active Regions Covered</p>
+                <p id="row-paths" class="text-sm font-semibold text-cyan mt-1"></p>
+              </div>
+
+              <div class="glass-card p-5">
+                <h3 class="font-display text-sm font-semibold text-white">
+                  Counseling Included for Global &amp; Medical Pathways
+                </h3>
+                <ul id="row-services" class="grid-2 mt-3" style="gap: 0.65rem;"></ul>
+              </div>
+            </div>
+
+            <div class="mt-8">
+              <div class="flex-between">
+                <div>
+                  <h3 class="font-display font-bold text-white" style="font-size: 1.2rem;">
+                    <span id="total-roster-count">576</span> Complete Website University Roster &amp; Global Partner Network
+                  </h3>
+                  <p class="text-sm text-secondary mt-1">
+                    All universities listed across Canada, USA, United Kingdom, Europe, Australia &amp; New Zealand, Malaysia, and East Asia / Global pathways.
+                  </p>
+                </div>
+                <div class="flex-wrap-gap">
+                  <span id="roster-visible-label" class="font-mono text-xs text-secondary tabular-nums"></span>
+                  <button type="button" id="roster-expand-btn" class="btn btn-outline-cyan btn-sm">
+                    Expand All Universities
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-5" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <div class="search-field-wrap" style="max-width: 28rem;">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    id="roster-search"
+                    type="search"
+                    class="input-field input-search"
+                    placeholder="Search all universities by name or country..."
+                    aria-label="Search extended partner network universities"
+                  />
+                </div>
+                <div id="roster-region-filters" role="group" aria-label="Filter extended global university network by region" class="filter-bar"></div>
+              </div>
+
+              <div id="roster-groups-container" class="roster-scroll"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container section-pad">
+          <div class="footer-grid">
+            <div>
+              <div class="brand-emblem-box brand-emblem-box--footer">
+                <img src="./assets/icons/gex-emblem.svg" alt="Global Education Expert Emblem" class="brand-emblem-svg" />
+              </div>
+              <p class="font-display font-bold text-white mt-4">Global Education Expert</p>
+              <p class="text-sm text-muted mt-2">
+                Study abroad consultancy helping international students secure university admissions, merit scholarships, and student visas worldwide.
+              </p>
+              <div class="flex-wrap-gap mt-4 text-xs font-semibold text-cyan">
+                <a href="https://www.facebook.com/GlobalEduExp" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://www.youtube.com/@GlobalEduExp" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://www.instagram.com/globaleduexp/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-display text-sm font-semibold text-white">Quick Links</h3>
+              <ul class="footer-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./destinations.html">Destinations &amp; Flagship Programs</a></li>
+                <li><a href="./services.html">Advisory Services</a></li>
+                <li><a href="./scholarships.html">International Scholarships</a></li>
+                <li><a href="./partners.html">Our Partners</a></li>
+                <li><a href="./stories.html">Success Stories</a></li>
+                <li><a href="./about.html">About Us</a></li>
+                <li><a href="./contact.html">Contact &amp; Consultation</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-display text-sm font-semibold text-white">Chittagong &amp; Dhaka Desks</h3>
+              <div class="mt-4 text-sm text-secondary" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                <p>House 11, Road 1</p>
+                <p>Nasirabad Housing Society</p>
+                <p>Chattogram</p>
+                <p class="text-xs text-muted mt-2">Chittagong &amp; Dhaka Line:</p>
+                <p><a href="tel:+8801717149453" class="font-mono text-xs text-cyan">+880 1717149453</a></p>
+                <p class="mt-1"><a href="mailto:info.globaleduexp@gmail.com" class="text-xs text-secondary">info.globaleduexp@gmail.com</a></p>
+              </div>
+            </div>
+            <div>
+              <h3 class="font-display text-sm font-semibold text-white">Khulna Office &amp; Hours</h3>
+              <div class="mt-4 text-sm text-secondary" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                <p>6th Floor, United Tower</p>
+                <p>KDA Avenue (Shib Bari Mor)</p>
+                <p>Khulna 9100, Bangladesh</p>
+                <p class="mt-2"><a href="tel:+8801686395927" class="font-mono text-xs text-cyan">+880 1686395927</a></p>
+                <div class="mt-2 text-xs text-muted">
+                  <p class="font-semibold text-white">Office Counseling Hours:</p>
+                  <p>Saturday – Thursday: 10:00 AM – 6:30 PM</p>
+                  <p class="font-semibold text-white mt-1">Our online Counseling Hours:</p>
+                  <p>Sunday - Saturday: 10:00 AM – 6:30 PM</p>
+                </div>
+                <p class="mt-3"><a href="./contact.html" class="font-semibold text-amber">Book a Free Consultation</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>&copy; <span id="footer-year">2027</span> Global Education Expert. All rights reserved.</p>
+            <p>Transparent university admissions &amp; student visa guidance.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <a
+      href="https://wa.me/8801717149453?text=Hello%20Global%20Education%20Expert%2C%20I%20would%20like%20to%20inquire%20about%20study%20abroad%20admissions%20and%20consultation%20slots."
+      target="_blank"
+      rel="noopener noreferrer"
+      class="whatsapp-fab"
+      aria-label="Chat with Global Education Expert on WhatsApp"
+      title="Chat on WhatsApp"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+      <span class="whatsapp-fab-label">WhatsApp Advisor</span>
+    </a>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
