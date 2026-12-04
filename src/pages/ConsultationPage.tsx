@@ -435,7 +435,7 @@ export function ConsultationPage() {
                         setForm((prev) => ({ ...prev, fullName: e.target.value }))
                       }
                       placeholder="e.g., Nadia Rahman"
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
                     />
                     {errors.fullName && (
                       <p className="mt-1.5 text-xs font-medium text-amber-300">
@@ -463,7 +463,7 @@ export function ConsultationPage() {
                         setForm((prev) => ({ ...prev, email: e.target.value }))
                       }
                       placeholder="you@example.com"
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
                     />
                     {errors.email && (
                       <p className="mt-1.5 text-xs font-medium text-amber-300">
@@ -491,7 +491,7 @@ export function ConsultationPage() {
                         setForm((prev) => ({ ...prev, phone: e.target.value }))
                       }
                       placeholder="+880 1717149453"
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
                     />
                     {errors.phone && (
                       <p className="mt-1.5 text-xs font-medium text-amber-300">
@@ -521,7 +521,7 @@ export function ConsultationPage() {
                         }))
                       }
                       placeholder="01/01/2016, 12:00 PM"
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none tabular-nums"
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none tabular-nums"
                     />
                     <div className="mt-2 grid grid-cols-1 gap-2 min-[480px]:grid-cols-2">
                       <input
@@ -539,7 +539,7 @@ export function ConsultationPage() {
                             ),
                           }));
                         }}
-                        className="min-h-[44px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-2.5 py-1.5 text-xs text-slate-200 [color-scheme:dark] focus:border-cyan-400 focus:outline-none"
+                        className="min-h-[44px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-2.5 py-1.5 text-base md:text-xs text-slate-200 [color-scheme:dark] focus:border-cyan-400 focus:outline-none"
                       />
                       <select
                         aria-label="Pick preferred consultation time"
@@ -556,7 +556,7 @@ export function ConsultationPage() {
                             ),
                           }));
                         }}
-                        className="min-h-[44px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-2.5 py-1.5 text-xs text-slate-200 focus:border-cyan-400 focus:outline-none"
+                        className="min-h-[44px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-2.5 py-1.5 text-base md:text-xs text-slate-200 focus:border-cyan-400 focus:outline-none"
                       >
                         <option value="" className="bg-[#0B1120] text-slate-400">
                           Select time slot
@@ -605,7 +605,7 @@ export function ConsultationPage() {
                               : prev.degreeLevel,
                         }));
                       }}
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3.5 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3.5 py-2 text-base md:text-sm text-white focus:border-cyan-400 focus:outline-none"
                     >
                       {STUDY_DESTINATIONS.map((dest) => (
                         <option key={dest} value={dest} className="bg-[#0B1120] text-white">
@@ -637,7 +637,7 @@ export function ConsultationPage() {
                           degreeLevel: e.target.value as ConsultationFormValues['degreeLevel'],
                         }))
                       }
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3.5 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3.5 py-2 text-base md:text-sm text-white focus:border-cyan-400 focus:outline-none"
                     >
                       {DEGREE_LEVELS.filter(
                         (level) =>
@@ -679,7 +679,7 @@ export function ConsultationPage() {
                       setForm((prev) => ({ ...prev, message: e.target.value }))
                     }
                     placeholder="Share your latest GPA/grades, target intake month, preferred field of study, or scholarship questions..."
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2.5 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
                   />
                   {errors.message && (
                     <p className="mt-1.5 text-xs font-medium text-amber-300">

@@ -280,7 +280,7 @@ export function AssessmentFormCard() {
                 setForm((prev) => ({ ...prev, fullName: e.target.value }))
               }
               placeholder="e.g., Nadia Rahman"
-              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
             />
             {errors.fullName && (
               <p className="mt-1.5 text-xs font-medium text-amber-300">
@@ -309,7 +309,7 @@ export function AssessmentFormCard() {
                   setForm((prev) => ({ ...prev, email: e.target.value }))
                 }
                 placeholder="you@example.com"
-                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
               />
               {errors.email && (
                 <p className="mt-1.5 text-xs font-medium text-amber-300">
@@ -337,7 +337,7 @@ export function AssessmentFormCard() {
                   setForm((prev) => ({ ...prev, phone: e.target.value }))
                 }
                 placeholder="+880 1717149453"
-                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
               />
               {errors.phone && (
                 <p className="mt-1.5 text-xs font-medium text-amber-300">
@@ -373,9 +373,9 @@ export function AssessmentFormCard() {
                 }))
               }
               placeholder="01/01/2016, 12:00 PM"
-              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none tabular-nums"
+              className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none tabular-nums"
             />
-            <div className="mt-2 grid grid-cols-2 gap-2">
+            <div className="mt-2 grid grid-cols-1 gap-2 min-[480px]:grid-cols-2">
               <input
                 type="date"
                 aria-label="Pick preferred consultation date"
@@ -391,7 +391,7 @@ export function AssessmentFormCard() {
                     ),
                   }));
                 }}
-                className="min-h-[38px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-xs text-slate-200 [color-scheme:dark] focus:border-cyan-400 focus:outline-none"
+                className="min-h-[44px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-base md:text-xs text-slate-200 [color-scheme:dark] focus:border-cyan-400 focus:outline-none"
               />
               <select
                 aria-label="Pick preferred consultation time"
@@ -408,7 +408,7 @@ export function AssessmentFormCard() {
                     ),
                   }));
                 }}
-                className="min-h-[38px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-xs text-slate-200 focus:border-cyan-400 focus:outline-none"
+                className="min-h-[44px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-base md:text-xs text-slate-200 focus:border-cyan-400 focus:outline-none"
               >
                 <option value="" className="bg-[#0B1120] text-slate-400">
                   Select time slot
@@ -432,7 +432,7 @@ export function AssessmentFormCard() {
               Routed directly to{' '}
               <a
                 href={`mailto:${CONSULTATION_EMAIL}`}
-                className="text-cyan-300 underline-offset-4 hover:underline"
+                className="text-cyan-300 underline-offset-4 hover:underline break-all sm:break-normal"
               >
                 {CONSULTATION_EMAIL}
               </a>
@@ -440,7 +440,7 @@ export function AssessmentFormCard() {
             <button
               type="button"
               onClick={handleNextStep}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white transition-shadow hover:shadow-[0_0_24px_rgba(6,182,212,0.5)] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-2.5 text-sm font-semibold text-white transition-shadow hover:shadow-[0_0_24px_rgba(6,182,212,0.5)] sm:w-auto sm:whitespace-nowrap sm:shrink-0"
             >
               <span>Continue to Study Goals</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -477,7 +477,7 @@ export function AssessmentFormCard() {
                         : prev.degreeLevel,
                   }));
                 }}
-                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3.5 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3.5 py-2 text-base md:text-sm text-white focus:border-cyan-400 focus:outline-none"
               >
                 {STUDY_DESTINATIONS.map((dest) => (
                   <option key={dest} value={dest} className="bg-[#0B1120] text-white">
@@ -509,7 +509,7 @@ export function AssessmentFormCard() {
                     degreeLevel: e.target.value as ConsultationFormValues['degreeLevel'],
                   }))
                 }
-                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3.5 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3.5 py-2 text-base md:text-sm text-white focus:border-cyan-400 focus:outline-none"
               >
                 {DEGREE_LEVELS.filter(
                   (level) =>
@@ -548,7 +548,7 @@ export function AssessmentFormCard() {
                 setForm((prev) => ({ ...prev, message: e.target.value }))
               }
               placeholder="Share your SSC/HSC/Bachelor GPA, IELTS score, preferred field of study, or scholarship interest..."
-              className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3.5 py-2.5 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
             />
             {errors.message && (
               <p className="mt-1.5 text-xs font-medium text-amber-300">

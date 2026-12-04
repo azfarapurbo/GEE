@@ -22,6 +22,10 @@ export const CONSULTATION_STATUSES = [
   'scheduled',
   'completed',
   'archived',
+  'New',
+  'Contacted',
+  'Application Submitted',
+  'Visa Approved',
 ] as const;
 
 export const COUNSELING_TIME_SLOTS = [

@@ -16,6 +16,13 @@ service cloud.firestore {
       return val is string && !val.lower().matches('.*(<|>|javascript:|vbscript:|data:text/html).*');
     }
 
+    function isSafeUrlOrPath(val) {
+      return val is string &&
+        val.size() <= 400 &&
+        hasNoMarkup(val) &&
+        (val == '' || val.matches('^(\\.\\/[^\\s<>"]+|https:\\/\\/[^\\s<>"]+|#[a-zA-Z0-9_\\-]+)$'));
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -64,7 +71,16 @@ service cloud.firestore {
     }
 
     function isValidStatus(status) {
-      return status in ['pending', 'scheduled', 'completed', 'archived'];
+      return status in [
+        'pending',
+        'scheduled',
+        'completed',
+        'archived',
+        'New',
+        'Contacted',
+        'Application Submitted',
+        'Visa Approved'
+      ];
     }
 
     function isValidConsultation(data) {
@@ -226,6 +242,191 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    function isValidPartnerType(t) {
+      return t in ['Sub-Agent', 'University', 'Recruitment Partner', 'Corporate Sponsor'];
+    }
+
+    function isValidPartnerStatus(s) {
+      return s in ['new', 'reviewing', 'approved', 'declined'];
+    }
+
+    function isValidPartnerInquiry(data) {
+      return data.keys().hasAll([
+        'organizationName',
+        'contactName',
+        'email',
+        'phone',
+        'country',
+        'partnerType',
+        'estimatedAnnualStudents',
+        'message',
+        'status',
+        'adminNotes',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'organizationName',
+        'contactName',
+        'email',
+        'phone',
+        'country',
+        'partnerType',
+        'estimatedAnnualStudents',
+        'message',
+        'status',
+        'adminNotes',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.organizationName is string && data.organizationName.size() >= 2 && data.organizationName.size() <= 120 && hasNoMarkup(data.organizationName) &&
+      data.contactName is string && data.contactName.size() >= 2 && data.contactName.size() <= 100 && hasNoMarkup(data.contactName) &&
+      data.email is string && data.email.size() >= 5 && data.email.size() <= 120 &&
+      data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') && hasNoMarkup(data.email) &&
+      data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 30 &&
+      data.phone.matches('^\\+?[0-9\\s\\-()]{7,30}$') &&
+      data.country is string && data.country.size() >= 2 && data.country.size() <= 80 && hasNoMarkup(data.country) &&
+      data.partnerType is string && isValidPartnerType(data.partnerType) &&
+      data.estimatedAnnualStudents is string && data.estimatedAnnualStudents.size() >= 1 && data.estimatedAnnualStudents.size() <= 40 && hasNoMarkup(data.estimatedAnnualStudents) &&
+      data.message is string && data.message.size() <= 1500 && hasNoMarkup(data.message) &&
+      data.status is string && isValidPartnerStatus(data.status) &&
+      data.adminNotes is string && data.adminNotes.size() <= 1000 && hasNoMarkup(data.adminNotes) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidCmsCategory(c) {
+      return c in ['university', 'destination', 'scholarship'];
+    }
+
+    function isValidCmsProgram(data) {
+      return data.keys().hasAll([
+        'category',
+        'title',
+        'country',
+        'subtitle',
+        'programLevel',
+        'summary',
+        'highlightMetric',
+        'ctaUrl',
+        'published',
+        'sortOrder',
+        'updatedBy',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'category',
+        'title',
+        'country',
+        'subtitle',
+        'programLevel',
+        'summary',
+        'highlightMetric',
+        'ctaUrl',
+        'published',
+        'sortOrder',
+        'updatedBy',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.category is string && isValidCmsCategory(data.category) &&
+      data.title is string && data.title.size() >= 2 && data.title.size() <= 160 && hasNoMarkup(data.title) &&
+      data.country is string && data.country.size() >= 2 && data.country.size() <= 80 && hasNoMarkup(data.country) &&
+      data.subtitle is string && data.subtitle.size() <= 160 && hasNoMarkup(data.subtitle) &&
+      data.programLevel is string && data.programLevel.size() >= 1 && data.programLevel.size() <= 80 && hasNoMarkup(data.programLevel) &&
+      data.summary is string && data.summary.size() >= 2 && data.summary.size() <= 1000 && hasNoMarkup(data.summary) &&
+      data.highlightMetric is string && data.highlightMetric.size() <= 160 && hasNoMarkup(data.highlightMetric) &&
+      isSafeUrlOrPath(data.ctaUrl) &&
+      data.published is bool &&
+      data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 9999 &&
+      data.updatedBy is string && data.updatedBy.size() >= 2 && data.updatedBy.size() <= 120 && hasNoMarkup(data.updatedBy) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAnnouncementTone(t) {
+      return t in ['cyan', 'amber', 'indigo'];
+    }
+
+    function isValidCmsAnnouncement(data) {
+      return data.keys().hasAll([
+        'title',
+        'message',
+        'badgeLabel',
+        'ctaText',
+        'ctaUrl',
+        'tone',
+        'active',
+        'updatedBy',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'title',
+        'message',
+        'badgeLabel',
+        'ctaText',
+        'ctaUrl',
+        'tone',
+        'active',
+        'updatedBy',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.title is string && data.title.size() >= 2 && data.title.size() <= 140 && hasNoMarkup(data.title) &&
+      data.message is string && data.message.size() >= 2 && data.message.size() <= 500 && hasNoMarkup(data.message) &&
+      data.badgeLabel is string && data.badgeLabel.size() >= 1 && data.badgeLabel.size() <= 40 && hasNoMarkup(data.badgeLabel) &&
+      data.ctaText is string && data.ctaText.size() >= 1 && data.ctaText.size() <= 60 && hasNoMarkup(data.ctaText) &&
+      isSafeUrlOrPath(data.ctaUrl) &&
+      data.tone is string && isValidAnnouncementTone(data.tone) &&
+      data.active is bool &&
+      data.updatedBy is string && data.updatedBy.size() >= 2 && data.updatedBy.size() <= 120 && hasNoMarkup(data.updatedBy) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidResourceType(t) {
+      return t in ['brochure', 'checklist', 'poster', 'guide'];
+    }
+
+    function isValidMediaResource(data) {
+      return data.keys().hasAll([
+        'title',
+        'resourceType',
+        'country',
+        'fileUrl',
+        'description',
+        'fileSizeLabel',
+        'published',
+        'updatedBy',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'title',
+        'resourceType',
+        'country',
+        'fileUrl',
+        'description',
+        'fileSizeLabel',
+        'published',
+        'updatedBy',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.title is string && data.title.size() >= 2 && data.title.size() <= 140 && hasNoMarkup(data.title) &&
+      data.resourceType is string && isValidResourceType(data.resourceType) &&
+      data.country is string && data.country.size() >= 2 && data.country.size() <= 80 && hasNoMarkup(data.country) &&
+      isSafeUrlOrPath(data.fileUrl) && data.fileUrl.size() >= 2 &&
+      data.description is string && data.description.size() <= 400 && hasNoMarkup(data.description) &&
+      data.fileSizeLabel is string && data.fileSizeLabel.size() <= 40 && hasNoMarkup(data.fileSizeLabel) &&
+      data.published is bool &&
+      data.updatedBy is string && data.updatedBy.size() >= 2 && data.updatedBy.size() <= 120 && hasNoMarkup(data.updatedBy) &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
     // Connection check document used on app startup (read-only get)
     match /test/connection {
       allow get: if true;
@@ -263,6 +464,126 @@ service cloud.firestore {
         incoming().updatedAt == request.time &&
         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
       allow delete: if isValidId(consultationId) && isAdmin();
+    }
+
+    // B2B Partner & Sub-Agent Inquiries: public application create; admin-only read/manage/delete
+    match /partnerInquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(inquiryId) &&
+        isValidPartnerInquiry(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().adminNotes == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(inquiryId) &&
+        isValidPartnerInquiry(incoming()) &&
+        incoming().organizationName == existing().organizationName &&
+        incoming().contactName == existing().contactName &&
+        incoming().email == existing().email &&
+        incoming().phone == existing().phone &&
+        incoming().country == existing().country &&
+        incoming().partnerType == existing().partnerType &&
+        incoming().estimatedAnnualStudents == existing().estimatedAnnualStudents &&
+        incoming().message == existing().message &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // CMS Featured Universities, Destinations & Scholarships: public read-only on published; admin CRUD
+    match /cmsPrograms/{programId} {
+      allow get: if isValidId(programId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isValidId(programId) &&
+        isAdmin() &&
+        isValidCmsProgram(incoming()) &&
+        incoming().updatedBy.lower() == request.auth.token.email.lower() &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(programId) &&
+        isAdmin() &&
+        isValidCmsProgram(incoming()) &&
+        incoming().updatedBy.lower() == request.auth.token.email.lower() &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'category',
+          'title',
+          'country',
+          'subtitle',
+          'programLevel',
+          'summary',
+          'highlightMetric',
+          'ctaUrl',
+          'published',
+          'sortOrder',
+          'updatedBy',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(programId) && isAdmin();
+    }
+
+    // CMS Promotional Announcements & Banners: public read-only when active; admin CRUD
+    match /cmsAnnouncements/{announcementId} {
+      allow get: if isValidId(announcementId) && (existing().active == true || isAdmin());
+      allow list: if resource.data.active == true || isAdmin();
+      allow create: if isValidId(announcementId) &&
+        isAdmin() &&
+        isValidCmsAnnouncement(incoming()) &&
+        incoming().updatedBy.lower() == request.auth.token.email.lower() &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(announcementId) &&
+        isAdmin() &&
+        isValidCmsAnnouncement(incoming()) &&
+        incoming().updatedBy.lower() == request.auth.token.email.lower() &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'message',
+          'badgeLabel',
+          'ctaText',
+          'ctaUrl',
+          'tone',
+          'active',
+          'updatedBy',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(announcementId) && isAdmin();
+    }
+
+    // Media & Document Resources Manager: public read-only when published; admin CRUD
+    match /mediaResources/{resourceId} {
+      allow get: if isValidId(resourceId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isValidId(resourceId) &&
+        isAdmin() &&
+        isValidMediaResource(incoming()) &&
+        incoming().updatedBy.lower() == request.auth.token.email.lower() &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(resourceId) &&
+        isAdmin() &&
+        isValidMediaResource(incoming()) &&
+        incoming().updatedBy.lower() == request.auth.token.email.lower() &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'resourceType',
+          'country',
+          'fileUrl',
+          'description',
+          'fileSizeLabel',
+          'published',
+          'updatedBy',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(resourceId) && isAdmin();
     }
 
     // Students collection: owner read/create/self-update (Tier 2); admin read/list/verify/stage update (Tier 1)

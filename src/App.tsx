@@ -75,7 +75,7 @@ export default function App() {
   const activeHomeView = currentPage === 'home';
 
   return (
-    <div className="relative isolate flex min-h-screen flex-col overflow-x-clip bg-transparent text-slate-100">
+    <div className="relative isolate flex min-h-dvh flex-col overflow-x-clip bg-transparent text-slate-100">
       <HeroFlightNetworkBackground />
       <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
       <ScrollProgressBar />

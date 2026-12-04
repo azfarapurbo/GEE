@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  User,
+} from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import {
   Download,
@@ -32,6 +38,10 @@ const STATUS_LABELS: Record<ConsultationStatus, string> = {
   scheduled: 'Scheduled',
   completed: 'Completed',
   archived: 'Archived',
+  New: 'New',
+  Contacted: 'Contacted',
+  'Application Submitted': 'Application Submitted',
+  'Visa Approved': 'Visa Approved',
 };
 
 const EXPECTED_POPUP_CANCEL_CODES = new Set([
@@ -74,6 +84,8 @@ export function AdminDashboardPage() {
   const [signingIn, setSigningIn] = useState(false);
   const signingInRef = useRef(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [adminEmailInput, setAdminEmailInput] = useState('');
+  const [adminPasswordInput, setAdminPasswordInput] = useState('');
 
   const [records, setRecords] = useState<ConsultationRecord[]>([]);
   const [loadingRecords, setLoadingRecords] = useState(false);
@@ -172,6 +184,35 @@ export function AdminDashboardPage() {
     setDraftNotes(record.adminNotes);
     setSaveFeedback(null);
     setPendingDeleteId(null);
+  };
+
+  const handleEmailSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (signingInRef.current) return;
+    const email = adminEmailInput.trim().toLowerCase();
+    if (!email || !adminPasswordInput || adminPasswordInput.length < 6) {
+      setAuthError('Enter your administrator email and password (minimum 6 characters).');
+      return;
+    }
+    signingInRef.current = true;
+    setSigningIn(true);
+    setAuthError(null);
+    try {
+      await signInWithEmailAndPassword(auth, email, adminPasswordInput);
+      setAdminPasswordInput('');
+    } catch (err) {
+      const code = getFirebaseErrorCode(err);
+      if (code === 'auth/too-many-requests') {
+        setAuthError('Too many failed sign-in attempts. Wait a moment before trying again.');
+      } else if (code === 'auth/operation-not-allowed') {
+        setAuthError('Email/Password sign-in is disabled in Firebase Console. Enable it or use Google Sign-In below.');
+      } else {
+        setAuthError('Invalid administrator email or password.');
+      }
+    } finally {
+      signingInRef.current = false;
+      setSigningIn(false);
+    }
   };
 
   const handleGoogleSignIn = async () => {
@@ -320,7 +361,7 @@ export function AdminDashboardPage() {
             Consultant Admin Portal
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-300">
-            Sign in with your authorized Global Education Expert Google account to review student consultation bookings, update scheduling statuses, and export inquiries.
+            Sign in with your verified Global Education Expert administrator email or Google account to review inquiries and manage bookings.
           </p>
 
           {authError && (
@@ -332,13 +373,54 @@ export function AdminDashboardPage() {
             </p>
           )}
 
+          <form onSubmit={handleEmailSignIn} className="mt-5 space-y-3 text-left">
+            <div>
+              <label htmlFor="react-admin-email" className="block text-xs font-semibold text-slate-300">
+                Administrator Email
+              </label>
+              <input
+                id="react-admin-email"
+                type="email"
+                autoComplete="username"
+                required
+                value={adminEmailInput}
+                onChange={(e) => setAdminEmailInput(e.target.value)}
+                placeholder="azfar.mazumder@gmail.com"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-2 text-base md:text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label htmlFor="react-admin-pw" className="block text-xs font-semibold text-slate-300">
+                Password
+              </label>
+              <input
+                id="react-admin-pw"
+                type="password"
+                autoComplete="current-password"
+                required
+                minLength={6}
+                value={adminPasswordInput}
+                onChange={(e) => setAdminPasswordInput(e.target.value)}
+                placeholder="Enter password"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-2 text-base md:text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={signingIn}
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-3 text-sm font-semibold text-white transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.5)] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {signingIn ? 'Signing in...' : 'Sign In with Email'}
+            </button>
+          </form>
+
           <button
             type="button"
             onClick={handleGoogleSignIn}
             disabled={signingIn}
-            className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-5 py-3 text-sm font-semibold text-white transition-all hover:shadow-[0_0_24px_rgba(6,182,212,0.5)] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:border-cyan-400/50 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {signingIn ? 'Signing in with Google...' : 'Sign in with Google'}
+            Sign in with Google
           </button>
         </div>
       </div>
@@ -473,7 +555,7 @@ export function AdminDashboardPage() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search name, email, destination..."
               aria-label="Search consultation bookings"
-              className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
             />
           </div>
         </div>
@@ -637,7 +719,7 @@ export function AdminDashboardPage() {
                       onChange={(e) =>
                         setDraftStatus(e.target.value as ConsultationStatus)
                       }
-                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-2 text-base md:text-sm text-white focus:border-cyan-400 focus:outline-none"
                     >
                       {CONSULTATION_STATUSES.map((st) => (
                         <option key={st} value={st} className="bg-[#0B1120] text-white">
@@ -661,7 +743,7 @@ export function AdminDashboardPage() {
                       value={draftNotes}
                       onChange={(e) => setDraftNotes(e.target.value)}
                       placeholder="Record meeting link, shortlisted universities, or follow-up tasks..."
-                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3 py-2 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B1120]/80 px-3 py-2 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
                     />
                   </div>
 

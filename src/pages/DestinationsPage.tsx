@@ -369,7 +369,7 @@ export function DestinationsPage({
                   aria-label="Select first destination to compare"
                   value={compareLeftId}
                   onChange={(e) => setCompareLeftId(e.target.value)}
-                  className="min-h-[44px] lg:min-h-[40px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none"
+                  className="min-h-[44px] lg:min-h-[40px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-base md:text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none"
                 >
                   {STUDY_DESTINATIONS.map((d) => (
                     <option key={d.id} value={d.id} className="bg-[#0B1120]">
@@ -381,7 +381,7 @@ export function DestinationsPage({
                   aria-label="Select second destination to compare"
                   value={compareRightId}
                   onChange={(e) => setCompareRightId(e.target.value)}
-                  className="min-h-[44px] lg:min-h-[40px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none"
+                  className="min-h-[44px] lg:min-h-[40px] min-w-0 w-full rounded-lg border border-white/15 bg-[#0B1120] px-3 py-1.5 text-base md:text-xs font-semibold text-white focus:border-cyan-400 focus:outline-none"
                 >
                   {STUDY_DESTINATIONS.map((d) => (
                     <option key={d.id} value={d.id} className="bg-[#0B1120]">
@@ -753,7 +753,7 @@ export function DestinationsPage({
                   onChange={(e) => setFlagshipSearch(e.target.value)}
                   placeholder="Search university or flagship program..."
                   aria-label="Search flagship programs by university or subject"
-                  className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                  className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 pr-3 pl-9 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
                 />
               </div>
             </div>
@@ -856,7 +856,7 @@ export function DestinationsPage({
                   }}
                   placeholder={`Search ${activeDirectoryMeta.label} universities...`}
                   aria-label="Search university directory"
-                  className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                  className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
                 />
               </div>
             </div>

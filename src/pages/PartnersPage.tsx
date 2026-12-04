@@ -129,7 +129,7 @@ export function PartnersPage({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search university, city, or program..."
                 aria-label="Search partner universities"
-                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                className="min-h-[44px] w-full rounded-lg border border-white/15 bg-[#0B1120]/80 py-2 pr-3 pl-9 text-base md:text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
               />
             </div>
           </div>

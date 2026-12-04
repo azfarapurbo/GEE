@@ -64,8 +64,17 @@
         },
         "status": {
           "type": "string",
-          "enum": ["pending", "scheduled", "completed", "archived"],
-          "description": "Counseling workflow status."
+          "enum": [
+            "pending",
+            "scheduled",
+            "completed",
+            "archived",
+            "New",
+            "Contacted",
+            "Application Submitted",
+            "Visa Approved"
+          ],
+          "description": "Counseling and CRM workflow status."
         },
         "adminNotes": {
           "type": "string",
@@ -314,6 +323,339 @@
         }
       },
       "required": ["studentId", "notes", "updatedBy", "updatedAt"]
+    },
+    "PartnerInquiry": {
+      "title": "PartnerInquiry",
+      "description": "B2B sub-agent, recruitment agency, and institutional partner inquiry record.",
+      "type": "object",
+      "properties": {
+        "organizationName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Agency or institution legal name."
+        },
+        "contactName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Primary point of contact full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Business contact email."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30,
+          "pattern": "^\\+?[0-9\\s\\-()]{7,30}$",
+          "description": "Business phone or WhatsApp number."
+        },
+        "country": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Operating country or city."
+        },
+        "partnerType": {
+          "type": "string",
+          "enum": ["Sub-Agent", "University", "Recruitment Partner", "Corporate Sponsor"],
+          "description": "B2B partnership tier."
+        },
+        "estimatedAnnualStudents": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Projected annual student placements."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1500,
+          "description": "Partnership proposal and target corridors."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewing", "approved", "declined"],
+          "description": "Partner onboarding review status."
+        },
+        "adminNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000,
+          "description": "Internal admin review remarks."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "organizationName",
+        "contactName",
+        "email",
+        "phone",
+        "country",
+        "partnerType",
+        "estimatedAnnualStudents",
+        "message",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CmsProgram": {
+      "title": "CmsProgram",
+      "description": "Admin-managed featured university, destination spotlight, or scholarship entry rendered on the public website.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["university", "destination", "scholarship"],
+          "description": "CMS module category."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "University, destination, or scholarship name."
+        },
+        "country": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Host country or region."
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Short city or institution subtitle."
+        },
+        "programLevel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Supported study levels."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000,
+          "description": "Public description or flagship highlights."
+        },
+        "highlightMetric": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Scholarship award or tuition benefit callout."
+        },
+        "ctaUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400,
+          "description": "Safe relative path or HTTPS link."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Public visibility flag."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display sort priority."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Verified admin email."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "category",
+        "title",
+        "country",
+        "subtitle",
+        "programLevel",
+        "summary",
+        "highlightMetric",
+        "ctaUrl",
+        "published",
+        "sortOrder",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CmsAnnouncement": {
+      "title": "CmsAnnouncement",
+      "description": "Dynamic promotional banner or intake notice displayed on the public website.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Announcement headline."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500,
+          "description": "Announcement summary text."
+        },
+        "badgeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Short status or intake tag."
+        },
+        "ctaText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Call-to-action button label."
+        },
+        "ctaUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400,
+          "description": "Safe destination link or relative path."
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["cyan", "amber", "indigo"],
+          "description": "Banner accent palette."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether announcement is live on the public site."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Verified admin email."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "message",
+        "badgeLabel",
+        "ctaText",
+        "ctaUrl",
+        "tone",
+        "active",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaResource": {
+      "title": "MediaResource",
+      "description": "Downloadable university brochures, document checklists, and promotional posters registered by admins.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Resource title."
+        },
+        "resourceType": {
+          "type": "string",
+          "enum": ["brochure", "checklist", "poster", "guide"],
+          "description": "Resource document classification."
+        },
+        "country": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Applicable study country or Global."
+        },
+        "fileUrl": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400,
+          "description": "Validated HTTPS URL or relative ./assets path."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400,
+          "description": "Brief summary of contents."
+        },
+        "fileSizeLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40,
+          "description": "Human-readable file format/size label."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Public visibility flag."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Verified admin email."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "resourceType",
+        "country",
+        "fileUrl",
+        "description",
+        "fileSizeLabel",
+        "published",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -332,6 +674,22 @@
     "/studentNotes/{studentId}": {
       "schema": { "$ref": "#/entities/StudentNote" },
       "description": "Admin-only internal counselor notes isolated from student PII reads."
+    },
+    "/partnerInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/PartnerInquiry" },
+      "description": "B2B partner and sub-agent applications submitted publicly and reviewed exclusively by admins."
+    },
+    "/cmsPrograms/{programId}": {
+      "schema": { "$ref": "#/entities/CmsProgram" },
+      "description": "Dynamic featured universities, destinations, and scholarships managed by admins and read-only for visitors."
+    },
+    "/cmsAnnouncements/{announcementId}": {
+      "schema": { "$ref": "#/entities/CmsAnnouncement" },
+      "description": "Dynamic promotional banners and intake notices managed by admins and read-only for visitors."
+    },
+    "/mediaResources/{resourceId}": {
+      "schema": { "$ref": "#/entities/MediaResource" },
+      "description": "Validated university brochures, visa checklists, and promotional posters managed by admins."
     }
   }
 }

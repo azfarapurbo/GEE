@@ -3583,7 +3583,7 @@
       }
 
       const data = validation.data;
-      const refId =
+      let refId =
         'GEX-' +
         Date.now().toString(36).toUpperCase() +
         '-' +
@@ -3592,6 +3592,20 @@
       if (submitBtnEl) {
         submitBtnEl.disabled = true;
         submitBtnEl.textContent = 'Submitting Request...';
+      }
+
+      if (
+        window.GEX_FIREBASE_PUBLIC &&
+        typeof window.GEX_FIREBASE_PUBLIC.submitConsultation === 'function'
+      ) {
+        try {
+          const firestoreId = await window.GEX_FIREBASE_PUBLIC.submitConsultation(data);
+          if (firestoreId) {
+            refId = firestoreId;
+          }
+        } catch {
+          // Continue with email relay & local backup if offline
+        }
       }
 
       let emailRelayed = false;

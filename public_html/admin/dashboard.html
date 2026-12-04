@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+    <title>Admin Dashboard — Global Education Expert</title>
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body data-admin-page="dashboard">
+    <!-- Auth Guard Screen (visible until session & admin role are verified) -->
+    <div id="auth-gate-screen" class="auth-gate-screen">
+      <div class="login-card" style="max-width: 24rem;">
+        <div class="brand-badge" style="margin: 0 auto 1rem;">
+          <img src="../assets/icons/gex-emblem.svg" alt="" aria-hidden="true" />
+        </div>
+        <h1 class="login-title" style="font-size: 1.15rem;">Verifying Admin Session</h1>
+        <p id="auth-gate-message" class="text-secondary" style="font-size: 0.85rem; margin: 0.5rem 0 0;">
+          Confirming verified administrator credentials...
+        </p>
+      </div>
+    </div>
+
+    <!-- Authenticated Admin Workspace -->
+    <div id="admin-app" class="admin-app" hidden>
+      <div id="sidebar-backdrop" class="admin-sidebar-backdrop" hidden></div>
+
+      <!-- Collapsible Sidebar (Desktop) / Drawer (Mobile & Tablet) -->
+      <aside id="admin-sidebar" class="admin-sidebar" aria-label="Admin Navigation">
+        <div class="sidebar-head">
+          <a href="../index.html" class="sidebar-brand" title="Open public website">
+            <span class="brand-badge" style="width: 36px; height: 36px;">
+              <img src="../assets/icons/gex-emblem.svg" alt="" style="width: 22px; height: 22px;" aria-hidden="true" />
+            </span>
+            <span class="sidebar-brand-text">GEX Admin</span>
+          </a>
+          <button
+            type="button"
+            id="desktop-collapse-btn"
+            class="admin-btn-icon desktop-collapse-btn"
+            aria-label="Toggle sidebar width"
+            title="Collapse sidebar"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="sidebar-mobile-close"
+            class="admin-btn-icon sidebar-mobile-close"
+            aria-label="Close navigation menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button type="button" class="sidebar-link is-active" data-nav-view="overview">
+            <svg class="sidebar-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="7" height="9" x="3" y="3" rx="1" />
+              <rect width="7" height="5" x="14" y="3" rx="1" />
+              <rect width="7" height="9" x="14" y="12" rx="1" />
+              <rect width="7" height="5" x="3" y="16" rx="1" />
+            </svg>
+            <span class="sidebar-link-label">Overview</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-nav-view="inquiries">
+            <svg class="sidebar-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span class="sidebar-link-label">Student CRM</span>
+            <span id="nav-count-inquiries" class="sidebar-count">0</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-nav-view="cms">
+            <svg class="sidebar-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+              <path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z" />
+            </svg>
+            <span class="sidebar-link-label">Programs &amp; Banners</span>
+            <span id="nav-count-cms" class="sidebar-count">0</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-nav-view="partners">
+            <svg class="sidebar-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+              <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+              <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+            </svg>
+            <span class="sidebar-link-label">B2B Partners</span>
+            <span id="nav-count-partners" class="sidebar-count">0</span>
+          </button>
+
+          <button type="button" class="sidebar-link" data-nav-view="media">
+            <svg class="sidebar-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+            </svg>
+            <span class="sidebar-link-label">Media &amp; Docs</span>
+            <span id="nav-count-media" class="sidebar-count">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div id="admin-user-email" class="sidebar-user-email">Signed in</div>
+          <a href="../index.html" class="admin-btn admin-btn-secondary admin-btn-sm" style="width: 100%;">
+            View Live Website
+          </a>
+          <button type="button" id="signout-btn" class="admin-btn admin-btn-secondary admin-btn-sm" style="width: 100%;">
+            Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Column -->
+      <div class="admin-main-wrap">
+        <header class="admin-topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="mobile-menu-trigger"
+              class="admin-btn-icon mobile-menu-trigger"
+              aria-label="Open navigation drawer"
+              aria-expanded="false"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <div class="topbar-breadcrumb">
+              <p class="topbar-kicker">Global Education Expert · Operations</p>
+              <h1 id="topbar-view-title" class="topbar-title">Overview &amp; Analytics</h1>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <span id="session-timer-readout" class="session-timer-readout tabular-nums" title="Auto sign-out on inactivity">
+              Session: 30:00
+            </span>
+            <button type="button" id="quick-add-btn" class="admin-btn admin-btn-primary admin-btn-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="M12 5v14" />
+              </svg>
+              <span class="topbar-btn-label">Publish Content</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <div id="global-feedback" role="status" class="admin-alert admin-alert-success" hidden></div>
+          <div id="global-error" role="alert" class="admin-alert admin-alert-error" hidden></div>
+
+          <!-- KPI Summary Cards (Always Visible) -->
+          <section aria-label="Operational Summary" class="kpi-grid">
+            <article class="kpi-card">
+              <p class="kpi-label">Student Inquiries</p>
+              <p id="kpi-total-inquiries" class="kpi-number tabular-nums">0</p>
+              <p class="kpi-sub">Total consultation leads</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Pending / New Leads</p>
+              <p id="kpi-pending-inquiries" class="kpi-number text-amber tabular-nums">0</p>
+              <p class="kpi-sub">Requires counselor follow-up</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Active CMS Entries</p>
+              <p id="kpi-cms-published" class="kpi-number text-cyan tabular-nums">0</p>
+              <p class="kpi-sub">Programs &amp; live banners</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">B2B Partner Requests</p>
+              <p id="kpi-partner-inquiries" class="kpi-number text-emerald tabular-nums">0</p>
+              <p class="kpi-sub">Sub-agent &amp; university inquiries</p>
+            </article>
+          </section>
+
+          <!-- VIEW 1: OVERVIEW -->
+          <section id="view-overview" data-view-section="overview" class="overview-split">
+            <div class="admin-panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Recent Student Inquiries</h2>
+                  <p class="text-muted" style="font-size: 0.78rem; margin: 0.2rem 0 0;">
+                    Click any booking to open its full CRM inspector.
+                  </p>
+                </div>
+                <button type="button" data-nav-jump="inquiries" class="admin-btn admin-btn-secondary admin-btn-sm">
+                  Open CRM
+                </button>
+              </div>
+              <div id="overview-recent-inquiries" class="record-list">
+                <div class="skeleton-stack">
+                  <div class="skeleton-bar"></div>
+                  <div class="skeleton-bar"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Recent B2B Partner Requests</h2>
+                  <p class="text-muted" style="font-size: 0.78rem; margin: 0.2rem 0 0;">
+                    Incoming sub-agent and institutional inquiries.
+                  </p>
+                </div>
+                <button type="button" data-nav-jump="partners" class="admin-btn admin-btn-secondary admin-btn-sm">
+                  Manage Partners
+                </button>
+              </div>
+              <div id="overview-recent-partners" class="record-list">
+                <div class="skeleton-stack">
+                  <div class="skeleton-bar"></div>
+                  <div class="skeleton-bar"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: STUDENT INQUIRIES & CONSULTATION CRM -->
+          <section id="view-inquiries" data-view-section="inquiries" hidden>
+            <div class="admin-panel" style="margin-bottom: 1.15rem;">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Student Inquiry &amp; Consultation Manager</h2>
+                  <p class="text-muted" style="font-size: 0.78rem; margin: 0.2rem 0 0;">
+                    Filter pipeline stages, update counselor notes, or export filtered leads to CSV.
+                  </p>
+                </div>
+                <button type="button" id="export-inquiries-csv-btn" class="admin-btn admin-btn-secondary admin-btn-sm">
+                  Export Leads CSV
+                </button>
+              </div>
+
+              <div class="toolbar-row" style="margin-top: 1rem;">
+                <div id="inquiries-status-filters" role="group" aria-label="Filter student inquiries by status" class="filter-strip"></div>
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    id="inquiries-search-input"
+                    type="search"
+                    class="admin-input"
+                    placeholder="Search student, email, destination..."
+                    aria-label="Search student inquiries"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="crm-split">
+              <div class="admin-panel">
+                <div id="inquiries-table-container">
+                  <div class="skeleton-stack">
+                    <div class="skeleton-bar"></div>
+                    <div class="skeleton-bar"></div>
+                    <div class="skeleton-bar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="inquiry-inspector" class="admin-panel">
+                <div class="empty-state">
+                  Select a student inquiry from the table to inspect details, update its CRM status, or save counselor notes.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 3: CONTENT & PROGRAM CMS -->
+          <section id="view-cms" data-view-section="cms" hidden>
+            <div class="admin-panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Content &amp; Program CMS</h2>
+                  <p class="text-muted" style="font-size: 0.78rem; margin: 0.2rem 0 0;">
+                    Updates here publish dynamically to the public static website via read-only Firestore rules.
+                  </p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                  <button type="button" id="add-program-btn" class="admin-btn admin-btn-primary admin-btn-sm">
+                    + Add Program / University
+                  </button>
+                  <button type="button" id="add-announcement-btn" class="admin-btn admin-btn-secondary admin-btn-sm">
+                    + Add Banner Notice
+                  </button>
+                </div>
+              </div>
+
+              <div class="toolbar-row" style="margin-top: 1rem;">
+                <div id="cms-subtabs" role="tablist" aria-label="CMS module tabs" class="filter-strip">
+                  <button type="button" class="filter-chip is-active" data-cms-tab="programs">
+                    Programs, Universities &amp; Scholarships
+                  </button>
+                  <button type="button" class="filter-chip" data-cms-tab="announcements">
+                    Promotional Banners &amp; Notices
+                  </button>
+                </div>
+
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    id="cms-search-input"
+                    type="search"
+                    class="admin-input"
+                    placeholder="Filter CMS entries..."
+                    aria-label="Filter CMS entries"
+                  />
+                </div>
+              </div>
+
+              <div id="cms-list-container" class="cms-grid" style="margin-top: 1rem;">
+                <div class="skeleton-stack">
+                  <div class="skeleton-bar"></div>
+                  <div class="skeleton-bar"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 4: SUB-AGENT & PARTNER INQUIRIES -->
+          <section id="view-partners" data-view-section="partners" hidden>
+            <div class="admin-panel" style="margin-bottom: 1.15rem;">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Sub-Agent &amp; B2B Partner Inquiries</h2>
+                  <p class="text-muted" style="font-size: 0.78rem; margin: 0.2rem 0 0;">
+                    Review incoming recruitment agency and university partnership requests.
+                  </p>
+                </div>
+                <button type="button" id="export-partners-csv-btn" class="admin-btn admin-btn-secondary admin-btn-sm">
+                  Export Partners CSV
+                </button>
+              </div>
+
+              <div class="toolbar-row" style="margin-top: 1rem;">
+                <div id="partner-status-filters" role="group" aria-label="Filter partner inquiries" class="filter-strip"></div>
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    id="partners-search-input"
+                    type="search"
+                    class="admin-input"
+                    placeholder="Search organization, contact, country..."
+                    aria-label="Search B2B partner inquiries"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="crm-split">
+              <div class="admin-panel">
+                <div id="partners-table-container">
+                  <div class="skeleton-stack">
+                    <div class="skeleton-bar"></div>
+                    <div class="skeleton-bar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="partner-inspector" class="admin-panel">
+                <div class="empty-state">
+                  Select a partner inquiry from the table to review agency details, update approval status, or save internal remarks.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 5: MEDIA & DOCUMENT MANAGER -->
+          <section id="view-media" data-view-section="media" hidden>
+            <div class="admin-panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Media, Brochures &amp; Checklists Manager</h2>
+                  <p class="text-muted" style="font-size: 0.78rem; margin: 0.2rem 0 0;">
+                    Register verified HTTPS document links or local <code>./assets/</code> brochures and posters safely.
+                  </p>
+                </div>
+                <button type="button" id="add-media-btn" class="admin-btn admin-btn-primary admin-btn-sm">
+                  + Add Document Resource
+                </button>
+              </div>
+
+              <div class="toolbar-row" style="margin-top: 1rem;">
+                <div id="media-type-filters" role="group" aria-label="Filter resources by type" class="filter-strip"></div>
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    id="media-search-input"
+                    type="search"
+                    class="admin-input"
+                    placeholder="Search brochure, checklist, country..."
+                    aria-label="Search media resources"
+                  />
+                </div>
+              </div>
+
+              <div id="media-list-container" class="cms-grid" style="margin-top: 1rem;">
+                <div class="skeleton-stack">
+                  <div class="skeleton-bar"></div>
+                  <div class="skeleton-bar"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Mobile & Tablet Bottom Quick Navigation -->
+      <nav class="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
+        <button type="button" class="mobile-tab-btn is-active" data-nav-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="9" x="3" y="3" rx="1" />
+            <rect width="7" height="5" x="14" y="3" rx="1" />
+            <rect width="7" height="9" x="14" y="12" rx="1" />
+            <rect width="7" height="5" x="3" y="16" rx="1" />
+          </svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-nav-view="inquiries">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+          </svg>
+          <span>CRM</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-nav-view="cms">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z" />
+          </svg>
+          <span>CMS</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-nav-view="partners">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+          </svg>
+          <span>Partners</span>
+        </button>
+        <button type="button" class="mobile-tab-btn" data-nav-view="media">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+          </svg>
+          <span>Media</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Reusable Editor Modal for CMS Programs, Announcements, and Media Resources -->
+    <div id="admin-editor-modal" class="admin-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="admin-modal">
+        <div class="modal-head">
+          <h2 id="modal-title" class="panel-title">Edit Item</h2>
+          <button type="button" id="modal-close-btn" class="admin-btn-icon" aria-label="Close modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="modal-editor-form" style="margin-top: 1rem;">
+          <div id="modal-form-fields" class="form-grid"></div>
+          <div id="modal-form-error" role="alert" class="admin-alert admin-alert-error" style="margin-top: 0.9rem;" hidden></div>
+          <div class="modal-actions">
+            <button type="button" id="modal-cancel-btn" class="admin-btn admin-btn-secondary">Cancel</button>
+            <button type="submit" id="modal-save-btn" class="admin-btn admin-btn-primary">Save &amp; Publish</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./admin.js"></script>
+  </body>
+</html>
